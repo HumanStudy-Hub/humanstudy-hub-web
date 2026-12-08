@@ -13,7 +13,7 @@ export default function BlogPage() {
     <div className={styles.listPage}>
       <header className={styles.listHeader}>
         <p className={styles.kicker}>Notes from our research</p>
-        <h1>Blog</h1>
+        <h1 className="sr-only">Blog</h1>
         <p className={styles.listIntro}>
           Essays by the HumanStudy-Hub team. For questions and discussion, visit the <Link href="/forum">Forum</Link>.
         </p>
