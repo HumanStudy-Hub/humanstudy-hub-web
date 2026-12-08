@@ -1,81 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#ffffff"/>
-<text x="330" y="58" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20"><tspan font-weight="700" fill="#22303a">Conformity score</tspan><tspan dx="10" fill="#7a848c" font-size="18">measured in the Asch experiment</tspan></text>
-<line x1="695.0" y1="92" x2="695.0" y2="452" stroke="#d2462f" stroke-width="3" stroke-dasharray="10 9"/>
-<path d="M695.0,70 L695.0,104" stroke="#d2462f" stroke-width="3"/><path d="M695.0,70 L729.0,80 L695.0,90 Z" fill="#d2462f"/>
-<text x="739.0" y="88" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#d2462f" font-weight="600">target</text>
-<line x1="330" y1="160" x2="1060" y2="160" stroke="#22303a" stroke-width="3"/>
-<line x1="330.0" y1="148" x2="330.0" y2="172" stroke="#22303a" stroke-width="3"/>
-<text x="330.0" y="202" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">1</text>
-<line x1="512.5" y1="148" x2="512.5" y2="172" stroke="#22303a" stroke-width="3"/>
-<text x="512.5" y="202" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">2</text>
-<line x1="695.0" y1="148" x2="695.0" y2="172" stroke="#22303a" stroke-width="3"/>
-<text x="695.0" y="202" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">3</text>
-<line x1="877.5" y1="148" x2="877.5" y2="172" stroke="#22303a" stroke-width="3"/>
-<text x="877.5" y="202" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">4</text>
-<line x1="1060.0" y1="148" x2="1060.0" y2="172" stroke="#22303a" stroke-width="3"/>
-<text x="1060.0" y="202" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">5</text>
-<rect x="171" y="136" width="79" height="48" rx="24" fill="#2f5d9e"/>
-<text x="210.5" y="168" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">GPT</text>
-<circle cx="384.75" cy="160" r="14" fill="#fff" stroke="#2f5d9e" stroke-width="3" stroke-dasharray="5 5"/>
-<path d="M404.75,136 Q539.875,94 673.0,132" fill="none" stroke="#2f5d9e" stroke-width="3" stroke-linecap="round"/>
-<path d="M673.0,132 l-14,-9 M673.0,132 l-3,-16" stroke="#2f5d9e" stroke-width="3" stroke-linecap="round" fill="none"/>
-<rect x="469.975" y="88" width="139.8" height="28" rx="14" fill="#fff" stroke="#2f5d9e" stroke-width="2"/>
-<text x="539.875" y="107" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#2f5d9e">adjust prompt</text>
-<circle cx="695.0" cy="160" r="15" fill="#2f5d9e" stroke="#fff" stroke-width="4"/>
-<line x1="330" y1="280" x2="1060" y2="280" stroke="#22303a" stroke-width="3"/>
-<line x1="330.0" y1="268" x2="330.0" y2="292" stroke="#22303a" stroke-width="3"/>
-<text x="330.0" y="322" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">1</text>
-<line x1="512.5" y1="268" x2="512.5" y2="292" stroke="#22303a" stroke-width="3"/>
-<text x="512.5" y="322" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">2</text>
-<line x1="695.0" y1="268" x2="695.0" y2="292" stroke="#22303a" stroke-width="3"/>
-<text x="695.0" y="322" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">3</text>
-<line x1="877.5" y1="268" x2="877.5" y2="292" stroke="#22303a" stroke-width="3"/>
-<text x="877.5" y="322" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">4</text>
-<line x1="1060.0" y1="268" x2="1060.0" y2="292" stroke="#22303a" stroke-width="3"/>
-<text x="1060.0" y="322" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">5</text>
-<rect x="132" y="256" width="118" height="48" rx="24" fill="#c98a1e"/>
-<text x="191.0" y="288" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Claude</text>
-<circle cx="1023.5" cy="280" r="14" fill="#fff" stroke="#c98a1e" stroke-width="3" stroke-dasharray="5 5"/>
-<path d="M1003.5,256 Q859.25,214 717.0,252" fill="none" stroke="#c98a1e" stroke-width="3" stroke-linecap="round"/>
-<path d="M717.0,252 l14,-9 M717.0,252 l3,-16" stroke="#c98a1e" stroke-width="3" stroke-linecap="round" fill="none"/>
-<rect x="767.85" y="208" width="182.79999999999998" height="28" rx="14" fill="#fff" stroke="#c98a1e" stroke-width="2"/>
-<text x="859.25" y="227" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#c98a1e">adjust activations</text>
-<circle cx="695.0" cy="280" r="15" fill="#c98a1e" stroke="#fff" stroke-width="4"/>
-<line x1="330" y1="400" x2="1060" y2="400" stroke="#22303a" stroke-width="3"/>
-<line x1="330.0" y1="388" x2="330.0" y2="412" stroke="#22303a" stroke-width="3"/>
-<text x="330.0" y="442" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">1</text>
-<line x1="512.5" y1="388" x2="512.5" y2="412" stroke="#22303a" stroke-width="3"/>
-<text x="512.5" y="442" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">2</text>
-<line x1="695.0" y1="388" x2="695.0" y2="412" stroke="#22303a" stroke-width="3"/>
-<text x="695.0" y="442" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">3</text>
-<line x1="877.5" y1="388" x2="877.5" y2="412" stroke="#22303a" stroke-width="3"/>
-<text x="877.5" y="442" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">4</text>
-<line x1="1060.0" y1="388" x2="1060.0" y2="412" stroke="#22303a" stroke-width="3"/>
-<text x="1060.0" y="442" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#7a848c">5</text>
-<rect x="132" y="376" width="118" height="48" rx="24" fill="#3f7d5e"/>
-<text x="191.0" y="408" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="22" font-weight="700" fill="#fff">Gemini</text>
-<circle cx="457.75" cy="400" r="14" fill="#fff" stroke="#3f7d5e" stroke-width="3" stroke-dasharray="5 5"/>
-<path d="M477.75,376 Q576.375,334 673.0,372" fill="none" stroke="#3f7d5e" stroke-width="3" stroke-linecap="round"/>
-<path d="M673.0,372 l-14,-9 M673.0,372 l-3,-16" stroke="#3f7d5e" stroke-width="3" stroke-linecap="round" fill="none"/>
-<rect x="489.275" y="328" width="174.2" height="28" rx="14" fill="#fff" stroke="#3f7d5e" stroke-width="2"/>
-<text x="576.375" y="347" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#3f7d5e">adjust parameters</text>
-<circle cx="695.0" cy="400" r="15" fill="#3f7d5e" stroke="#fff" stroke-width="4"/>
-<text x="330" y="470" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#7a848c">independent</text>
-<text x="1060" y="470" text-anchor="end" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="15" fill="#7a848c">conformist</text>
-<rect x="300" y="506" width="102.5" height="44" rx="22" fill="#fff" stroke="#22303a" stroke-width="2.5"/>
-<text x="351.25" y="535" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#22303a">specify</text>
-<path d="M414.5,528 L446.5,528 m-10,-8 l10,8 l-10,8" fill="none" stroke="#22303a" stroke-width="2.5" stroke-linecap="round"/>
-<rect x="458.5" y="506" width="102.5" height="44" rx="22" fill="#fff" stroke="#22303a" stroke-width="2.5"/>
-<text x="509.75" y="535" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#22303a">measure</text>
-<path d="M573.0,528 L605.0,528 m-10,-8 l10,8 l-10,8" fill="none" stroke="#22303a" stroke-width="2.5" stroke-linecap="round"/>
-<rect x="617.0" y="506" width="91.0" height="44" rx="22" fill="#fff" stroke="#22303a" stroke-width="2.5"/>
-<text x="662.5" y="535" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#22303a">adjust</text>
-<path d="M720.0,528 L752.0,528 m-10,-8 l10,8 l-10,8" fill="none" stroke="#22303a" stroke-width="2.5" stroke-linecap="round"/>
-<rect x="764.0" y="506" width="171.5" height="44" rx="22" fill="#fff" stroke="#22303a" stroke-width="2.5"/>
-<text x="849.75" y="535" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" fill="#22303a">measure again</text>
-<path d="M945.5,528 C999.5,528 999.5,584 915.5,584 L330,584 C262,584 262,536 290,530" fill="none" stroke="#d2462f" stroke-width="2.5" stroke-dasharray="7 7"/>
-<path d="M290,530 l-4,-12 M290,530 l-12,4" stroke="#d2462f" stroke-width="2.5" stroke-linecap="round"/>
-<rect x="529.75" y="567" width="176" height="34" rx="17" fill="#d2462f"/>
-<text x="617.75" y="591" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#fff" letter-spacing=".04em">&#8635; closed loop</text>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#22303a"/></marker>
+<marker id="rr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#d2462f"/></marker>
+<rect x="40" y="72" width="420" height="110" rx="14" fill="#f4f5f6" stroke="#c9ced3" stroke-width="2"/>
+<text x="64" y="110" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#7a848c" letter-spacing=".08em">DESCRIPTION</text>
+<text x="64" y="152" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#22303a" font-style="italic">&#8220;You are a cautious economist.&#8221;</text>
+<path d="M48,182 L48,318 Q48,330 60,330 L87.0,330" fill="none" stroke="#c9ced3" stroke-width="2.5"/>
+<rect x="87.0" y="308" width="66" height="44" rx="22" fill="#2f5d9e"/>
+<text x="120" y="337" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">GPT</text>
+<line x1="200" y1="330" x2="440" y2="330" stroke="#22303a" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.0" y1="322" x2="200.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="260.0" y1="322" x2="260.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="320.0" y1="322" x2="320.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="380.0" y1="322" x2="380.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="440.0" y1="322" x2="440.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<circle cx="233.6" cy="330" r="13" fill="#2f5d9e" stroke="#fff" stroke-width="3"/>
+<path d="M48,182 L48,408 Q48,420 60,420 L69.0,420" fill="none" stroke="#c9ced3" stroke-width="2.5"/>
+<rect x="69.0" y="398" width="102" height="44" rx="22" fill="#c98a1e"/>
+<text x="120" y="427" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">Claude</text>
+<line x1="200" y1="420" x2="440" y2="420" stroke="#22303a" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.0" y1="412" x2="200.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="260.0" y1="412" x2="260.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="320.0" y1="412" x2="320.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="380.0" y1="412" x2="380.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="440.0" y1="412" x2="440.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<circle cx="406.4" cy="420" r="13" fill="#c98a1e" stroke="#fff" stroke-width="3"/>
+<path d="M48,182 L48,498 Q48,510 60,510 L69.0,510" fill="none" stroke="#c9ced3" stroke-width="2.5"/>
+<rect x="69.0" y="488" width="102" height="44" rx="22" fill="#3f7d5e"/>
+<text x="120" y="517" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#fff">Gemini</text>
+<line x1="200" y1="510" x2="440" y2="510" stroke="#22303a" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.0" y1="502" x2="200.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="260.0" y1="502" x2="260.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="320.0" y1="502" x2="320.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="380.0" y1="502" x2="380.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="440.0" y1="502" x2="440.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<circle cx="308.0" cy="510" r="13" fill="#3f7d5e" stroke="#fff" stroke-width="3"/>
+<path d="M659.4,309.7 A112,112 0 0 1 749.6,396.7" fill="none" stroke="#d2462f" stroke-width="3" marker-end="url(#rr)"/>
+<path d="M750.9,435.6 A112,112 0 0 1 663.3,529.6" fill="none" stroke="#d2462f" stroke-width="3" marker-end="url(#rr)"/>
+<path d="M620.6,530.3 A112,112 0 0 1 530.4,443.3" fill="none" stroke="#d2462f" stroke-width="3" marker-end="url(#rr)"/>
+<path d="M529.1,404.4 A112,112 0 0 1 616.7,310.4" fill="none" stroke="#d2462f" stroke-width="3" marker-end="url(#rr)"/>
+<rect x="593.0" y="291.0" width="94.0" height="34" rx="17" fill="#fff" stroke="#22303a" stroke-width="2.2"/>
+<text x="640.0" y="314.0" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#22303a">specify</text>
+<rect x="705.0" y="403.0" width="94.0" height="34" rx="17" fill="#fff" stroke="#22303a" stroke-width="2.2"/>
+<text x="752.0" y="426.0" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#22303a">measure</text>
+<rect x="598.0" y="515.0" width="84.0" height="34" rx="17" fill="#fff" stroke="#22303a" stroke-width="2.2"/>
+<text x="640.0" y="538.0" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#22303a">adjust</text>
+<rect x="481.0" y="403.0" width="94.0" height="34" rx="17" fill="#fff" stroke="#22303a" stroke-width="2.2"/>
+<text x="528.0" y="426.0" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="17" fill="#22303a">measure</text>
+<text x="640" y="416" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#22303a">CoBRA</text>
+<text x="640" y="444" text-anchor="middle" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#d2462f">&#8635; closed loop</text>
+<line x1="980.0" y1="270" x2="980.0" y2="540" stroke="#d2462f" stroke-width="3" stroke-dasharray="9 8"/>
+<path d="M980.0,242 L980.0,274" stroke="#d2462f" stroke-width="3"/><path d="M980.0,242 L1010.0,251 L980.0,260 Z" fill="#d2462f"/>
+<text x="1020.0" y="258" font-family="'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif" font-size="19" font-weight="600" fill="#d2462f">target</text>
+<line x1="820" y1="330" x2="1140" y2="330" stroke="#22303a" stroke-width="3" stroke-linecap="round"/>
+<line x1="820.0" y1="322" x2="820.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="900.0" y1="322" x2="900.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="980.0" y1="322" x2="980.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="1060.0" y1="322" x2="1060.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<line x1="1140.0" y1="322" x2="1140.0" y2="338" stroke="#22303a" stroke-width="2.5"/>
+<circle cx="980.0" cy="330" r="13" fill="#2f5d9e" stroke="#fff" stroke-width="3"/>
+<line x1="820" y1="420" x2="1140" y2="420" stroke="#22303a" stroke-width="3" stroke-linecap="round"/>
+<line x1="820.0" y1="412" x2="820.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="900.0" y1="412" x2="900.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="980.0" y1="412" x2="980.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="1060.0" y1="412" x2="1060.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<line x1="1140.0" y1="412" x2="1140.0" y2="428" stroke="#22303a" stroke-width="2.5"/>
+<circle cx="980.0" cy="420" r="13" fill="#c98a1e" stroke="#fff" stroke-width="3"/>
+<line x1="820" y1="510" x2="1140" y2="510" stroke="#22303a" stroke-width="3" stroke-linecap="round"/>
+<line x1="820.0" y1="502" x2="820.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="900.0" y1="502" x2="900.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="980.0" y1="502" x2="980.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="1060.0" y1="502" x2="1060.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<line x1="1140.0" y1="502" x2="1140.0" y2="518" stroke="#22303a" stroke-width="2.5"/>
+<circle cx="980.0" cy="510" r="13" fill="#3f7d5e" stroke="#fff" stroke-width="3"/>
 </svg>
