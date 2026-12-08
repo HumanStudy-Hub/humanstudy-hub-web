@@ -12,11 +12,14 @@ export default function BlogPage() {
   return (
     <div className={styles.listPage}>
       <header className={styles.listHeader}>
-        <p className={styles.kicker}>Notes from our research</p>
-        <h1>Blog</h1>
-        <p className={styles.listIntro}>
-          Essays by the HumanStudy-Hub team. For questions and discussion, visit the <Link href="/forum">Forum</Link>.
-        </p>
+        <div>
+          <p className={styles.kicker}>Blog</p>
+          <h1>Notes from our research</h1>
+          <p className={styles.listIntro}>
+            Essays by the HumanStudy-Hub team on simulating people with LLMs, calibrating agents, and making human studies reproducible.
+          </p>
+        </div>
+        <Link className={styles.forumLink} href="/forum">Discuss on the Forum →</Link>
       </header>
       <div className={styles.entries}>
         {blogPosts.map(post => {
