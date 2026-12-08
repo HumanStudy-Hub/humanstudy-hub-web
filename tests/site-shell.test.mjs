@@ -164,19 +164,6 @@ test('Blog lists the team posts newest first and renders each with contents when
   assert.ok(cobra.length >= 3);
 });
 
-test('Blog and Forum share Posts | Forum tabs that mark the current page', () => {
-  const tabs = html => (html.match(/<nav aria-label="Blog sections".*?<\/nav>/s) || [''])[0];
-  const blog = tabs(render(load('app/blog/page.tsx').default));
-  const forum = tabs(render(load('app/forum/page.tsx').default));
-  for (const html of [blog, forum]) {
-    assert.ok(html.indexOf('href="/blog"') > -1 && html.indexOf('href="/blog"') < html.indexOf('href="/forum"'));
-  }
-  assert.match(blog, /href="\/blog"[^>]*aria-current="page"/);
-  assert.doesNotMatch(blog, /href="\/forum"[^>]*aria-current/);
-  assert.match(forum, /href="\/forum"[^>]*aria-current="page"/);
-  assert.doesNotMatch(forum, /href="\/blog"[^>]*aria-current/);
-});
-
 test('featured post relay returns the original Markdown and rejects drafts and mismatched IDs', async () => {
   const { forumPosts, readForumPost } = load('lib/forum-posts.ts');
   const post = forumPosts[0];

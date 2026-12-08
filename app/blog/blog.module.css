@@ -48,6 +48,32 @@
   line-height: 1.6;
 }
 
+.forumTab {
+  display: inline-flex;
+  flex-shrink: 0;
+  min-height: 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--site-accent);
+  border-radius: 999px;
+  color: var(--site-accent);
+  font-size: 0.95rem;
+}
+
+.forumTab span {
+  transition: transform 0.15s ease;
+}
+
+.forumTab:hover {
+  background: var(--site-accent);
+  color: var(--background);
+}
+
+.forumTab:hover span {
+  transform: translateX(3px);
+}
+
 .entries {
   max-width: 1120px;
 }

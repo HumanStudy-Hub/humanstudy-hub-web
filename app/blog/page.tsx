@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import BlogTabs from "@/components/BlogTabs";
 import { blogPosts } from "@/lib/blog-posts";
 import styles from "./blog.module.css";
 
@@ -12,7 +11,6 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <div className={styles.listPage}>
-      <BlogTabs current="posts" />
       <header className={styles.listHeader}>
         <div>
           <p className={styles.kicker}>Blog</p>
@@ -21,6 +19,9 @@ export default function BlogPage() {
             Essays by the HumanStudy-Hub team on simulating people with LLMs, calibrating agents, and making human studies reproducible.
           </p>
         </div>
+        <Link className={styles.forumTab} href="/forum">
+          Community forum <span aria-hidden="true">→</span>
+        </Link>
       </header>
       <div className={styles.entries}>
         {blogPosts.map(post => {
