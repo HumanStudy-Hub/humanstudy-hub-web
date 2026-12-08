@@ -127,7 +127,7 @@ test('Forum introduces the community before its two original featured posts', as
 test('Blog lists the team posts newest first and renders each with contents when it has sections', async () => {
   const posts = load('lib/blog-posts.ts', { 'server-only': {} });
   const html = render(load('app/blog/page.tsx').default);
-  assert.match(html, /<h1[^>]*>Blog<\/h1>/);
+  assert.match(html, /<h1[^>]*>Notes from our research<\/h1>/);
   assert.equal((html.match(/<article\b/g) || []).length, posts.blogPosts.length);
   const dates = posts.blogPosts.map(post => post.date);
   assert.deepEqual(dates, [...dates].sort().reverse());
