@@ -59,10 +59,10 @@ const Navbar = load('components/Navbar.tsx').default;
 const Footer = load('components/Footer.tsx').default;
 const Home = load('app/page.tsx').default;
 const render = component => renderToStaticMarkup(React.createElement(component));
-const destinations = ['/forum', '/studies', '/download', '/research', '/collaboration', '/account'];
+const destinations = ['/blog', '/studies', '/download', '/research', '/collaboration', '/account'];
 
 test('public navigation preserves every existing destination on desktop and mobile', () => {
-  for (pathname of ['/', '/forum', '/studies', '/account', '/download', '/research', '/collaboration']) {
+  for (pathname of ['/', '/blog', '/forum', '/studies', '/account', '/download', '/research', '/collaboration']) {
     const html = render(Navbar);
     assert.match(html, /aria-label="Main navigation"/);
     assert.match(html, /href="\/"/);
@@ -71,7 +71,16 @@ test('public navigation preserves every existing destination on desktop and mobi
     }
     assert.match(html, /<details[^>]*>.*<summary/s);
     assert.doesNotMatch(html, /<details[^>]*\sopen(?:\s|>)/);
+    assert.doesNotMatch(html, /href="\/forum"/, 'the Forum is reached from the Blog, not the nav');
   }
+});
+
+test('the Blog tab stays current on Forum pages', () => {
+  for (pathname of ['/forum', '/forum/beyond-human-likeness-preserving-the-human-trace', '/blog/what-are-we-simulating']) {
+    assert.match(render(Navbar), /href="\/blog"[^>]*aria-current="page"/, pathname);
+  }
+  pathname = '/forums';
+  assert.doesNotMatch(render(Navbar), /aria-current="page"/);
 });
 
 test('active navigation identifies the current section without matching similar route names', () => {
