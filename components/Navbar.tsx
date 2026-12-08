@@ -12,6 +12,7 @@ const links = [
   { name: "Study Library", href: "/studies" },
   { name: "Product", href: "/download" },
   { name: "Research", href: "/research" },
+  { name: "Blog", href: "/blog" },
   { name: "Partnerships", href: "/collaboration" },
   { name: "Account", href: "/account" },
 ] as const;
