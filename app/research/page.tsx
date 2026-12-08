@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "@/components/folio-page.module.css";
-import { papers } from "./papers";
+import PaperVersions from "./PaperVersions";
+import { latestMonth, latestVersion, papers } from "./papers";
 
 export const metadata: Metadata = {
   title: "Research · HumanStudy-Hub",
@@ -68,7 +69,9 @@ export default function ResearchPage() {
                 <div className="flex flex-wrap gap-x-3 text-[13px] text-[var(--site-muted)]">
                   <span className="text-[var(--site-accent)]">{paper.tag}</span>
                   <span aria-hidden="true">·</span>
-                  <time>{paper.date}</time>
+                  <span>{paper.status} · {latestVersion(paper).version}</span>
+                  <span aria-hidden="true">·</span>
+                  <time dateTime={latestVersion(paper).date}>{latestMonth(paper)}</time>
                 </div>
                 <h2 className="mt-4 !text-[26px] !leading-[1.25] tracking-[-0.01em] sm:!text-[28px] lg:!text-[clamp(24px,2.34vw,28px)]">
                   <Link href={`/research/${paper.slug}`} className="hover:text-[var(--site-accent)]">
@@ -78,6 +81,7 @@ export default function ResearchPage() {
                 <p className="mt-4 font-[family-name:var(--site-font-serif)] text-[17px] leading-[1.65] text-[var(--site-muted)]">
                   {paper.summary}
                 </p>
+                <PaperVersions paper={paper} className="mt-6 max-w-md" />
                 <Link
                   href={`/research/${paper.slug}`}
                   aria-label={`Read more about ${paper.title}`}
