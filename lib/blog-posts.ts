@@ -32,6 +32,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2026-11-09",
     dateLabel: "November 9, 2026",
     description: "A reflection on preserving human choices and contributions when AI can imitate human behavior.",
+    cover: { src: "/blog/covers/beyond-human-likeness-preserving-the-human-trace.svg", width: 1200, height: 630, alt: "A fingerprint whose ridges dissolve into rows of data." },
     source: { label: "HumanStudy Forum", href: "https://forum.humanstudy-hub.com/posts/6RCpqzAsG8bnsYNgC/beyond-human-likeness-preserving-the-human-trace" },
   },
   {
@@ -41,7 +42,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2026-03-10",
     dateLabel: "March 10, 2026",
     description: "Toward frictionless reproducibility in human studies: share an experiment, run it again, and build on it.",
-    cover: { src: "/blog/humanstudy-hub-pair.jpg", width: 1254, height: 632, alt: "Two-panel comic: run a shared experiment with AI agents, and compare human and agent results." },
+    cover: { src: "/blog/covers/reproducible-human-studies.svg", width: 1200, height: 630, alt: "A study written like code, with branches for a rerun, a pilot with new wording, and agents as participants." },
   },
   {
     slug: "calibrating-agent-behavior",
@@ -50,7 +51,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2025-09-23",
     dateLabel: "September 23, 2025",
     description: "The same character description can produce different behavior across models. How CoBRA measures and calibrates agent behavior, so the same behavior can be reproduced on any model.",
-    cover: { src: "/blog/cobra-closed-loop-pair.jpg", width: 1254, height: 632, alt: "CoBRA calibration in two panels: adjust the agent, then check that the measured behaviour matches." },
+    cover: { src: "/blog/covers/calibrating-agent-behavior.svg", width: 1200, height: 630, alt: "Three models start at different scores and are calibrated to the same target, through specify, measure, adjust and measure again." },
   },
   {
     slug: "hallucination-social-intelligence",
@@ -59,7 +60,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2025-04-17",
     dateLabel: "April 17, 2025",
     description: "If all we want is a correct answer, hallucination is a bug. If we want social intelligence, part of it may be a feature.",
-    cover: { src: "/blog/hallucination-social-pair.jpg", width: 1254, height: 628, alt: "Two-panel comic: hallucination marked as a bug, then agents and people getting along, marked as a feature." },
+    cover: { src: "/blog/covers/hallucination-social-intelligence.svg", width: 1200, height: 630, alt: "People and agents crossing the savanna together at dusk, arm in arm." },
   },
 ];
 
