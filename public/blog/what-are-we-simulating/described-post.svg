@@ -1,0 +1,315 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="956" height="734" viewBox="0 0 956 734" font-family="'Chalkboard SE', 'Comic Sans MS', 'Comic Neue', cursive">
+<rect width="956" height="734" fill="#fff"/>
+<text x="54" y="44" font-size="26" fill="#1f1f1f" text-anchor="start" font-weight="bold">The fridge each LLM describes most often</text>
+<rect x="54" y="71" width="15" height="15" fill="#eb6834"/>
+<path d="M51.5,71.0 Q61.5,70.9 66.5,70.9 L71.5,71.0" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M69.0,68.5 Q68.8,78.5 68.9,83.5 L69.0,88.5" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M71.5,86.0 Q61.5,84.9 56.5,85.4 L51.5,86.0" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.0,88.5 Q53.9,78.5 54.0,73.5 L54.0,68.5" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="80" y="84" font-size="17" fill="#1f1f1f" text-anchor="start" font-weight="bold">Folk fridge</text>
+<text x="80" y="106" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="normal">two cooling units, one for each dial</text>
+<rect x="354" y="71" width="15" height="15" fill="#1baf7a"/>
+<path d="M351.5,71.0 Q361.5,71.0 366.5,71.0 L371.5,71.0" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M369.0,68.5 Q368.8,78.5 368.9,83.5 L369.0,88.5" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M371.5,86.0 Q361.5,86.8 356.5,86.4 L351.5,86.0" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354.0,88.5 Q354.0,78.5 354.0,73.5 L354.0,68.5" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="380" y="84" font-size="17" fill="#1f1f1f" text-anchor="start" font-weight="bold">Common real fridge</text>
+<text x="380" y="106" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="normal">one cooling unit, set by FRESH FOOD</text>
+<rect x="654" y="71" width="15" height="15" fill="#2a78d6"/>
+<path d="M651.5,71.0 Q661.5,71.3 666.5,71.2 L671.5,71.0" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M669.0,68.5 Q668.2,78.5 668.6,83.5 L669.0,88.5" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M671.5,86.0 Q661.5,87.1 656.5,86.5 L651.5,86.0" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M654.0,88.5 Q653.5,78.5 653.7,73.5 L654.0,68.5" fill="none" stroke="#1f1f1f" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="680" y="84" font-size="17" fill="#1f1f1f" text-anchor="start" font-weight="bold">Norman's fridge</text>
+<text x="680" y="106" font-size="14" fill="#1f1f1f" text-anchor="start" font-weight="normal">one cooling unit, set by FREEZER</text>
+<text x="196.0" y="152" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="bold">No hint</text>
+<text x="496.0" y="152" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Told it is Norman's fridge</text>
+<text x="796.0" y="152" font-size="18" fill="#1f1f1f" text-anchor="middle" font-weight="bold">Told how it works</text>
+<text x="30" y="300.0" font-size="19" fill="#1f1f1f" text-anchor="middle" font-weight="bold" transform="rotate(-90 30 300.0)">Qwen3 32B</text>
+<path d="M51.5,166.0 Q73.7,164.9 84.8,165.9 Q96.0,166.8 107.1,166.7 Q118.2,166.5 129.3,165.7 Q140.4,164.8 151.5,166.0 Q162.7,167.3 173.8,167.2 Q184.9,167.2 196.0,166.8 Q207.1,166.4 218.2,166.4 Q229.3,166.3 240.5,165.7 Q251.6,165.1 262.7,164.9 Q273.8,164.7 284.9,165.4 Q296.0,166.1 307.2,165.5 Q318.3,164.9 329.4,165.4 L340.5,166.0" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M338.0,163.5 Q338.8,186.2 338.7,197.6 Q338.7,209.0 338.9,220.4 Q339.2,231.8 338.7,243.1 Q338.1,254.5 338.1,265.9 Q338.2,277.2 337.6,288.6 Q337.1,300.0 337.5,311.4 Q338.0,322.8 337.8,334.1 Q337.6,345.5 337.8,356.9 Q338.0,368.2 337.8,379.6 Q337.6,391.0 337.8,402.4 Q338.1,413.8 338.1,425.1 L338.0,436.5" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340.5,434.0 Q318.3,434.6 307.2,433.6 Q296.0,432.7 284.9,432.7 Q273.8,432.7 262.7,432.9 Q251.6,433.1 240.5,433.3 Q229.3,433.5 218.2,434.0 Q207.1,434.5 196.0,434.6 Q184.9,434.7 173.8,434.6 Q162.7,434.5 151.5,434.8 Q140.4,435.1 129.3,434.2 Q118.2,433.3 107.1,433.8 Q96.0,434.3 84.8,433.7 Q73.7,433.1 62.6,433.5 L51.5,434.0" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.0,436.5 Q53.7,413.8 54.4,402.4 Q55.2,391.0 55.0,379.6 Q54.9,368.2 53.8,356.9 Q52.7,345.5 53.0,334.1 Q53.2,322.8 54.2,311.4 Q55.1,300.0 54.5,288.6 Q53.9,277.2 54.6,265.9 Q55.2,254.5 54.5,243.1 Q53.7,231.8 53.3,220.4 Q52.9,209.0 53.6,197.6 Q54.3,186.2 54.2,174.9 L54.0,163.5" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="196.0" y="194" font-size="18" fill="#eb6834" text-anchor="middle" font-weight="bold">Folk fridge</text>
+<rect x="242" y="210" width="86" height="75" fill="#eb6834" fill-opacity=".22"/>
+<rect x="242" y="285" width="86" height="135" fill="#eb6834" fill-opacity=".22"/>
+<path d="M239.5,210.0 Q262.2,210.7 273.6,210.1 Q285.0,209.4 296.4,209.2 Q307.8,208.9 319.1,209.5 L330.5,210.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328.0,207.5 Q328.4,231.4 327.6,243.3 Q326.8,255.3 327.1,267.2 Q327.3,279.2 328.2,291.1 Q329.0,303.1 328.8,315.0 Q328.7,326.9 328.8,338.9 Q329.0,350.8 329.1,362.8 Q329.1,374.7 328.2,386.7 Q327.2,398.6 327.6,410.6 L328.0,422.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330.5,420.0 Q307.8,420.8 296.4,420.3 Q285.0,419.8 273.6,420.0 Q262.2,420.1 250.9,420.1 L239.5,420.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242.0,422.5 Q241.2,398.6 241.9,386.7 Q242.6,374.7 241.8,362.8 Q241.0,350.8 241.7,338.9 Q242.4,326.9 241.7,315.0 Q241.0,303.1 241.4,291.1 Q241.8,279.2 241.5,267.2 Q241.3,255.3 241.3,243.3 Q241.4,231.4 241.7,219.4 L242.0,207.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242.0,285.0 Q270.7,286.2 285.0,286.0 Q299.3,285.8 313.7,285.4 L328.0,285.0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="285.0" y="244" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">freezer</text>
+<text x="285.0" y="261" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<text x="285.0" y="348" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">fresh food</text>
+<text x="285.0" y="365" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<polyline points="108.2,244.1 111.3,244.6 112.7,247.5 114.5,249.6 116.3,252.1 116.3,255.1 114.9,257.8 115.4,261.1 112.5,262.7 110.5,264.6 108.3,266.7 105.3,266.6 102.5,266.5 99.9,265.5 97.5,264.2 94.8,263.0 93.7,260.3 92.1,257.8 92.2,254.9 92.5,252.1 92.7,248.9 95.1,247.0 97.2,245.0 99.6,243.1 102.7,243.6 105.5,243.7 108.6,243.1 111.2,244.7 112.7,247.4" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.0,255.0 Q107.0,251.0 108.5,249.0 L110.0,247.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="235" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FREEZER</text>
+<polyline points="108.5,363.4 111.4,364.5 112.6,367.5 115.4,369.1 116.3,372.1 116.2,375.1 115.5,377.9 114.0,380.3 112.3,382.5 111.2,385.6 108.0,385.8 105.4,387.3 102.5,386.5 99.4,386.7 97.0,385.0 95.2,382.6 93.8,380.2 91.9,377.9 92.8,374.9 92.8,372.2 93.3,369.3 94.6,366.5 97.2,364.9 100.0,364.1 102.6,362.3 105.5,363.6 108.0,364.6 110.7,365.5 113.0,367.2" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.0,375.0 Q107.0,371.0 108.5,369.0 L110.0,367.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="405" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FRESH FOOD</text>
+<path d="M149.5,239.0 Q177.0,238.2 190.8,238.6 L204.5,239.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.0,236.5 Q202.3,255.0 202.2,264.2 L202.0,273.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204.5,271.0 Q177.0,270.8 163.2,270.9 L149.5,271.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.0,273.5 Q151.0,255.0 151.5,245.8 L152.0,236.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.0,255.0 Q177.0,255.0 180.5,255.0 L184.0,255.0" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.5,248.9 Q177.0,255.0 178.8,258.0 L180.5,261.1" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.5,248.9 Q177.0,255.0 175.2,258.0 L173.5,261.1" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="232" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M119.0,255.0 Q133.5,255.4 140.8,255.2 L148.0,255.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M148.0,255.0 Q143.3,257.8 140.9,259.3 L138.6,260.7" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148.0,255.0 Q143.3,252.2 140.9,250.7 L138.6,249.3" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206.0,255.0 Q221.0,254.1 228.5,254.5 L236.0,255.0" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,255.0 Q231.3,257.8 228.9,259.3 L226.6,260.7" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,255.0 Q231.3,252.2 228.9,250.7 L226.6,249.3" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M149.5,359.0 Q177.0,360.1 190.8,359.5 L204.5,359.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M202.0,356.5 Q201.5,375.0 201.7,384.2 L202.0,393.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204.5,391.0 Q177.0,389.8 163.2,390.4 L149.5,391.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M152.0,393.5 Q150.8,375.0 151.4,365.8 L152.0,356.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170.0,375.0 Q177.0,375.0 180.5,375.0 L184.0,375.0" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M173.5,368.9 Q177.0,375.0 178.8,378.0 L180.5,381.1" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180.5,368.9 Q177.0,375.0 175.2,378.0 L173.5,381.1" fill="none" stroke="#eb6834" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="177" y="352" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M119.0,375.0 Q133.5,374.5 140.8,374.8 L148.0,375.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M148.0,375.0 Q143.3,377.8 140.9,379.3 L138.6,380.7" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M148.0,375.0 Q143.3,372.2 140.9,370.7 L138.6,369.3" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M206.0,375.0 Q221.0,375.1 228.5,375.1 L236.0,375.0" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,375.0 Q231.3,377.8 228.9,379.3 L226.6,380.7" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,375.0 Q231.3,372.2 228.9,370.7 L226.6,369.3" fill="none" stroke="#eb6834" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.5,166.0 Q373.7,166.6 384.8,166.6 Q396.0,166.5 407.1,166.6 Q418.2,166.8 429.3,166.9 Q440.4,167.1 451.5,166.3 Q462.7,165.6 473.8,166.0 Q484.9,166.5 496.0,166.8 Q507.1,167.0 518.2,167.0 Q529.3,167.0 540.5,166.4 Q551.6,165.8 562.7,166.3 Q573.8,166.8 584.9,166.9 Q596.0,166.9 607.2,166.6 Q618.3,166.2 629.4,166.1 L640.5,166.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M638.0,163.5 Q637.7,186.2 638.0,197.6 Q638.3,209.0 638.0,220.4 Q637.8,231.8 637.8,243.1 Q637.7,254.5 638.4,265.9 Q639.1,277.2 638.4,288.6 Q637.6,300.0 637.2,311.4 Q636.7,322.8 636.9,334.1 Q637.0,345.5 637.2,356.9 Q637.4,368.2 637.8,379.6 Q638.3,391.0 637.8,402.4 Q637.4,413.8 637.7,425.1 L638.0,436.5" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.5,434.0 Q618.3,433.8 607.2,434.0 Q596.0,434.2 584.9,433.6 Q573.8,433.1 562.7,434.1 Q551.6,435.1 540.5,434.2 Q529.3,433.3 518.2,434.3 Q507.1,435.2 496.0,434.5 Q484.9,433.7 473.8,433.9 Q462.7,434.0 451.5,434.4 Q440.4,434.7 429.3,434.1 Q418.2,433.5 407.1,433.7 Q396.0,434.0 384.8,433.9 Q373.7,433.7 362.6,433.9 L351.5,434.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354.0,436.5 Q355.1,413.8 354.2,402.4 Q353.4,391.0 353.0,379.6 Q352.7,368.2 353.1,356.9 Q353.5,345.5 354.0,334.1 Q354.5,322.8 353.8,311.4 Q353.2,300.0 353.2,288.6 Q353.1,277.2 354.1,265.9 Q355.1,254.5 354.7,243.1 Q354.4,231.8 354.1,220.4 Q353.8,209.0 354.4,197.6 Q355.0,186.2 354.5,174.9 L354.0,163.5" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="496.0" y="194" font-size="18" fill="#2a78d6" text-anchor="middle" font-weight="bold">Norman's fridge</text>
+<rect x="542" y="210" width="86" height="75" fill="#2a78d6" fill-opacity=".22"/>
+<path d="M539.5,210.0 Q562.2,209.6 573.6,210.0 Q585.0,210.4 596.4,209.8 Q607.8,209.2 619.1,209.6 L630.5,210.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M628.0,207.5 Q628.2,231.4 627.7,243.3 Q627.2,255.3 627.1,267.2 Q626.9,279.2 627.0,291.1 Q627.0,303.1 627.7,315.0 Q628.3,326.9 628.0,338.9 Q627.8,350.8 628.1,362.8 Q628.5,374.7 628.7,386.7 Q628.9,398.6 628.5,410.6 L628.0,422.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630.5,420.0 Q607.8,420.0 596.4,419.6 Q585.0,419.1 573.6,419.1 Q562.2,419.1 550.9,419.5 L539.5,420.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542.0,422.5 Q542.5,398.6 542.9,386.7 Q543.2,374.7 542.3,362.8 Q541.4,350.8 541.3,338.9 Q541.1,326.9 541.5,315.0 Q541.9,303.1 541.6,291.1 Q541.4,279.2 541.3,267.2 Q541.3,255.3 541.5,243.3 Q541.8,231.4 541.9,219.4 L542.0,207.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542.0,285.0 Q570.7,285.3 585.0,285.2 Q599.3,285.0 613.7,285.0 L628.0,285.0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="585.0" y="244" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">freezer</text>
+<text x="585.0" y="261" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<text x="585.0" y="348" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">fresh food</text>
+<text x="585.0" y="365" font-size="13" fill="#777" text-anchor="middle" font-weight="normal">just follows</text>
+<polyline points="408.2,244.1 411.2,244.7 413.7,246.5 414.6,249.6 414.9,252.4 415.2,255.1 416.3,258.1 413.9,260.3 413.2,263.3 410.8,265.0 408.0,265.9 405.4,267.4 402.6,266.0 399.9,265.6 397.1,264.8 395.6,262.3 392.8,260.8 392.8,257.7 392.6,254.9 393.2,252.2 393.2,249.2 395.2,247.0 397.1,244.9 399.7,243.5 402.6,242.5 405.7,242.3 408.5,243.5 410.6,245.6 413.0,247.1" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,255.0 Q407.0,251.0 408.5,249.0 L410.0,247.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="235" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FREEZER</text>
+<polyline points="408.0,364.6 410.9,365.2 413.3,366.9 414.2,369.8 415.3,372.3 415.7,375.1 416.0,378.1 414.6,380.7 413.1,383.2 411.0,385.3 408.1,386.1 405.4,387.4 402.4,387.6 399.9,385.5 396.7,385.5 394.7,383.1 393.9,380.2 392.4,377.8 391.8,374.9 391.7,371.8 393.6,369.4 395.0,366.9 396.9,364.5 399.7,363.2 402.6,362.3 405.5,363.2 408.4,363.6 410.6,365.6 413.3,366.9" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,375.0 Q407.0,371.0 408.5,369.0 L410.0,367.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="405" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FRESH FOOD</text>
+<path d="M429.5,299.0 Q457.0,299.4 470.8,299.2 L484.5,299.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482.0,296.5 Q481.4,315.0 481.7,324.2 L482.0,333.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484.5,331.0 Q457.0,331.7 443.2,331.4 L429.5,331.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432.0,333.5 Q433.0,315.0 432.5,305.8 L432.0,296.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450.0,315.0 Q457.0,315.0 460.5,315.0 L464.0,315.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453.5,308.9 Q457.0,315.0 458.8,318.0 L460.5,321.1" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.5,308.9 Q457.0,315.0 455.2,318.0 L453.5,321.1" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="457" y="346" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M486.0,315.0 Q492.5,315.8 495.8,315.4 L499.0,315.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="513.5,306.0 516.2,306.2 518.0,308.0 518.7,310.6 519.0,312.9 519.9,315.1 519.8,317.5 519.2,319.9 517.4,321.7 515.1,322.6 513.7,324.9 511.0,324.2 508.6,325.5 506.6,323.8 504.4,322.9 502.1,321.9 501.7,319.3 500.9,317.2 500.0,314.9 499.9,312.4 500.6,310.0 502.3,308.1 503.9,306.1 506.5,305.6 508.8,304.3 511.2,305.8 513.4,306.1 515.8,306.8 517.3,308.7" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M504.0,321.0 Q510.0,315.0 513.0,312.0 L516.0,309.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="293" font-size="12" fill="#1f1f1f" text-anchor="end" font-weight="normal">valve</text>
+<path d="M519.0,309.0 Q527.8,282.1 531.9,268.6 L536.0,255.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,255.0 Q537.3,260.3 537.9,263.0 L538.6,265.7" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,255.0 Q531.9,258.6 529.8,260.5 L527.8,262.3" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M519.0,321.0 Q527.4,345.6 531.7,357.8 L536.0,370.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,370.0 Q531.8,366.5 529.7,364.7 L527.6,363.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,370.0 Q537.1,364.6 537.7,361.9 L538.3,359.2" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.0,255.0 Q438.0,255.9 447.5,255.4 L457.0,255.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M457.0,255.0 Q456.0,274.5 456.5,284.2 L457.0,294.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M457.0,294.0 Q454.2,289.3 452.7,286.9 L451.3,284.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M457.0,294.0 Q459.8,289.3 461.3,286.9 L462.7,284.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.0,375.0 Q441.8,376.2 453.1,375.6 Q464.5,375.1 475.9,375.1 Q487.2,375.2 498.6,375.1 L510.0,375.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M510.0,375.0 Q509.2,352.0 509.6,340.5 L510.0,329.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M510.0,329.0 Q512.8,333.7 514.3,336.1 L515.7,338.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510.0,329.0 Q507.2,333.7 505.7,336.1 L504.3,338.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M651.5,166.0 Q673.7,166.3 684.8,165.5 Q696.0,164.8 707.1,166.0 Q718.2,167.2 729.3,166.6 Q740.4,166.0 751.5,165.9 Q762.7,165.7 773.8,166.3 Q784.9,166.8 796.0,166.5 Q807.1,166.2 818.2,166.1 Q829.3,166.0 840.5,166.2 Q851.6,166.5 862.7,165.7 Q873.8,164.9 884.9,165.5 Q896.0,166.1 907.2,165.9 Q918.3,165.8 929.4,165.9 L940.5,166.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M938.0,163.5 Q936.8,186.2 936.9,197.6 Q936.9,209.0 937.7,220.4 Q938.6,231.8 938.3,243.1 Q938.1,254.5 938.5,265.9 Q939.0,277.2 938.6,288.6 Q938.2,300.0 937.7,311.4 Q937.2,322.8 937.1,334.1 Q937.0,345.5 937.5,356.9 Q938.1,368.2 938.3,379.6 Q938.5,391.0 938.6,402.4 Q938.8,413.8 938.4,425.1 L938.0,436.5" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940.5,434.0 Q918.3,433.7 907.2,433.3 Q896.0,432.9 884.9,433.9 Q873.8,435.0 862.7,434.1 Q851.6,433.3 840.5,434.3 Q829.3,435.2 818.2,435.0 Q807.1,434.8 796.0,434.8 Q784.9,434.7 773.8,434.1 Q762.7,433.5 751.5,434.0 Q740.4,434.5 729.3,434.4 Q718.2,434.4 707.1,434.0 Q696.0,433.7 684.8,434.4 Q673.7,435.0 662.6,434.5 L651.5,434.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M654.0,436.5 Q654.6,413.8 653.8,402.4 Q653.0,391.0 653.5,379.6 Q654.0,368.2 653.7,356.9 Q653.4,345.5 653.3,334.1 Q653.2,322.8 653.6,311.4 Q654.1,300.0 654.0,288.6 Q653.8,277.2 653.8,265.9 Q653.7,254.5 653.7,243.1 Q653.8,231.8 653.9,220.4 Q654.1,209.0 653.6,197.6 Q653.1,186.2 653.6,174.9 L654.0,163.5" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796.0" y="194" font-size="18" fill="#2a78d6" text-anchor="middle" font-weight="bold">Norman's fridge</text>
+<rect x="842" y="210" width="86" height="75" fill="#2a78d6" fill-opacity=".22"/>
+<path d="M839.5,210.0 Q862.2,209.2 873.6,209.8 Q885.0,210.3 896.4,210.4 Q907.8,210.4 919.1,210.2 L930.5,210.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M928.0,207.5 Q927.9,231.4 927.5,243.3 Q927.1,255.3 927.4,267.2 Q927.7,279.2 927.4,291.1 Q927.1,303.1 927.9,315.0 Q928.7,326.9 928.0,338.9 Q927.4,350.8 927.3,362.8 Q927.2,374.7 927.1,386.7 Q927.0,398.6 927.5,410.6 L928.0,422.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930.5,420.0 Q907.8,420.5 896.4,420.5 Q885.0,420.5 873.6,419.7 Q862.2,418.9 850.9,419.5 L839.5,420.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842.0,422.5 Q841.3,398.6 842.3,386.7 Q843.3,374.7 843.2,362.8 Q843.0,350.8 842.0,338.9 Q841.0,326.9 841.2,315.0 Q841.3,303.1 842.0,291.1 Q842.6,279.2 842.0,267.2 Q841.4,255.3 841.2,243.3 Q841.0,231.4 841.5,219.4 L842.0,207.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842.0,285.0 Q870.7,285.9 885.0,285.3 Q899.3,284.8 913.7,284.9 L928.0,285.0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="885.0" y="244" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">freezer</text>
+<text x="885.0" y="261" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<text x="885.0" y="348" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">fresh food</text>
+<text x="885.0" y="365" font-size="13" fill="#777" text-anchor="middle" font-weight="normal">just follows</text>
+<polyline points="708.5,243.3 710.5,245.7 712.9,247.2 715.0,249.4 714.8,252.4 715.5,255.1 715.9,258.0 715.2,261.0 713.5,263.6 710.3,264.4 708.2,266.3 705.4,267.4 702.5,266.9 699.5,266.5 697.4,264.4 695.5,262.4 694.0,260.2 693.1,257.6 691.9,254.9 692.3,252.0 693.3,249.3 695.6,247.4 697.6,245.5 700.0,244.2 702.6,242.5 705.7,242.2 708.6,243.1 710.5,245.8 712.5,247.6" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.0,255.0 Q707.0,251.0 708.5,249.0 L710.0,247.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="704" y="235" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FREEZER</text>
+<polyline points="708.3,363.9 711.2,364.8 712.8,367.3 714.6,369.5 715.7,372.2 715.9,375.1 715.8,378.0 713.8,380.3 713.2,383.3 711.1,385.4 708.0,385.7 705.3,386.8 702.4,387.3 699.7,386.0 697.4,384.4 695.4,382.5 693.3,380.5 693.2,377.6 691.3,374.9 691.8,371.9 693.1,369.2 694.6,366.5 697.1,364.9 699.9,363.9 702.6,362.9 705.5,363.1 708.7,363.0 711.2,364.7 712.7,367.4" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.0,375.0 Q707.0,371.0 708.5,369.0 L710.0,367.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="704" y="405" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FRESH FOOD</text>
+<path d="M729.5,299.0 Q757.0,299.6 770.8,299.3 L784.5,299.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M782.0,296.5 Q781.3,315.0 781.6,324.2 L782.0,333.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784.5,331.0 Q757.0,330.2 743.2,330.6 L729.5,331.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M732.0,333.5 Q731.8,315.0 731.9,305.8 L732.0,296.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.0,315.0 Q757.0,315.0 760.5,315.0 L764.0,315.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753.5,308.9 Q757.0,315.0 758.8,318.0 L760.5,321.1" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.5,308.9 Q757.0,315.0 755.2,318.0 L753.5,321.1" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="346" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M786.0,315.0 Q792.5,315.7 795.8,315.3 L799.0,315.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="813.8,305.2 815.7,307.0 817.8,308.2 818.2,310.8 819.5,312.8 819.9,315.1 818.8,317.3 818.6,319.6 817.6,321.9 815.7,323.5 813.3,323.9 811.2,325.7 808.7,325.2 806.5,324.0 804.1,323.4 802.4,321.7 801.1,319.6 800.5,317.3 799.1,314.9 800.1,312.5 800.9,310.1 802.2,308.0 803.9,306.0 806.8,306.4 808.9,304.9 811.3,304.7 813.5,306.1 815.6,307.0 816.9,309.0" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M804.0,321.0 Q810.0,315.0 813.0,312.0 L816.0,309.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="293" font-size="12" fill="#1f1f1f" text-anchor="end" font-weight="normal">valve</text>
+<path d="M819.0,309.0 Q827.2,281.9 831.6,268.5 L836.0,255.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,255.0 Q837.3,260.3 837.9,263.0 L838.6,265.7" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,255.0 Q831.9,258.6 829.8,260.5 L827.8,262.3" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M819.0,321.0 Q826.5,345.8 831.3,357.9 L836.0,370.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,370.0 Q831.8,366.5 829.7,364.7 L827.6,363.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,370.0 Q837.1,364.6 837.7,361.9 L838.3,359.2" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.0,255.0 Q738.0,256.2 747.5,255.6 L757.0,255.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M757.0,255.0 Q756.8,274.5 756.9,284.2 L757.0,294.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M757.0,294.0 Q754.2,289.3 752.7,286.9 L751.3,284.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M757.0,294.0 Q759.8,289.3 761.3,286.9 L762.7,284.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.0,375.0 Q741.8,375.8 753.1,374.9 Q764.5,373.9 775.9,374.6 Q787.2,375.3 798.6,375.1 L810.0,375.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M810.0,375.0 Q810.7,352.0 810.3,340.5 L810.0,329.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M810.0,329.0 Q812.8,333.7 814.3,336.1 L815.7,338.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M810.0,329.0 Q807.2,333.7 805.7,336.1 L804.3,338.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="30" y="584.0" font-size="19" fill="#1f1f1f" text-anchor="middle" font-weight="bold" transform="rotate(-90 30 584.0)">Claude Opus 5.5</text>
+<path d="M51.5,450.0 Q73.7,449.1 84.8,449.5 Q96.0,449.9 107.1,449.5 Q118.2,449.1 129.3,449.6 Q140.4,450.0 151.5,450.1 Q162.7,450.3 173.8,449.6 Q184.9,448.9 196.0,450.0 Q207.1,451.2 218.2,450.5 Q229.3,449.8 240.5,449.9 Q251.6,450.1 262.7,450.2 Q273.8,450.3 284.9,450.0 Q296.0,449.7 307.2,449.5 Q318.3,449.4 329.4,449.7 L340.5,450.0" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M338.0,447.5 Q337.6,470.2 337.7,481.6 Q337.8,493.0 338.2,504.4 Q338.6,515.8 338.0,527.1 Q337.4,538.5 338.0,549.9 Q338.5,561.2 338.9,572.6 Q339.3,584.0 339.0,595.4 Q338.7,606.8 338.9,618.1 Q339.2,629.5 339.0,640.9 Q338.9,652.2 338.1,663.6 Q337.3,675.0 337.8,686.4 Q338.3,697.8 338.1,709.1 L338.0,720.5" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M340.5,718.0 Q318.3,717.0 307.2,717.2 Q296.0,717.4 284.9,718.3 Q273.8,719.2 262.7,717.9 Q251.6,716.7 240.5,716.8 Q229.3,716.8 218.2,718.0 Q207.1,719.1 196.0,718.0 Q184.9,716.9 173.8,717.6 Q162.7,718.2 151.5,718.1 Q140.4,718.1 129.3,717.4 Q118.2,716.8 107.1,717.7 Q96.0,718.7 84.8,718.3 Q73.7,717.9 62.6,718.0 L51.5,718.0" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M54.0,720.5 Q55.1,697.8 54.9,686.4 Q54.6,675.0 54.2,663.6 Q53.9,652.2 54.6,640.9 Q55.2,629.5 55.0,618.1 Q54.8,606.8 54.5,595.4 Q54.3,584.0 53.6,572.6 Q53.0,561.2 53.7,549.9 Q54.3,538.5 54.1,527.1 Q53.9,515.8 53.6,504.4 Q53.2,493.0 53.0,481.6 Q52.8,470.2 53.4,458.9 L54.0,447.5" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="196.0" y="478" font-size="18" fill="#1baf7a" text-anchor="middle" font-weight="bold">Common real fridge</text>
+<rect x="242" y="569" width="86" height="135" fill="#1baf7a" fill-opacity=".22"/>
+<path d="M239.5,494.0 Q262.2,494.1 273.6,493.5 Q285.0,493.0 296.4,493.4 Q307.8,493.9 319.1,493.9 L330.5,494.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M328.0,491.5 Q327.6,515.4 327.8,527.3 Q328.1,539.3 328.4,551.2 Q328.6,563.2 328.2,575.1 Q327.8,587.1 328.0,599.0 Q328.2,610.9 327.7,622.9 Q327.3,634.8 327.6,646.8 Q327.9,658.7 327.3,670.7 Q326.7,682.6 327.4,694.6 L328.0,706.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M330.5,704.0 Q307.8,702.8 296.4,703.1 Q285.0,703.4 273.6,704.0 Q262.2,704.7 250.9,704.3 L239.5,704.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242.0,706.5 Q241.0,682.6 242.0,670.7 Q243.0,658.7 242.9,646.8 Q242.7,634.8 242.5,622.9 Q242.3,610.9 242.0,599.0 Q241.6,587.1 241.5,575.1 Q241.4,563.2 241.9,551.2 Q242.5,539.3 242.3,527.3 Q242.2,515.4 242.1,503.4 L242.0,491.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M242.0,569.0 Q270.7,569.2 285.0,569.3 Q299.3,569.3 313.7,569.2 L328.0,569.0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="285.0" y="528" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">freezer</text>
+<text x="285.0" y="545" font-size="13" fill="#777" text-anchor="middle" font-weight="normal">just follows</text>
+<text x="285.0" y="632" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">fresh food</text>
+<text x="285.0" y="649" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<polyline points="108.5,527.4 110.6,529.6 112.7,531.4 115.4,533.1 116.4,536.1 116.7,539.1 114.8,541.8 113.9,544.3 112.6,546.8 110.7,548.8 108.2,550.5 105.3,550.2 102.4,551.0 99.9,549.5 97.5,548.2 94.7,547.1 93.2,544.5 92.1,541.8 92.2,538.9 92.4,536.0 93.9,533.6 95.3,531.2 97.0,528.7 99.6,527.2 102.7,527.8 105.5,527.8 108.5,527.3 111.0,529.0 113.4,530.8" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.0,539.0 Q107.0,535.0 108.5,533.0 L110.0,531.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="519" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FREEZER</text>
+<polyline points="108.3,647.9 110.6,649.5 113.5,650.8 114.5,653.6 115.9,656.2 116.9,659.1 115.3,661.9 114.7,664.7 113.2,667.3 111.2,669.6 108.1,670.1 105.3,670.7 102.5,670.2 99.4,670.8 97.5,668.2 95.5,666.4 93.2,664.5 92.4,661.8 91.7,658.9 92.7,656.1 93.0,653.1 95.7,651.5 97.6,649.5 99.7,647.5 102.7,647.8 105.5,647.5 108.5,647.4 111.1,648.9 112.8,651.4" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M104.0,659.0 Q107.0,655.0 108.5,653.0 L110.0,651.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="104" y="689" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FRESH FOOD</text>
+<path d="M129.5,583.0 Q157.0,582.6 170.8,582.8 L184.5,583.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M182.0,580.5 Q181.4,599.0 181.7,608.2 L182.0,617.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184.5,615.0 Q157.0,615.3 143.2,615.2 L129.5,615.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M132.0,617.5 Q131.0,599.0 131.5,589.8 L132.0,580.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M150.0,599.0 Q157.0,599.0 160.5,599.0 L164.0,599.0" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M153.5,592.9 Q157.0,599.0 158.8,602.0 L160.5,605.1" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160.5,592.9 Q157.0,599.0 155.2,602.0 L153.5,605.1" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="157" y="576" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M186.0,599.0 Q192.5,600.1 195.8,599.6 L199.0,599.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="213.9,589.0 215.7,590.9 218.0,592.1 218.6,594.6 219.4,596.8 219.8,599.1 220.4,601.7 219.4,604.1 217.1,605.4 215.5,607.1 213.4,608.2 211.1,608.7 208.7,608.7 206.4,608.1 204.6,606.7 202.4,605.6 200.6,603.8 200.2,601.3 199.4,598.9 200.2,596.5 201.7,594.6 202.2,592.0 204.0,590.2 206.7,590.0 209.0,589.9 211.3,589.1 213.7,589.6 215.8,590.7 218.2,591.9" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M204.0,605.0 Q210.0,599.0 213.0,596.0 L216.0,593.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="216" y="627" font-size="12" fill="#1f1f1f" text-anchor="end" font-weight="normal">valve</text>
+<path d="M219.0,593.0 Q228.3,566.2 232.1,552.6 L236.0,539.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,539.0 Q237.3,544.3 237.9,547.0 L238.6,549.7" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,539.0 Q231.9,542.6 229.8,544.5 L227.8,546.3" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M219.0,605.0 Q226.8,629.7 231.4,641.9 L236.0,654.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,654.0 Q231.8,650.5 229.7,648.7 L227.6,647.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236.0,654.0 Q237.1,648.6 237.7,645.9 L238.3,643.2" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119.0,539.0 Q141.8,539.6 153.1,539.8 Q164.5,540.0 175.9,539.0 Q187.2,537.9 198.6,538.5 L210.0,539.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M210.0,539.0 Q209.7,562.0 209.8,573.5 L210.0,585.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M210.0,585.0 Q207.2,580.3 205.7,577.9 L204.3,575.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M210.0,585.0 Q212.8,580.3 214.3,577.9 L215.7,575.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M119.0,659.0 Q138.0,659.4 147.5,659.2 L157.0,659.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M157.0,659.0 Q156.3,639.5 156.7,629.8 L157.0,620.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M157.0,620.0 Q159.8,624.7 161.3,627.1 L162.7,629.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M157.0,620.0 Q154.2,624.7 152.7,627.1 L151.3,629.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M351.5,450.0 Q373.7,450.1 384.8,450.4 Q396.0,450.7 407.1,450.2 Q418.2,449.7 429.3,449.7 Q440.4,449.6 451.5,450.4 Q462.7,451.2 473.8,450.8 Q484.9,450.4 496.0,450.2 Q507.1,450.0 518.2,450.0 Q529.3,450.1 540.5,450.3 Q551.6,450.6 562.7,450.6 Q573.8,450.5 584.9,450.8 Q596.0,451.1 607.2,450.4 Q618.3,449.8 629.4,449.9 L640.5,450.0" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M638.0,447.5 Q637.2,470.2 637.4,481.6 Q637.6,493.0 637.3,504.4 Q637.1,515.8 637.1,527.1 Q637.2,538.5 637.2,549.9 Q637.1,561.2 637.1,572.6 Q637.0,584.0 636.9,595.4 Q636.8,606.8 637.2,618.1 Q637.6,629.5 637.8,640.9 Q637.9,652.2 637.7,663.6 Q637.5,675.0 637.3,686.4 Q637.2,697.8 637.6,709.1 L638.0,720.5" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M640.5,718.0 Q618.3,718.2 607.2,718.2 Q596.0,718.2 584.9,718.6 Q573.8,718.9 562.7,718.1 Q551.6,717.4 540.5,717.0 Q529.3,716.7 518.2,717.5 Q507.1,718.3 496.0,718.6 Q484.9,718.9 473.8,718.8 Q462.7,718.8 451.5,718.5 Q440.4,718.2 429.3,718.4 Q418.2,718.5 407.1,717.7 Q396.0,716.8 384.8,718.0 Q373.7,719.1 362.6,718.6 L351.5,718.0" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M354.0,720.5 Q353.5,697.8 353.3,686.4 Q353.0,675.0 353.7,663.6 Q354.4,652.2 354.6,640.9 Q354.7,629.5 353.9,618.1 Q353.2,606.8 353.0,595.4 Q352.9,584.0 353.4,572.6 Q353.9,561.2 354.1,549.9 Q354.2,538.5 354.6,527.1 Q355.1,515.8 353.9,504.4 Q352.8,493.0 352.9,481.6 Q353.0,470.2 353.5,458.9 L354.0,447.5" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="496.0" y="478" font-size="18" fill="#1baf7a" text-anchor="middle" font-weight="bold">Common real fridge</text>
+<rect x="542" y="569" width="86" height="135" fill="#1baf7a" fill-opacity=".22"/>
+<path d="M539.5,494.0 Q562.2,493.2 573.6,493.2 Q585.0,493.3 596.4,493.3 Q607.8,493.3 619.1,493.7 L630.5,494.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M628.0,491.5 Q627.4,515.4 627.6,527.3 Q627.8,539.3 628.2,551.2 Q628.7,563.2 628.8,575.1 Q628.8,587.1 628.7,599.0 Q628.6,610.9 628.7,622.9 Q628.9,634.8 628.1,646.8 Q627.3,658.7 627.9,670.7 Q628.5,682.6 628.2,694.6 L628.0,706.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M630.5,704.0 Q607.8,703.9 596.4,703.5 Q585.0,703.2 573.6,703.6 Q562.2,704.1 550.9,704.0 L539.5,704.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542.0,706.5 Q541.4,682.6 542.2,670.7 Q543.0,658.7 543.0,646.8 Q543.1,634.8 542.3,622.9 Q541.6,610.9 541.9,599.0 Q542.1,587.1 542.7,575.1 Q543.2,563.2 542.6,551.2 Q542.0,539.3 541.6,527.3 Q541.3,515.4 541.6,503.4 L542.0,491.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M542.0,569.0 Q570.7,567.8 585.0,569.0 Q599.3,570.2 613.7,569.6 L628.0,569.0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="585.0" y="528" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">freezer</text>
+<text x="585.0" y="545" font-size="13" fill="#777" text-anchor="middle" font-weight="normal">just follows</text>
+<text x="585.0" y="632" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">fresh food</text>
+<text x="585.0" y="649" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<polyline points="408.5,527.3 410.8,529.4 413.1,531.1 414.7,533.5 415.3,536.3 416.9,539.1 415.9,542.0 414.2,544.4 412.3,546.4 410.7,548.9 408.1,550.0 405.4,551.5 402.4,551.3 399.6,550.4 397.5,548.3 395.4,546.5 393.6,544.3 392.7,541.7 391.3,538.9 392.3,536.0 393.2,533.2 394.4,530.4 397.5,529.4 399.8,527.7 402.7,527.7 405.6,526.6 408.0,528.7 411.2,528.7 413.5,530.7" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,539.0 Q407.0,535.0 408.5,533.0 L410.0,531.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="519" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FREEZER</text>
+<polyline points="408.1,648.5 410.7,649.5 413.3,650.9 414.0,653.8 415.6,656.2 415.9,659.1 416.4,662.2 414.7,664.7 413.4,667.5 410.5,668.6 408.3,670.7 405.3,670.8 402.4,671.6 399.9,669.5 396.8,669.3 395.3,666.5 393.3,664.5 392.3,661.8 392.6,658.9 391.8,655.9 393.7,653.5 395.3,651.2 397.7,649.7 400.0,648.1 402.7,647.1 405.6,646.7 408.3,648.1 411.1,648.9 412.5,651.6" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M404.0,659.0 Q407.0,655.0 408.5,653.0 L410.0,651.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="404" y="689" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FRESH FOOD</text>
+<path d="M429.5,583.0 Q457.0,582.9 470.8,583.0 L484.5,583.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M482.0,580.5 Q480.8,599.0 481.4,608.2 L482.0,617.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M484.5,615.0 Q457.0,614.1 443.2,614.6 L429.5,615.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M432.0,617.5 Q432.4,599.0 432.2,589.8 L432.0,580.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M450.0,599.0 Q457.0,599.0 460.5,599.0 L464.0,599.0" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M453.5,592.9 Q457.0,599.0 458.8,602.0 L460.5,605.1" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M460.5,592.9 Q457.0,599.0 455.2,602.0 L453.5,605.1" fill="none" stroke="#1baf7a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="457" y="576" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M486.0,599.0 Q492.5,598.3 495.8,598.7 L499.0,599.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="513.7,589.6 515.7,590.9 516.9,593.0 519.7,594.0 520.3,596.6 519.5,599.1 519.9,601.5 518.5,603.5 517.3,605.5 515.7,607.3 513.3,608.0 511.1,608.6 508.7,608.7 506.3,608.6 504.5,606.8 502.9,605.2 500.7,603.8 500.6,601.2 499.2,598.9 500.2,596.5 500.8,594.1 502.8,592.5 504.1,590.2 506.8,590.3 508.9,589.7 511.2,589.8 513.7,589.4 516.0,590.5 517.1,592.8" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M504.0,605.0 Q510.0,599.0 513.0,596.0 L516.0,593.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="516" y="627" font-size="12" fill="#1f1f1f" text-anchor="end" font-weight="normal">valve</text>
+<path d="M519.0,593.0 Q528.3,566.3 532.2,552.6 L536.0,539.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,539.0 Q537.3,544.3 537.9,547.0 L538.6,549.7" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,539.0 Q531.9,542.6 529.8,544.5 L527.8,546.3" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M519.0,605.0 Q528.2,629.3 532.1,641.6 L536.0,654.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,654.0 Q531.8,650.5 529.7,648.7 L527.6,647.0" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M536.0,654.0 Q537.1,648.6 537.7,645.9 L538.3,643.2" fill="none" stroke="#1baf7a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.0,539.0 Q441.8,538.8 453.1,538.3 Q464.5,537.9 475.9,539.0 Q487.2,540.1 498.6,539.5 L510.0,539.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M510.0,539.0 Q510.2,562.0 510.1,573.5 L510.0,585.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M510.0,585.0 Q507.2,580.3 505.7,577.9 L504.3,575.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M510.0,585.0 Q512.8,580.3 514.3,577.9 L515.7,575.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M419.0,659.0 Q438.0,659.7 447.5,659.3 L457.0,659.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M457.0,659.0 Q457.8,639.5 457.4,629.8 L457.0,620.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M457.0,620.0 Q459.8,624.7 461.3,627.1 L462.7,629.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M457.0,620.0 Q454.2,624.7 452.7,627.1 L451.3,629.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M651.5,450.0 Q673.7,449.8 684.8,449.3 Q696.0,448.7 707.1,449.2 Q718.2,449.7 729.3,450.1 Q740.4,450.5 751.5,450.9 Q762.7,451.3 773.8,451.0 Q784.9,450.8 796.0,450.6 Q807.1,450.4 818.2,450.3 Q829.3,450.3 840.5,449.5 Q851.6,448.7 862.7,449.2 Q873.8,449.6 884.9,449.6 Q896.0,449.6 907.2,450.0 Q918.3,450.4 929.4,450.2 L940.5,450.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M938.0,447.5 Q939.0,470.2 938.7,481.6 Q938.3,493.0 938.1,504.4 Q938.0,515.8 937.6,527.1 Q937.2,538.5 937.2,549.9 Q937.2,561.2 937.4,572.6 Q937.7,584.0 938.3,595.4 Q938.9,606.8 938.1,618.1 Q937.3,629.5 937.1,640.9 Q937.0,652.2 937.4,663.6 Q937.9,675.0 938.1,686.4 Q938.4,697.8 938.2,709.1 L938.0,720.5" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M940.5,718.0 Q918.3,718.0 907.2,718.5 Q896.0,718.9 884.9,718.2 Q873.8,717.4 862.7,717.1 Q851.6,716.7 840.5,717.3 Q829.3,718.0 818.2,717.7 Q807.1,717.4 796.0,717.3 Q784.9,717.1 773.8,718.0 Q762.7,718.8 751.5,717.8 Q740.4,716.8 729.3,717.3 Q718.2,717.7 707.1,718.2 Q696.0,718.8 684.8,718.9 Q673.7,719.1 662.6,718.5 L651.5,718.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M654.0,720.5 Q653.3,697.8 653.8,686.4 Q654.2,675.0 654.4,663.6 Q654.5,652.2 654.0,640.9 Q653.6,629.5 654.3,618.1 Q655.1,606.8 654.4,595.4 Q653.6,584.0 653.8,572.6 Q653.9,561.2 653.5,549.9 Q653.0,538.5 654.1,527.1 Q655.2,515.8 654.1,504.4 Q653.1,493.0 654.1,481.6 Q655.1,470.2 654.5,458.9 L654.0,447.5" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796.0" y="478" font-size="18" fill="#2a78d6" text-anchor="middle" font-weight="bold">Norman's fridge</text>
+<rect x="842" y="494" width="86" height="75" fill="#2a78d6" fill-opacity=".22"/>
+<path d="M839.5,494.0 Q862.2,494.1 873.6,494.1 Q885.0,494.2 896.4,494.2 Q907.8,494.2 919.1,494.1 L930.5,494.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M928.0,491.5 Q928.6,515.4 927.8,527.3 Q926.9,539.3 926.8,551.2 Q926.7,563.2 926.9,575.1 Q927.2,587.1 927.5,599.0 Q927.7,610.9 928.4,622.9 Q929.0,634.8 928.1,646.8 Q927.2,658.7 927.9,670.7 Q928.5,682.6 928.3,694.6 L928.0,706.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M930.5,704.0 Q907.8,703.0 896.4,703.8 Q885.0,704.7 873.6,704.2 Q862.2,703.8 850.9,703.9 L839.5,704.0" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842.0,706.5 Q842.9,682.6 842.0,670.7 Q841.2,658.7 841.7,646.8 Q842.1,634.8 841.5,622.9 Q840.9,610.9 840.8,599.0 Q840.8,587.1 841.0,575.1 Q841.2,563.2 842.2,551.2 Q843.3,539.3 843.2,527.3 Q843.1,515.4 842.6,503.4 L842.0,491.5" fill="none" stroke="#1f1f1f" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M842.0,569.0 Q870.7,569.4 885.0,569.0 Q899.3,568.5 913.7,568.7 L928.0,569.0" fill="none" stroke="#1f1f1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="885.0" y="528" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">freezer</text>
+<text x="885.0" y="545" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="bold">controlled</text>
+<text x="885.0" y="632" font-size="13" fill="#1f1f1f" text-anchor="middle" font-weight="normal">fresh food</text>
+<text x="885.0" y="649" font-size="13" fill="#777" text-anchor="middle" font-weight="normal">just follows</text>
+<polyline points="708.5,527.5 711.1,528.8 712.9,531.3 714.8,533.4 716.2,536.1 715.1,539.1 715.1,541.8 714.5,544.6 712.4,546.6 710.6,548.8 708.2,550.4 705.3,550.3 702.5,550.9 699.8,549.8 697.0,548.9 695.2,546.7 693.1,544.6 693.1,541.6 691.7,538.9 693.0,536.2 692.7,532.9 695.0,530.8 697.3,529.1 699.9,527.9 702.6,526.9 705.6,526.8 708.5,527.4 711.2,528.8 713.0,531.1" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.0,539.0 Q707.0,535.0 708.5,533.0 L710.0,531.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="704" y="519" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FREEZER</text>
+<polyline points="708.6,647.2 711.3,648.7 712.9,651.2 714.6,653.6 715.8,656.2 716.7,659.1 715.7,662.0 714.6,664.7 712.8,667.0 711.1,669.5 708.0,670.0 705.3,670.1 702.4,671.3 699.4,670.9 696.9,669.2 694.8,667.0 692.9,664.7 692.7,661.7 691.8,658.9 693.1,656.2 694.0,653.7 695.2,651.0 697.3,649.1 699.9,647.9 702.7,647.9 705.6,646.8 708.4,647.8 710.6,649.6 712.8,651.3" fill="#fff" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M704.0,659.0 Q707.0,655.0 708.5,653.0 L710.0,651.0" fill="none" stroke="#1f1f1f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="704" y="689" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">FRESH FOOD</text>
+<path d="M729.5,583.0 Q757.0,582.3 770.8,582.7 L784.5,583.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M782.0,580.5 Q783.1,599.0 782.6,608.2 L782.0,617.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M784.5,615.0 Q757.0,613.9 743.2,614.5 L729.5,615.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M732.0,617.5 Q733.2,599.0 732.6,589.8 L732.0,580.5" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M750.0,599.0 Q757.0,599.0 760.5,599.0 L764.0,599.0" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M753.5,592.9 Q757.0,599.0 758.8,602.0 L760.5,605.1" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M760.5,592.9 Q757.0,599.0 755.2,602.0 L753.5,605.1" fill="none" stroke="#2a78d6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="757" y="630" font-size="12" fill="#1f1f1f" text-anchor="middle" font-weight="normal">cooling unit</text>
+<path d="M786.0,599.0 Q792.5,599.8 795.8,599.4 L799.0,599.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="813.4,590.1 816.0,590.5 817.6,592.4 819.5,594.1 819.0,596.9 820.5,599.1 819.0,601.3 818.9,603.8 818.0,606.2 815.1,606.5 813.3,607.9 811.1,608.6 808.8,608.6 806.7,607.6 803.8,607.8 802.0,605.9 801.3,603.5 800.5,601.3 799.8,598.9 801.1,596.7 801.9,594.7 802.0,591.8 804.6,591.0 806.5,589.6 808.8,588.3 811.4,588.2 813.6,589.7 815.4,591.2 817.3,592.7" fill="#fff" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M804.0,605.0 Q810.0,599.0 813.0,596.0 L816.0,593.0" fill="none" stroke="#1f1f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="816" y="577" font-size="12" fill="#1f1f1f" text-anchor="end" font-weight="normal">valve</text>
+<path d="M819.0,593.0 Q828.5,566.3 832.2,552.7 L836.0,539.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,539.0 Q837.3,544.3 837.9,547.0 L838.6,549.7" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,539.0 Q831.9,542.6 829.8,544.5 L827.8,546.3" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M819.0,605.0 Q827.9,629.4 831.9,641.7 L836.0,654.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,654.0 Q831.8,650.5 829.7,648.7 L827.6,647.0" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M836.0,654.0 Q837.1,648.6 837.7,645.9 L838.3,643.2" fill="none" stroke="#2a78d6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.0,539.0 Q738.0,540.0 747.5,539.5 L757.0,539.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M757.0,539.0 Q755.7,558.5 756.4,568.2 L757.0,578.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M757.0,578.0 Q754.2,573.3 752.7,570.9 L751.3,568.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M757.0,578.0 Q759.8,573.3 761.3,570.9 L762.7,568.6" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M719.0,659.0 Q741.8,658.2 753.1,659.1 Q764.5,660.0 775.9,658.9 Q787.2,657.8 798.6,658.4 L810.0,659.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M810.0,659.0 Q809.0,636.0 809.5,624.5 L810.0,613.0" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 6"/>
+<path d="M810.0,613.0 Q812.8,617.7 814.3,620.1 L815.7,622.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M810.0,613.0 Q807.2,617.7 805.7,620.1 L804.3,622.4" fill="none" stroke="#1f1f1f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
