@@ -105,9 +105,6 @@ test('Forum introduces the community before its two original featured posts', as
   const ForumPage = load('app/forum/page.tsx').default;
   const html = render(ForumPage);
   assert.match(html, /<h1[^>]*>Community forum<\/h1>/);
-  const alias = load('app/blog/page.tsx');
-  assert.equal(render(alias.default), html);
-  assert.equal(alias.metadata.alternates.canonical, '/forum');
   assert.ok(html.indexOf('Community forum') < html.indexOf('Featured posts'));
   assert.equal((html.match(/<article\b/g) || []).length, 2);
   const posts = load('lib/forum-posts.ts');
@@ -125,6 +122,36 @@ test('Forum introduces the community before its two original featured posts', as
   assert.doesNotMatch(html, /implicit-agent-behavior/);
   assert.ok(html.includes('href="https://forum.humanstudy-hub.com/"'));
   assert.ok(html.includes('src="/images/forum-discussions.webp"'));
+});
+
+test('Blog lists the team posts newest first and renders each with contents when it has sections', async () => {
+  const posts = load('lib/blog-posts.ts', { 'server-only': {} });
+  const html = render(load('app/blog/page.tsx').default);
+  assert.match(html, /<h1[^>]*>Notes from our research<\/h1>/);
+  assert.equal((html.match(/<article\b/g) || []).length, posts.blogPosts.length);
+  const dates = posts.blogPosts.map(post => post.date);
+  assert.deepEqual(dates, [...dates].sort().reverse());
+  assert.ok(posts.blogPosts.some(post => post.authors.includes('Yuanjun Feng')));
+  assert.equal(posts.blogPosts.filter(post => /CoBRA|Calibrating|Implicit/i.test(post.title)).length, 1);
+  assert.ok(html.includes('href="/forum"'));
+  const Article = load('app/blog/[slug]/page.tsx').default;
+  for (const post of posts.blogPosts) {
+    assert.ok(html.includes(`href="/blog/${post.slug}"`));
+    const markdown = fs.readFileSync(path.join(root, 'content/blog', `${post.slug}.md`), 'utf8');
+    for (const [, src] of markdown.matchAll(/!\[[^\]]*\]\((\/[^ )]+)/g)) {
+      assert.ok(fs.existsSync(path.join(root, 'public', src)), `${post.slug} image ${src}`);
+    }
+    if (post.cover) assert.ok(fs.existsSync(path.join(root, 'public', post.cover.src)), post.cover.src);
+    const article = renderToStaticMarkup(await Article({ params: Promise.resolve({ slug: post.slug }) }));
+    assert.ok(article.includes(post.title) && article.includes(post.authors));
+    assert.match(article, /<h2 id="references">References<\/h2>/);
+    const sections = posts.blogSections(markdown);
+    assert.equal(article.includes('aria-label="Contents"'), sections.length >= 3, post.slug);
+    for (const section of sections) assert.ok(article.includes(`id="${section.id}"`), section.id);
+    if (post.source) assert.ok(article.includes(post.source.href));
+  }
+  const cobra = posts.blogSections(fs.readFileSync(path.join(root, 'content/blog/calibrating-agent-behavior.md'), 'utf8'));
+  assert.ok(cobra.length >= 3);
 });
 
 test('featured post relay returns the original Markdown and rejects drafts and mismatched IDs', async () => {
