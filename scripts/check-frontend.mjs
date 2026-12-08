@@ -66,7 +66,7 @@ const fixtureServer = createServer((request, response) => {
 });
 const report = { passed: false, views: [], checks: [], runtimeErrors: [], runtimeErrorDetails: [], blockedWrites: [], mockedAuthActions: [], checkedAt: new Date().toISOString() };
 const navigation = [
-  ['Blog', '/blog'], ['Study Library', '/studies'], ['Product', '/download'],
+  ['Blog', '/blog'], ['Forum', '/forum'], ['Study Library', '/studies'], ['Product', '/download'],
   ['Research', '/research'], ['Partnerships', '/collaboration'], ['Account', '/account'],
 ];
 let server;
@@ -236,7 +236,7 @@ try {
     await page.screenshot({ path: path.join(output, `home-${width}.png`), fullPage: true });
     report.views.push({ page: '/', width, ...layout });
   }
-  report.checks.push('Responsive homepage, interactive research scene and all six navigation destinations');
+  report.checks.push('Responsive homepage, interactive research scene and all seven navigation destinations');
 
   for (const width of [1280, 820, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });

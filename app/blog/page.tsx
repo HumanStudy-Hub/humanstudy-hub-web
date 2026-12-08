@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { blogPosts } from "@/lib/blog-posts";
-import folio from "@/components/folio-page.module.css";
 import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
@@ -20,12 +19,6 @@ export default function BlogPage() {
             Essays by the HumanStudy-Hub team on simulating people with LLMs, calibrating agents, and making human studies reproducible.
           </p>
         </div>
-        <aside className={styles.community} aria-labelledby="blog-community">
-          <p className={styles.kicker}>Community</p>
-          <h2 id="blog-community">Join the community &amp; discussion</h2>
-          <p>Ask questions, share your results, and talk about these posts on the HumanStudy Forum.</p>
-          <Link className={folio.button} href="/forum">Join the Forum <span aria-hidden="true">→</span></Link>
-        </aside>
       </header>
       <div className={styles.entries}>
         {blogPosts.map(post => {

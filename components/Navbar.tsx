@@ -7,10 +7,9 @@ import { isStudioEditorRoute } from "@/lib/studio/editor-route";
 import SiteLogo from "@/components/SiteLogo";
 import styles from "./site-chrome.module.css";
 
-// The Forum has no tab of its own for now: it is reached from the Blog, which stays
-// highlighted on /forum pages.
 const links: readonly { name: string; href: string; also?: readonly string[] }[] = [
-  { name: "Blog", href: "/blog", also: ["/forum"] },
+  { name: "Blog", href: "/blog" },
+  { name: "Forum", href: "/forum" },
   { name: "Study Library", href: "/studies" },
   { name: "Product", href: "/download" },
   { name: "Research", href: "/research" },

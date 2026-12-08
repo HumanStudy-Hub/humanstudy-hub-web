@@ -59,7 +59,7 @@ const Navbar = load('components/Navbar.tsx').default;
 const Footer = load('components/Footer.tsx').default;
 const Home = load('app/page.tsx').default;
 const render = component => renderToStaticMarkup(React.createElement(component));
-const destinations = ['/blog', '/studies', '/download', '/research', '/collaboration', '/account'];
+const destinations = ['/blog', '/forum', '/studies', '/download', '/research', '/collaboration', '/account'];
 
 test('public navigation preserves every existing destination on desktop and mobile', () => {
   for (pathname of ['/', '/blog', '/forum', '/studies', '/account', '/download', '/research', '/collaboration']) {
@@ -71,16 +71,16 @@ test('public navigation preserves every existing destination on desktop and mobi
     }
     assert.match(html, /<details[^>]*>.*<summary/s);
     assert.doesNotMatch(html, /<details[^>]*\sopen(?:\s|>)/);
-    assert.doesNotMatch(html, /href="\/forum"/, 'the Forum is reached from the Blog, not the nav');
   }
 });
 
-test('the Blog tab stays current on Forum pages', () => {
-  for (pathname of ['/forum', '/forum/beyond-human-likeness-preserving-the-human-trace', '/blog/what-are-we-simulating']) {
-    assert.match(render(Navbar), /href="\/blog"[^>]*aria-current="page"/, pathname);
-  }
-  pathname = '/forums';
-  assert.doesNotMatch(render(Navbar), /aria-current="page"/);
+test('Blog leads the nav and Forum follows it as its own tab', () => {
+  pathname = '/';
+  const html = render(Navbar);
+  assert.ok(html.indexOf('href="/blog"') < html.indexOf('href="/forum"'));
+  pathname = '/forum/beyond-human-likeness-preserving-the-human-trace';
+  assert.match(render(Navbar), /href="\/forum"[^>]*aria-current="page"/);
+  assert.doesNotMatch(render(Navbar), /href="\/blog"[^>]*aria-current="page"/);
 });
 
 test('active navigation identifies the current section without matching similar route names', () => {
@@ -142,7 +142,6 @@ test('Blog lists the team posts newest first and renders each with contents when
   assert.deepEqual(dates, [...dates].sort().reverse());
   assert.ok(posts.blogPosts.some(post => post.authors.includes('Yuanjun Feng')));
   assert.equal(posts.blogPosts.filter(post => /CoBRA|Calibrating|Implicit/i.test(post.title)).length, 1);
-  assert.ok(html.includes('href="/forum"'));
   const Article = load('app/blog/[slug]/page.tsx').default;
   for (const post of posts.blogPosts) {
     assert.ok(html.includes(`href="/blog/${post.slug}"`));

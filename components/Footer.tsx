@@ -15,6 +15,7 @@ export default function Footer() {
         </p>
         <nav aria-label="Footer navigation" className={styles.footerLinks}>
           <Link href="/blog">Blog</Link>
+          <Link href="/forum">Forum</Link>
           <Link href="/download">Product</Link>
           <Link href="/collaboration">Contact</Link>
         </nav>
