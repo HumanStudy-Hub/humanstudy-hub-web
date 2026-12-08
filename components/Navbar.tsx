@@ -7,15 +7,18 @@ import { isStudioEditorRoute } from "@/lib/studio/editor-route";
 import SiteLogo from "@/components/SiteLogo";
 import styles from "./site-chrome.module.css";
 
-const links = [
-  { name: "Forum", href: "/forum" },
+// The Forum has no tab of its own for now: it is reached from the Blog, which stays
+// highlighted on /forum pages.
+const links: readonly { name: string; href: string; also?: readonly string[] }[] = [
+  { name: "Blog", href: "/blog", also: ["/forum"] },
   { name: "Study Library", href: "/studies" },
   { name: "Product", href: "/download" },
   { name: "Research", href: "/research" },
-  { name: "Blog", href: "/blog" },
   { name: "Partnerships", href: "/collaboration" },
   { name: "Account", href: "/account" },
-] as const;
+];
+
+const within = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
 function NavigationLinks({
   pathname,
@@ -25,7 +28,7 @@ function NavigationLinks({
   onSelect?: MouseEventHandler<HTMLAnchorElement>;
 }) {
   return links.map((link) => {
-    const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+    const active = [link.href, ...(link.also ?? [])].some(href => within(pathname, href));
 
     return (
       <li key={link.href}>
