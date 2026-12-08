@@ -148,7 +148,8 @@ test('Blog lists the team posts newest first and renders each with contents when
     const sections = posts.blogSections(markdown);
     assert.equal(article.includes('aria-label="Contents"'), sections.length >= 3, post.slug);
     for (const section of sections) assert.ok(article.includes(`id="${section.id}"`), section.id);
-    if (post.source) assert.ok(article.includes(post.source.href));
+    if (post.authors.includes('Xuan Liu')) assert.match(post.source?.links[0].href ?? '', /^https:\/\/xuanl17\.github\.io\/blog\//, post.slug);
+    for (const link of post.source?.links ?? []) assert.ok(article.includes(`href="${link.href}"`), link.href);
   }
   const cobra = posts.blogSections(fs.readFileSync(path.join(root, 'content/blog/calibrating-agent-behavior.md'), 'utf8'));
   assert.ok(cobra.length >= 3);

@@ -10,8 +10,8 @@ export type BlogPost = {
   dateLabel: string;
   description: string;
   cover?: { src: string; width: number; height: number; alt: string };
-  /** Where the post first appeared, when it was published somewhere else first. */
-  source?: { label: string; href: string };
+  /** Where the post first appeared. Several links when this post merges several originals. */
+  source?: { site: string; links: { href: string; title?: string }[] };
 };
 
 // Newest first. The Markdown for each post lives in content/blog/<slug>.md.
@@ -24,6 +24,7 @@ export const blogPosts: readonly BlogPost[] = [
     dateLabel: "November 29, 2026",
     description: "We see simulation as a bridge from the mental model to the real system, with three parts: elicitation, acting and generalization.",
     cover: { src: "/blog/what-are-we-simulating/bridge.jpg", width: 2000, height: 953, alt: "Simulation drawn as a bridge from the mental model to the system." },
+    source: { site: "Xuan Liu\u2019s blog", links: [{ href: "https://xuanl17.github.io/blog/what-are-we-simulating.html" }] },
   },
   {
     slug: "beyond-human-likeness-preserving-the-human-trace",
@@ -33,7 +34,7 @@ export const blogPosts: readonly BlogPost[] = [
     dateLabel: "November 9, 2026",
     description: "A reflection on preserving human choices and contributions when AI can imitate human behavior.",
     cover: { src: "/blog/covers/beyond-human-likeness-preserving-the-human-trace.svg", width: 1200, height: 630, alt: "A fingerprint whose ridges dissolve into rows of data." },
-    source: { label: "HumanStudy Forum", href: "https://forum.humanstudy-hub.com/posts/6RCpqzAsG8bnsYNgC/beyond-human-likeness-preserving-the-human-trace" },
+    source: { site: "the HumanStudy Forum", links: [{ href: "https://forum.humanstudy-hub.com/posts/6RCpqzAsG8bnsYNgC/beyond-human-likeness-preserving-the-human-trace" }] },
   },
   {
     slug: "reproducible-human-studies",
@@ -43,6 +44,7 @@ export const blogPosts: readonly BlogPost[] = [
     dateLabel: "March 10, 2026",
     description: "Toward frictionless reproducibility in human studies: share an experiment, run it again, and build on it.",
     cover: { src: "/blog/covers/reproducible-human-studies.svg", width: 1200, height: 630, alt: "A study written like code, with branches for a rerun, a pilot with new wording, and agents as participants." },
+    source: { site: "Xuan Liu\u2019s blog", links: [{ href: "https://xuanl17.github.io/blog/reproducible-human-studies.html" }] },
   },
   {
     slug: "calibrating-agent-behavior",
@@ -52,6 +54,13 @@ export const blogPosts: readonly BlogPost[] = [
     dateLabel: "September 23, 2025",
     description: "The same character description can produce different behavior across models. How CoBRA measures and calibrates agent behavior, so the same behavior can be reproduced on any model.",
     cover: { src: "/blog/covers/calibrating-agent-behavior.svg", width: 1200, height: 630, alt: "Three models start at different scores and are calibrated to the same target, through specify, measure, adjust and measure again." },
+    source: {
+      site: "Xuan Liu\u2019s blog",
+      links: [
+        { href: "https://xuanl17.github.io/blog/implicit-agent-behavior.html", title: "Can Implicit Language Reliably Control Agent Behavior?" },
+        { href: "https://xuanl17.github.io/blog/calibrating-agent-behavior.html", title: "Calibrating Agents for Quantifiable, Reproducible Behavior" },
+      ],
+    },
   },
   {
     slug: "hallucination-social-intelligence",
@@ -61,6 +70,7 @@ export const blogPosts: readonly BlogPost[] = [
     dateLabel: "April 17, 2025",
     description: "If all we want is a correct answer, hallucination is a bug. If we want social intelligence, part of it may be a feature.",
     cover: { src: "/blog/hallucination-social-pair.jpg", width: 1254, height: 628, alt: "Two-panel comic: hallucination marked as a bug, then agents and people getting along, marked as a feature." },
+    source: { site: "Xuan Liu\u2019s blog", links: [{ href: "https://xuanl17.github.io/blog/hallucination-social-intelligence.html" }] },
   },
 ];
 
