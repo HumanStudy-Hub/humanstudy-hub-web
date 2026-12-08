@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BlogTabs from "@/components/BlogTabs";
 import { blogPosts } from "@/lib/blog-posts";
 import styles from "./blog.module.css";
 
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function BlogPage() {
   return (
     <div className={styles.listPage}>
+      <BlogTabs current="posts" />
       <header className={styles.listHeader}>
         <div>
           <p className={styles.kicker}>Blog</p>

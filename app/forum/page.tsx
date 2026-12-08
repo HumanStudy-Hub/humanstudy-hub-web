@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import ArrowRight from "@/components/ArrowRight";
+import BlogTabs from "@/components/BlogTabs";
 import folio from "@/components/folio-page.module.css";
 import { forumPosts } from "@/lib/forum-posts";
 import styles from "./page.module.css";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function ForumPage() {
   return (
     <div className={folio.page}>
+      <BlogTabs current="forum" />
       <section aria-labelledby="forum-title">
         <header className={styles.forumHeader}>
           <div>
