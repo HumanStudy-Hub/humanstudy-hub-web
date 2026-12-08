@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import BlogToc from "@/components/BlogToc";
-import { blogPosts, blogSections, findBlogPost, headingId, readBlogMarkdown } from "@/lib/blog-posts";
+import { type BlogPost, blogPosts, blogSections, findBlogPost, headingId, readBlogMarkdown } from "@/lib/blog-posts";
 import styles from "../blog.module.css";
 
 type BlogPostProps = { params: Promise<{ slug: string }> };
@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
   return post ? {
     title: `${post.title} | HumanStudy Hub`,
     description: post.description,
-    ...(post.source ? { alternates: { canonical: post.source.href } } : {}),
+    ...(post.source?.links.length === 1 ? { alternates: { canonical: post.source.links[0].href } } : {}),
   } : {};
 }
 
@@ -54,6 +54,25 @@ const components: Components = {
   },
 };
 
+function SourceNote({ source }: { source: NonNullable<BlogPost["source"]> }) {
+  const [only] = source.links;
+  if (source.links.length === 1) {
+    return <p id="original" className={styles.source}>Originally published on <a href={only.href}>{source.site}</a>.</p>;
+  }
+  return (
+    <p id="original" className={styles.source}>
+      Originally published on {source.site} as {["two", "three", "four"][source.links.length - 2] ?? source.links.length} posts:{" "}
+      {source.links.map((link, index) => (
+        <span key={link.href}>
+          {index > 0 ? (index === source.links.length - 1 ? " and " : ", ") : null}
+          <a href={link.href}>{link.title ?? link.href}</a>
+        </span>
+      ))}
+      .
+    </p>
+  );
+}
+
 export default async function BlogPostPage({ params }: BlogPostProps) {
   const post = findBlogPost((await params).slug);
   if (!post) notFound();
@@ -72,6 +91,11 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
           <p className={styles.postMeta}>
             <span>{post.authors}</span>
             <time dateTime={post.date}>{post.dateLabel}</time>
+            {post.source?.links.length === 1 ? (
+              <a className={styles.originalLink} href={post.source.links[0].href}>Original post ↗</a>
+            ) : post.source ? (
+              <a className={styles.originalLink} href="#original">Original posts ↓</a>
+            ) : null}
           </p>
         </header>
         {hasToc ? <BlogToc sections={sections} /> : null}
@@ -79,11 +103,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
           <Markdown remarkPlugins={[remarkGfm]} skipHtml components={components}>
             {markdown}
           </Markdown>
-          {post.source ? (
-            <p className={styles.source}>
-              First posted on the <a href={post.source.href}>{post.source.label}</a>.
-            </p>
-          ) : null}
+          {post.source ? <SourceNote source={post.source} /> : null}
         </div>
       </article>
       <div className={styles.postEnd}>

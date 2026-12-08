@@ -167,6 +167,15 @@
   font-size: 0.9rem;
 }
 
+.originalLink {
+  border-bottom: 1px solid currentColor;
+  color: var(--site-accent);
+}
+
+.originalLink:hover {
+  color: var(--foreground);
+}
+
 .body {
   display: flow-root;
   font-family: Georgia, var(--site-font-serif), serif;
