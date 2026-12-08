@@ -60,7 +60,7 @@ export const blogPosts: readonly BlogPost[] = [
     date: "2025-04-17",
     dateLabel: "April 17, 2025",
     description: "If all we want is a correct answer, hallucination is a bug. If we want social intelligence, part of it may be a feature.",
-    cover: { src: "/blog/covers/hallucination-social-intelligence.svg", width: 1200, height: 630, alt: "People and agents crossing the savanna together at dusk, arm in arm." },
+    cover: { src: "/blog/hallucination-social-pair.jpg", width: 1254, height: 628, alt: "Two-panel comic: hallucination marked as a bug, then agents and people getting along, marked as a feature." },
   },
 ];
 
