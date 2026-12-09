@@ -179,6 +179,14 @@ test('Research cards list every arXiv version, newest first, with the latest mar
   assert.ok(papers.find(paper => paper.slug === 'humanstudy-bench').versions.length >= 2);
 });
 
+test('every Blog post has enough sections for a contents list', () => {
+  const posts = load('lib/blog-posts.ts', { 'server-only': {} });
+  for (const post of posts.blogPosts) {
+    const markdown = fs.readFileSync(path.join(root, 'content/blog', `${post.slug}.md`), 'utf8');
+    assert.ok(posts.blogSections(markdown).length >= 3, post.slug);
+  }
+});
+
 test('featured post relay returns the original Markdown and rejects drafts and mismatched IDs', async () => {
   const { forumPosts, readForumPost } = load('lib/forum-posts.ts');
   const post = forumPosts[0];
