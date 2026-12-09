@@ -12,6 +12,8 @@ export type BlogPost = {
   cover?: { src: string; width: number; height: number; alt: string };
   /** Where the post first appeared. Several links when this post merges several originals. */
   source?: { site: string; links: { href: string; title?: string }[] };
+  /** Section headings appear only in the contents list, not in the text. */
+  contentsOnly?: true;
 };
 
 // Newest first. The Markdown for each post lives in content/blog/<slug>.md.
@@ -28,6 +30,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "beyond-human-likeness-preserving-the-human-trace",
+    contentsOnly: true,
     title: "Beyond Human Likeness: Preserving the Human Trace",
     authors: "Yuanjun Feng",
     date: "2026-11-09",
@@ -38,6 +41,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "reproducible-human-studies",
+    contentsOnly: true,
     title: "Making Human Studies as Reproducible as Open-Source Code",
     authors: "Xuan Liu",
     date: "2026-03-10",
@@ -64,6 +68,7 @@ export const blogPosts: readonly BlogPost[] = [
   },
   {
     slug: "hallucination-social-intelligence",
+    contentsOnly: true,
     title: "Hallucination Is the Root of Social Intelligence: An Evolutionary View of LLM Agents",
     authors: "Xuan Liu",
     date: "2025-04-17",
