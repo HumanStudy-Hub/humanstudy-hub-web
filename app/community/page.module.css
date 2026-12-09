@@ -31,6 +31,10 @@
   line-height: 1.45;
 }
 
+.invitation .contact {
+  margin-top: 0.55rem;
+}
+
 .invitation a {
   color: var(--site-accent);
   text-decoration: underline;

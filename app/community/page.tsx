@@ -50,7 +50,10 @@ export default function CommunityPage() {
         <h1>Community</h1>
         <div className={styles.invitation}>
           <p>We build AI tools for social science with researchers and institutions around the world.</p>
-          <a href="mailto:xul049@ucsd.edu">Get in touch about a partnership</a>
+          <p className={styles.contact}>
+            Get in touch about a partnership:{" "}
+            <a href="mailto:xul049@ucsd.edu">xul049@ucsd.edu</a>
+          </p>
         </div>
       </header>
       <section className={styles.forum} aria-labelledby="forum-title">
