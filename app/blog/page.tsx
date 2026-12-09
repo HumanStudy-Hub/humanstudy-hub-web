@@ -19,9 +19,6 @@ export default function BlogPage() {
             Essays by the HumanStudy-Hub team on simulating people with LLMs, calibrating agents, and making human studies reproducible.
           </p>
         </div>
-        <Link className={styles.forumTab} href="/forum">
-          Community forum <span aria-hidden="true">→</span>
-        </Link>
       </header>
       <div className={styles.entries}>
         {blogPosts.map(post => {
