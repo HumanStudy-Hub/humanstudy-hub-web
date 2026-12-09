@@ -185,6 +185,10 @@ test('every Blog post has enough sections for a contents list', () => {
     const markdown = fs.readFileSync(path.join(root, 'content/blog', `${post.slug}.md`), 'utf8');
     assert.ok(posts.blogSections(markdown).length >= 3, post.slug);
   }
+  // Posts written without headings keep them out of the text: they only label the contents list.
+  assert.deepEqual(posts.blogPosts.filter(post => post.contentsOnly).map(post => post.slug).sort(),
+    ['beyond-human-likeness-preserving-the-human-trace', 'hallucination-social-intelligence', 'reproducible-human-studies']);
+  assert.match(fs.readFileSync(path.join(root, 'app/blog/blog.module.css'), 'utf8'), /\.contentsOnly \.body h2:not\(\[id="references"\]\)/);
 });
 
 test('featured post relay returns the original Markdown and rejects drafts and mismatched IDs', async () => {

@@ -219,7 +219,18 @@
 }
 
 /* References: the last section, set smaller under a rule. */
-.body h2#references {
+/* Kept as anchors for the contents list and screen readers, but not shown. */
+.contentsOnly .body h2:not([id="references"]) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.body h2[id="references"] {
   clear: both;
   margin-top: 2.4em;
   padding-top: 1.4em;
@@ -227,7 +238,7 @@
   font-size: 1.2rem;
 }
 
-.body h2#references ~ :is(ol, ul, p) {
+.body h2[id="references"] ~ :is(ol, ul, p) {
   font-size: 0.95rem;
   line-height: 1.7;
 }

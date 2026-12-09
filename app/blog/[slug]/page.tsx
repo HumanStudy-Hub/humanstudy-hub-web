@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
 
   return (
     <div className={styles.postPage}>
-      <article className={`${styles.post} ${hasToc ? styles.hasToc : ""}`}>
+      <article className={`${styles.post} ${hasToc ? styles.hasToc : ""} ${post.contentsOnly ? styles.contentsOnly : ""}`}>
         <header className={styles.postHeader}>
           <Link href="/blog" className={styles.back}>← All posts</Link>
           <p className={styles.kicker}>Notes from our research</p>
