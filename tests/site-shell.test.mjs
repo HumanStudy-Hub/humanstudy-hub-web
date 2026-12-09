@@ -59,10 +59,10 @@ const Navbar = load('components/Navbar.tsx').default;
 const Footer = load('components/Footer.tsx').default;
 const Home = load('app/page.tsx').default;
 const render = component => renderToStaticMarkup(React.createElement(component));
-const destinations = ['/blog', '/studies', '/download', '/research', '/collaboration', '/account'];
+const destinations = ['/blog', '/studies', '/download', '/research', '/community', '/account'];
 
 test('public navigation preserves every existing destination on desktop and mobile', () => {
-  for (pathname of ['/', '/blog', '/forum', '/studies', '/account', '/download', '/research', '/collaboration']) {
+  for (pathname of ['/', '/blog', '/forum', '/studies', '/account', '/download', '/research', '/community']) {
     const html = render(Navbar);
     assert.match(html, /aria-label="Main navigation"/);
     assert.match(html, /href="\/"/);
@@ -71,13 +71,13 @@ test('public navigation preserves every existing destination on desktop and mobi
     }
     assert.match(html, /<details[^>]*>.*<summary/s);
     assert.doesNotMatch(html, /<details[^>]*\sopen(?:\s|>)/);
-    assert.doesNotMatch(html, /href="\/forum"/, 'the Forum is reached from the Blog, not the nav');
+    assert.doesNotMatch(html, /href="\/forum"/, 'the Forum is reached from Community, not the nav');
   }
 });
 
-test('the Blog tab stays current on Forum pages', () => {
-  for (pathname of ['/forum', '/forum/beyond-human-likeness-preserving-the-human-trace', '/blog/what-are-we-simulating']) {
-    assert.match(render(Navbar), /href="\/blog"[^>]*aria-current="page"/, pathname);
+test('the Community tab stays current on Forum pages', () => {
+  for (pathname of ['/forum', '/forum/beyond-human-likeness-preserving-the-human-trace', '/community']) {
+    assert.match(render(Navbar), /href="\/community"[^>]*aria-current="page"/, pathname);
   }
   pathname = '/forums';
   assert.doesNotMatch(render(Navbar), /aria-current="page"/);
@@ -142,7 +142,7 @@ test('Blog lists the team posts newest first and renders each with contents when
   assert.deepEqual(dates, [...dates].sort().reverse());
   assert.ok(posts.blogPosts.some(post => post.authors.includes('Yuanjun Feng')));
   assert.equal(posts.blogPosts.filter(post => /CoBRA|Calibrating|Implicit/i.test(post.title)).length, 1);
-  assert.ok(html.includes('href="/forum"'));
+  assert.doesNotMatch(html, /href="\/forum"/, 'the Forum lives on Community');
   const Article = load('app/blog/[slug]/page.tsx').default;
   for (const post of posts.blogPosts) {
     assert.ok(html.includes(`href="/blog/${post.slug}"`));
@@ -660,7 +660,7 @@ test('shared loading, error and not-found views retain clear recovery actions', 
   assert.doesNotMatch(html, /<main\b/);
 });
 
-test('the collaboration page renders its map and contact details before JavaScript loads', () => {
+test('the community page renders the Forum, its map and contact details before JavaScript loads', () => {
   const bytes = fs.readFileSync(path.join(root, 'public/data/maps/world_110m.json'));
   const topology = JSON.parse(bytes);
   const source = JSON.parse(fs.readFileSync(path.join(root, 'public/data/maps/source.json'), 'utf8'));
@@ -668,8 +668,12 @@ test('the collaboration page renders its map and contact details before JavaScri
   assert.ok(topology.objects.countries);
   assert.ok(topology.objects.land);
   assert.equal(createHash('sha256').update(bytes).digest('hex'), source.sha256);
-  const Collaboration = load('app/collaboration/page.tsx').default;
-  const html = render(Collaboration);
+  const Community = load('app/community/page.tsx').default;
+  const html = render(Community);
+  assert.match(html, /<h1>Community<\/h1>/);
+  const forum = html.match(/<section[^>]*aria-labelledby="forum-title">(.*?)<\/section>/s)?.[1];
+  assert.ok(forum && forum.includes('href="/forum"'));
+  assert.ok(html.indexOf('forum-title') < html.indexOf('team-title'));
   const header = html.match(/<header\b[^>]*>(.*?)<\/header>/s)?.[1];
   assert.ok(header);
   assert.match(header, /AI tools for social science/);
