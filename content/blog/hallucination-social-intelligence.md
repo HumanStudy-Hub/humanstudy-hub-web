@@ -1,8 +1,12 @@
+## Hallucination as a bug
+
 *“Human mind may often be better than rational.”* The line comes from the evolutionary psychologists Leda Cosmides and John Tooby.
 
 In AI, hallucination is usually treated as a bug. A model states something false with confidence, and we measure it, suppress it, and try to train it away. That makes sense when all we want is a correct answer.
 
 But we increasingly ask agents to do something else: to live among others. They negotiate, cooperate, and play roles in simulated societies. In that setting, I began to wonder whether “how do we remove hallucination?” was the only question worth asking.
+
+## Human biases hold groups together
 
 Humans are not rational either. When everyone around us picks the wrong answer, we tend to pick it too. We trust someone more because of a title. After doing someone a favor, we like them more. Psychology has a name for these tendencies: cognitive biases.
 
@@ -12,9 +16,13 @@ But seen another way, they are what lets us form groups. On the ancient savanna,
 
 Most of these tendencies come from heuristics, mental shortcuts that are not precise but are fast, and that make it easier for people to act together. From the view of evolutionary psychology, irrationality is not a defect to be fixed. It is the glue of group life: these not-quite-rational tendencies are what turn individuals into a collective.
 
+## LLMs take shortcuts too
+
 LLMs take shortcuts too. A growing body of work suggests that they often answer by pattern matching: finding a familiar structure and filling it in. The same shortcut produces systematic hallucination, errors that are not random but follow the patterns in the training data. Much of that data is human writing, human biases included.
 
 So the two may share a root. In humans, heuristics produce cognitive biases. In LLMs, pattern matching produces systematic hallucination. If human biases are part of what makes us social, then an agent’s hallucinations may be part of what makes it social.
+
+## Testing it with CogMir
 
 To test this, we built [CogMir](https://arxiv.org/abs/2405.14744), starting from a reframing of hallucination. By hallucination we do not mean making facts up at random, but systematic hallucination: departures from the correct answer that are structured and predictable, because they come from the training data and the human biases inside it. In this sense, hallucination can be set side by side with cognitive bias. We then rebuilt classic social psychology experiments as multi-agent scenarios, covering seven cognitive biases: the herd effect, the authority effect, the Ben Franklin effect, confirmation bias, the halo effect, the rumor chain effect, and the gambler’s fallacy. We then compared seven LLMs with the human findings from the original studies.
 
@@ -23,6 +31,8 @@ The results split in two. For prosocial biases, the ones that help people get al
 In other words, the irrationality agents inherited from us is mostly the social kind.
 
 The differences were just as telling. Agents conformed more, not less, when someone disagreed or when the answer was uncertain, and they were more sensitive than people to social status and certainty. They are social, but in a shape of their own.
+
+## A feature, not a bug
 
 This changed how I think about hallucination in agents. If part of it is the same thing that helps humans live together, then in social settings it may be a feature, not a bug. The goal is not to eliminate it everywhere. It is to understand it, measure it, and decide how much of it we want.
 
