@@ -164,6 +164,21 @@ test('Blog lists the team posts newest first and renders each with contents when
   assert.ok(cobra.length >= 3);
 });
 
+test('Research cards list every arXiv version, newest first, with the latest marked', () => {
+  const { papers } = load('app/research/papers.ts');
+  const html = render(load('app/research/page.tsx').default);
+  for (const paper of papers) {
+    const dates = paper.versions.map(entry => entry.date);
+    assert.deepEqual(dates, [...dates].sort().reverse(), paper.slug);
+    for (const entry of paper.versions) {
+      assert.ok(html.includes(`href="https://arxiv.org/abs/${paper.arxivId}${entry.version}"`), paper.slug + entry.version);
+    }
+    assert.ok(html.includes(`${paper.status} · ${paper.versions[0].version}`), paper.slug);
+  }
+  assert.equal((html.match(/>Latest</g) || []).length, papers.length);
+  assert.ok(papers.find(paper => paper.slug === 'humanstudy-bench').versions.length >= 2);
+});
+
 test('featured post relay returns the original Markdown and rejects drafts and mismatched IDs', async () => {
   const { forumPosts, readForumPost } = load('lib/forum-posts.ts');
   const post = forumPosts[0];

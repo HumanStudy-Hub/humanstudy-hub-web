@@ -19,7 +19,9 @@ export default function BlogPage() {
             Essays by the HumanStudy-Hub team on simulating people with LLMs, calibrating agents, and making human studies reproducible.
           </p>
         </div>
-        <Link className={styles.forumLink} href="/forum">Discuss on the Forum →</Link>
+        <Link className={styles.forumTab} href="/forum">
+          Community forum <span aria-hidden="true">→</span>
+        </Link>
       </header>
       <div className={styles.entries}>
         {blogPosts.map(post => {
@@ -32,7 +34,6 @@ export default function BlogPage() {
                 </p>
                 <h2><Link href={href}>{post.title}</Link></h2>
                 <p className={styles.entryDescription}>{post.description}</p>
-                <Link className={styles.readLink} href={href}>Read the story ↗</Link>
               </div>
               {post.cover ? (
                 <Link className={styles.entryArt} href={href} tabIndex={-1} aria-hidden="true">
