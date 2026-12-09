@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 const SIGN_UP = "/account";
-const CONTACT = "/collaboration";
+const CONTACT = "/community";
 
 function releaseDate(iso: string | null) {
   if (!iso) return null;
@@ -207,7 +207,7 @@ export default async function DownloadPage() {
             {[
               <>
                 Ask the team for an invitation code. Contact details are on the{" "}
-                <Link href={CONTACT} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Partnerships page</Link>.
+                <Link href={CONTACT} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Community page</Link>.
               </>,
               <>
                 <Link href={SIGN_UP} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Create a HumanStudy-Hub account</Link>{" "}

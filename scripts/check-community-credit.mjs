@@ -143,8 +143,7 @@ try {
   assert.ok(await page.getByText('1 helpful vote received · 1 accepted',{exact:true}).isVisible());
   await page.screenshot({path:join(output,'profile-mobile.png'),fullPage:true});
   await page.goto(origin+'/community');
-  assert.equal(page.url(),origin+'/studies');
-  await page.getByRole('heading',{name:'Study Library'}).waitFor();
+  await page.getByRole('heading',{name:'Community',exact:true}).waitFor();
   console.log('Existing page checks passed; checking history');
   await context.addCookies([{name:'studio_access',value:'fixture-owner',url:origin,httpOnly:true}]);
   await page.goto(origin+'/contribute');

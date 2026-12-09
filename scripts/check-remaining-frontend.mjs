@@ -130,7 +130,7 @@ export async function checkRemainingFrontend({ page, origin, root, output, repor
   }
 
   const routes = [
-    ['/download', 'download'], ['/research/humanstudy-bench', 'results'], ['/collaboration', 'collaboration'],
+    ['/download', 'download'], ['/research/humanstudy-bench', 'results'], ['/community', 'community'],
     ['/contribute', 'contribute'], ['/benchmark', 'benchmark'], ['/citation', 'citation'],
     ['/access', 'access'], ['/auth/confirm', 'confirm'], ['/auth/reset', 'recovery'],
     ['/auth/reset?mode=change', 'change-password'], ['/pipeline', 'workspace-choice'],
@@ -149,7 +149,7 @@ export async function checkRemainingFrontend({ page, origin, root, output, repor
         : route.abort();
     });
     const noScriptPage = await noScriptContext.newPage();
-    const response = await noScriptPage.goto(origin + '/collaboration', { waitUntil: 'networkidle' });
+    const response = await noScriptPage.goto(origin + '/community', { waitUntil: 'networkidle' });
     assert.equal(response.status(), 200);
     const map = noScriptPage.getByRole('img', { name: /World map of HumanStudy-Hub partnerships/ });
     assert.ok(await map.isVisible());
@@ -180,7 +180,7 @@ export async function checkRemainingFrontend({ page, origin, root, output, repor
       await page.setViewportSize({ width, height: 1000 });
       for (const [route, name] of routes) {
         await visit(route);
-        if (route === '/collaboration') {
+        if (route === '/community') {
           const map = page.getByRole('img', { name: /World map of HumanStudy-Hub partnerships/ });
           assert.ok(await map.isVisible());
           assert.equal(await map.locator('circle').count(), 7);
@@ -234,7 +234,7 @@ export async function checkRemainingFrontend({ page, origin, root, output, repor
 
     report.redirects = [];
     for (const [route, destination] of [
-      ['/dataset', '/studies'], ['/community', '/studies'], ['/build', '/download'], ['/leaderboard', '/research/humanstudy-bench'], ['/results', '/research/humanstudy-bench'],
+      ['/dataset', '/studies'], ['/collaboration', '/community'], ['/build', '/download'], ['/leaderboard', '/research/humanstudy-bench'], ['/results', '/research/humanstudy-bench'],
       ['/build-preview', '/build/example'], ['/build/example', '/build/projects?sample=intentional-action'],
       ['/docs', '/docs/what_to_submit'],
     ]) {
