@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
+
 import Link from 'next/link';
 import type { StudioUser } from '@/lib/studio/types';
 import { accountPath } from '@/lib/studio/auth-policy';
@@ -97,14 +97,7 @@ export default function Account({ returnTo, logout }: { returnTo?: string; logou
       <section className={s.story} aria-labelledby="account-title">
         <h1 id="account-title">{user && !logout ? 'Your account' : 'Your HumanStudy account'}</h1>
         <p>{user && !logout ? 'Manage your sign-in details and contribution credit.' : 'Keep sources, studies and your next question together.'}</p>
-        <Image
-          src="/images/account-study-archive.webp"
-          alt="A researcher files a study chart in a green card catalog with two participant figures on top."
-          width={1080}
-          height={720}
-          sizes="(max-width: 450px) 64vw, (max-width: 900px) 288px, (max-width: 1100px) 48vw, 544px"
-          className={s.illustration}
-        />
+        <div className={s.registerMark} aria-hidden="true"><i /><i /><i /></div>
       </section>
 
       <section className={s.card} aria-label="Account access">

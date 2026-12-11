@@ -528,7 +528,7 @@ export default function PlaygroundStudio({ studies }: { studies: StudyOption[] }
   const running = run?.status === "queued" || run?.status === "running" || run?.status === "analysing";
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[#f7f9fa]">
+    <div className="min-h-[calc(100vh-4rem)] bg-[var(--background)]">
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
           <p className="text-xs font-semibold uppercase text-cyan-700">Playground</p>

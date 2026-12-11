@@ -79,7 +79,7 @@ export default function ProgramArticle() {
             </p>
           ))}
           <figure className="mt-8">
-            <div className="rounded-[2px] bg-white p-3 sm:p-6">
+            <div className="overflow-hidden rounded-sm border border-[var(--site-line)] bg-[var(--site-surface)] p-2 sm:p-4">
               <Image
                 src={section.figure.src}
                 alt={section.figure.alt}

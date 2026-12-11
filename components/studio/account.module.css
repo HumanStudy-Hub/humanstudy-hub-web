@@ -116,7 +116,7 @@
   border: 1px solid var(--site-accent);
   border-radius: 2px;
   background: var(--site-accent);
-  color: white;
+  color: #0a242a;
   cursor: pointer;
   font-size: 15px;
 }
@@ -167,7 +167,7 @@
 
 .card .error {
   margin-top: 24px;
-  color: #943d36;
+  color: #ffb0a8;
 }
 
 .card .message {
@@ -201,3 +201,11 @@
     width: min(64vw, 18rem);
   }
 }
+.page{padding-block:clamp(44px,7vw,110px);align-items:center}
+.story h1{max-width:9em;white-space:normal;font:400 clamp(42px,11cqi,76px)/1.04 var(--site-font-serif);letter-spacing:-.05em}
+.story p{max-width:31ch}
+.registerMark{position:relative;width:min(100%,360px);height:110px;margin-top:40px;overflow:hidden}
+.registerMark i{position:absolute;inset:12px 75px 18px 12px;background:repeating-linear-gradient(90deg,transparent 0 8px,#9ce2cf60 8px 9px);transform:skewY(-7deg);mask-image:linear-gradient(90deg,transparent,#000 40%,#000 75%,transparent)}
+.registerMark i:nth-child(2){transform:translate(32px,5px) skewY(4deg);opacity:.7}.registerMark i:nth-child(3){transform:translate(65px,12px) skewY(11deg);opacity:.45}
+.card{border:1px solid var(--site-line);padding:clamp(20px,3vw,38px);background:linear-gradient(135deg,#14303999,#0d212dbb)}
+@media(max-width:900px){.story h1{max-width:none}.registerMark{display:none}.page{gap:12px}}
