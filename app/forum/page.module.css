@@ -1,72 +1,15 @@
-.articles {
-  margin-top: 16px;
-  max-width: 880px;
-}
-
-.article {
-  padding-block: 20px;
-}
-
-.article + .article {
-  border-top: 1px solid var(--site-line);
-}
-
-.article h3 {
-  font-size: clamp(23px, 3vw, 30px);
-  text-wrap: pretty;
-}
-
-.article h3 a {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 12px;
-}
-
-.article h3 a:hover {
-  color: var(--site-accent);
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-}
-
-.article h3 a svg {
-  flex-shrink: 0;
-  color: var(--site-accent);
-}
-
-.byline {
-  margin-top: 8px;
-  color: var(--site-muted);
-  font-size: 14px;
-}
-
-.description {
-  max-width: 72ch;
-  margin-top: 12px;
-  color: var(--site-muted);
-  line-height: 1.6;
-}
-
-.forumHeader {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 20px;
-}
-
-.previewLink {
-  display: block;
-}
-
-.preview {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--site-line);
-}
-
+.forumHeader{position:relative;isolation:isolate;display:grid;grid-template-columns:1fr 1.05fr;align-items:center;padding:clamp(30px,4vw,66px) 0 clamp(36px,5vw,74px);border-bottom:1px solid var(--site-line)}
+.intro{min-width:0;container-type:inline-size}
+.forumHeader .intro h1{white-space:nowrap;max-width:none;font-family:var(--site-font-serif);font-size:clamp(24px,11cqi,76px);line-height:1;letter-spacing:-.055em}
+.intro p{max-width:39ch;margin:22px 0 26px;color:var(--site-muted);line-height:1.65}
+.voices{justify-self:center;width:min(100%,480px);height:auto;object-fit:contain}
+.featured{padding-top:36px}.featured h2{margin-bottom:24px}
+.articles{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px)}
+.article{padding:20px 0;border-top:1px solid #48666b}.article h3{font:400 clamp(26px,2.7vw,39px)/1.14 var(--site-font-serif);letter-spacing:-.035em}
+.article h3 svg{display:inline-block;margin-left:.25em;width:.58em;color:var(--site-accent)}
+.article a:hover{color:var(--site-accent)}.byline{margin-bottom:16px;color:#a7c8c3;font:12px/1.55 var(--site-font-sans, sans-serif)}
+.description{margin-top:13px;max-width:45ch;color:var(--site-muted);line-height:1.65}
+@media(max-width:720px){.forumHeader,.articles{grid-template-columns:1fr}.forumHeader{padding-block:12px 16px}.voices{height:125px;object-fit:contain}.articles{gap:8px}}
 .articleBody {
   max-width: 68ch;
   overflow-wrap: anywhere;

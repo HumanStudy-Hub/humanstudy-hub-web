@@ -19,25 +19,25 @@
 }
 
 .hub[data-theme="dark"] {
-  --surface: #1b2922;
-  --surface-soft: #24362c;
-  --text: #e5ede2;
-  --muted: #b0c1ae;
-  --line: #425747;
-  --accent: #b1d0ad;
-  --accent-bg: #304a39;
+  --surface: #102c35;
+  --surface-soft: #173943;
+  --text: #dfefed;
+  --muted: #adc4ca;
+  --line: #375360;
+  --accent: #89d8cf;
+  --accent-bg: #1c444a;
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   .hub[data-theme="system"] {
-    --surface: #1b2922;
-    --surface-soft: #24362c;
-    --text: #e5ede2;
-    --muted: #b0c1ae;
-    --line: #425747;
-    --accent: #b1d0ad;
-    --accent-bg: #304a39;
+    --surface: #102c35;
+    --surface-soft: #173943;
+    --text: #dfefed;
+    --muted: #adc4ca;
+    --line: #375360;
+    --accent: #89d8cf;
+    --accent-bg: #1c444a;
     color-scheme: dark;
   }
 }
@@ -197,8 +197,8 @@
 }
 
 .error {
-  background: #fff0ee;
-  color: #943d36;
+  background: #402731;
+  color: #ffb0a8;
 }
 
 .notice {

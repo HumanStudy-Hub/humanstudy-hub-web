@@ -1,0 +1,152 @@
+[
+  {
+    "topic": "Judgment",
+    "paperId": "paper_b41af74c2ce45d142b26fc93",
+    "key": "representativeness",
+    "year": 1972,
+    "authors": "Daniel Kahneman, Amos Tversky",
+    "title": "Judging by resemblance",
+    "question": "Does resemblance sway the odds?",
+    "specimen": "Two granular plumes echo each other at different scales."
+  },
+  {
+    "topic": "Judgment",
+    "paperId": "paper_aed814950e122b069b1ff319",
+    "key": "framing",
+    "year": 1981,
+    "authors": "Amos Tversky, Daniel Kahneman",
+    "title": "The framing of decisions",
+    "question": "Can a gain feel different as a loss?",
+    "specimen": "Two bright crescent-shaped clouds face opposite ways."
+  },
+  {
+    "topic": "Judgment",
+    "paperId": "paper_23c392f2894ea8f5fba26741",
+    "key": "anchoring",
+    "year": 1995,
+    "authors": "Karen E. Jacowitz, Daniel Kahneman",
+    "title": "Anchoring in estimation",
+    "question": "How far does an anchor pull?",
+    "specimen": "Nested dust lanes fold into a compact off-center knot."
+  },
+  {
+    "topic": "Cooperation",
+    "paperId": "paper_fa463d1926e8f6e40582bed8",
+    "key": "groups",
+    "year": 1973,
+    "authors": "Michael Billig, Henri Tajfel",
+    "title": "Drawing a group boundary",
+    "question": "Do group labels change reward splits?",
+    "specimen": "A dark channel divides two banks of pale grains."
+  },
+  {
+    "topic": "Cooperation",
+    "paperId": "paper_9515cc49f8dddd9879acfd77",
+    "key": "fairness",
+    "year": 1994,
+    "authors": "Robert Forsythe et al.",
+    "title": "Dividing the stakes",
+    "question": "Does a veto change the split?",
+    "specimen": "Two unequal clouds break across an empty interval."
+  },
+  {
+    "topic": "Cooperation",
+    "paperId": "paper_f3148175edf714a66b6a6cda",
+    "key": "trust",
+    "year": 1995,
+    "authors": "Joyce Berg et al.",
+    "title": "Trust and reciprocity",
+    "question": "How much will a stranger return?",
+    "specimen": "Two streams of fine grains exchange places."
+  },
+  {
+    "topic": "Markets",
+    "paperId": "paper_a05a8525d96b22c84a20d855",
+    "key": "opportunity",
+    "year": 2002,
+    "authors": "Hean Tat Keh et al.",
+    "title": "Opportunity under risk",
+    "question": "When is a risk worth taking?",
+    "specimen": "One stream splits into two possible paths."
+  },
+  {
+    "topic": "Markets",
+    "paperId": "paper_328c4ae0d9eb143713a843ab",
+    "key": "auction",
+    "year": 2011,
+    "authors": "Andrew M. Davis et al.",
+    "title": "Setting a reserve price",
+    "question": "Do more bidders raise the reserve?",
+    "specimen": "Dust lanes rise in two successive steps."
+  },
+  {
+    "topic": "Markets",
+    "paperId": "paper_465c8021b3fdd8ec27763290",
+    "key": "prices",
+    "year": 2022,
+    "authors": "Manissa P. Gunadi, Ioannis Evangelidis",
+    "title": "Buy now or wait?",
+    "question": "Can past prices delay a purchase?",
+    "specimen": "Two displaced dust crests peak at different positions."
+  },
+  {
+    "topic": "Information",
+    "paperId": "paper_2d9eb4ce0437ff60d3751266",
+    "key": "consensus",
+    "year": 1977,
+    "authors": "Lee Ross et al.",
+    "title": "The false consensus effect",
+    "question": "Do we overestimate agreement?",
+    "specimen": "Three overlapping clouds repeat the same pattern."
+  },
+  {
+    "topic": "Information",
+    "paperId": "paper_81c754afe54e5a0bf67b41ab",
+    "key": "headlines",
+    "year": 2020,
+    "authors": "Gordon Pennycook et al.",
+    "title": "Before you share",
+    "question": "Does accuracy matter when sharing?",
+    "specimen": "Scattered dust lanes converge into one narrow stream."
+  },
+  {
+    "topic": "Information",
+    "paperId": "paper_8a4321ea6ba1853fb61c0309",
+    "key": "writing",
+    "year": 2026,
+    "authors": "Thorben Jansen et al.",
+    "title": "Feedback from an AI tutor",
+    "question": "Can AI boost writing confidence?",
+    "specimen": "A second grain trail develops beside the first."
+  },
+  {
+    "topic": "AI behavior",
+    "paperId": "paper_9a5706f389d3e7a5751cf904",
+    "key": "games",
+    "year": 2023,
+    "authors": "Elif Akata et al.",
+    "title": "Models at the game table",
+    "question": "How do models play a rematch?",
+    "specimen": "Two alternating streams meet again at each end."
+  },
+  {
+    "topic": "AI behavior",
+    "paperId": "paper_1149d9b4c450c74825f6743a",
+    "key": "risk",
+    "year": 2024,
+    "authors": "Sudeep Bhatia",
+    "title": "When models take risks",
+    "question": "How much risk will a model take?",
+    "specimen": "A narrow current opens into three diverging lanes."
+  },
+  {
+    "topic": "AI behavior",
+    "paperId": "paper_df58653c96dd465802a99bc2",
+    "key": "moral",
+    "year": 2025,
+    "authors": "Vanessa Cheung et al.",
+    "title": "Moral choices under pressure",
+    "question": "Do models share our moral biases?",
+    "specimen": "Unequal dust lanes cross around a shared decision point."
+  }
+]

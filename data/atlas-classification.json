@@ -1,0 +1,1737 @@
+{
+  "fields": {
+    "12": "Arts and Humanities",
+    "14": "Business, Management and Accounting",
+    "17": "Computer Science",
+    "18": "Decision Sciences",
+    "20": "Economics, Econometrics and Finance",
+    "23": "Environmental Science",
+    "26": "Mathematics",
+    "27": "Medicine",
+    "28": "Neuroscience",
+    "32": "Psychology",
+    "33": "Social Sciences",
+    "36": "Health Professions"
+  },
+  "records": {
+    "paper_00f3ed769a8b6d20abb10917": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W1979882665"
+    },
+    "paper_014e3642cda650cedd971117": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4385955542"
+    },
+    "paper_01aeb0d0588641852d4510a2": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W2129641787"
+    },
+    "paper_01b871c0db366fa066cdd09e": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2725438742"
+    },
+    "paper_021addd4067f9c93648acc09": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4412109780"
+    },
+    "paper_02c0d2ee4238399a3e28ae77": {
+      "match": "exact-title-year",
+      "subfield": "1702",
+      "work": "W3164441286"
+    },
+    "paper_04b78e90ddd60495fc537141": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W2802595084"
+    },
+    "paper_0a36400418e21e3b47c92f9c": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2023912152"
+    },
+    "paper_0a67ed48d233e30ff0511438": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4232317699"
+    },
+    "paper_0d7960ee4d6fff9e4df620bf": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W2889898726"
+    },
+    "paper_0e74c076f03cd9e35aac0c43": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2313646464"
+    },
+    "paper_10102e6a52e68ad127266da8": {
+      "match": "doi",
+      "subfield": "3315",
+      "work": "W2120547402"
+    },
+    "paper_10917735eba73033e54b0138": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W2592276758"
+    },
+    "paper_1149d9b4c450c74825f6743a": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4396580644"
+    },
+    "paper_12277462a2481227357ce8cf": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W1693360918"
+    },
+    "paper_12530f837fca80e1d26ccae1": {
+      "match": "doi",
+      "subfield": "3317",
+      "work": "W2464303041"
+    },
+    "paper_131c425e40ace9396afb94f8": {
+      "match": "exact-title-year",
+      "subfield": "1702",
+      "work": "W4399695537"
+    },
+    "paper_1339e03b6cb87b567eb44926": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2141071457"
+    },
+    "paper_13a62b20df016a04d410d164": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2198399826"
+    },
+    "paper_142ae9a1d3f97ea9bd14ec23": {
+      "match": "doi",
+      "subfield": "2307",
+      "work": "W3124416644"
+    },
+    "paper_168a3a0d2b258db8f8ccce75": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2949436289"
+    },
+    "paper_1801b1347f89ef91e2ef3436": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4385355091"
+    },
+    "paper_182fa2c08329d64ac1c1a326": {
+      "match": "doi",
+      "subfield": "1405",
+      "work": "W1731770012"
+    },
+    "paper_185782d2ba8aa9e3624d9461": {
+      "match": "doi",
+      "subfield": "1407",
+      "work": "W2773414802"
+    },
+    "paper_19793f67605fe2f6ff0c68e9": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W2201757353"
+    },
+    "paper_19bfece20ed6097280955a45": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2110468633"
+    },
+    "paper_1a87b5734828e95d98f6c56b": {
+      "match": "doi",
+      "subfield": "2725",
+      "work": "W3022688528"
+    },
+    "paper_1a9f2a753295a0bbf429e8a7": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W2096569779"
+    },
+    "paper_1b7f333a5e585d8a806eea52": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4200486804"
+    },
+    "paper_1bf8c9ce79fe114bece320b1": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2040111388"
+    },
+    "paper_1c05ec8e3e8a5d6c93e95898": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2098415357"
+    },
+    "paper_1cb61f54fe0f255976c026ac": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W3098826296"
+    },
+    "paper_1ceddb7872e6dc5144cd6124": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4405631286"
+    },
+    "paper_1df0b4b39b74e8279f3c351e": {
+      "match": "doi",
+      "subfield": "2713",
+      "work": "W2171279142"
+    },
+    "paper_1e1b9c56ae8ff67a42a7b779": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2888172691"
+    },
+    "paper_1e7071b16450cee0732e842e": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2118528397"
+    },
+    "paper_1e779044578d39f31df91f5c": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2039412723"
+    },
+    "paper_1eddb9f7cdf8297d98e9dc8b": {
+      "match": "doi",
+      "subfield": "1203",
+      "work": "W2346168649"
+    },
+    "paper_211485a3a809ceac0f166dc2": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W3024223460"
+    },
+    "paper_226d21abeac992cb151535d2": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W3155608275"
+    },
+    "paper_22f9e6fbd7360f850376f656": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W4383710992"
+    },
+    "paper_23852d9f109371cfeb02eee9": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W4381431121"
+    },
+    "paper_23ada03d6068684c04ba1025": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W4309179891"
+    },
+    "paper_23c392f2894ea8f5fba26741": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2147091291"
+    },
+    "paper_25d113bd4d4f9489ab66f85c": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W4220884773"
+    },
+    "paper_263c9d9052a4583912cd272e": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W7128679097"
+    },
+    "paper_274e06800d78c00827252373": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2122431269"
+    },
+    "paper_2833c3e10c1e1a97757043b9": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W1992595325"
+    },
+    "paper_28d4ff43fbd8d9bd9bf90e9f": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W4250243399"
+    },
+    "paper_28d927cc50d8a4547655e2c9": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2159182476"
+    },
+    "paper_2a244a187a320c1c9bbaeeb3": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W2040441350"
+    },
+    "paper_2a772755254e0ca9c1cf2355": {
+      "match": "doi",
+      "subfield": "2739",
+      "work": "W2257408882"
+    },
+    "paper_2b3c6331b69f0888ba785903": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4406950791"
+    },
+    "paper_2c332e372cf1920171727e91": {
+      "match": "exact-title-year",
+      "subfield": "1203",
+      "work": "W4308141189"
+    },
+    "paper_2ce1950612a2d574e7b3582d": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W1975789158"
+    },
+    "paper_2d2e40d71409f08ba235a996": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2736470763"
+    },
+    "paper_2d9eb4ce0437ff60d3751266": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2088614984"
+    },
+    "paper_2dbacf3afa3cea08efa4a1ce": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W3193491860"
+    },
+    "paper_2f90bb1c76791364601fd1cb": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4382312125"
+    },
+    "paper_2fc6cf20af73ff9e9f809454": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W3125979144"
+    },
+    "paper_328c4ae0d9eb143713a843ab": {
+      "match": "doi",
+      "subfield": "1803",
+      "work": "W2099678008"
+    },
+    "paper_334de56b26589d16b1ebac33": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W3128542848"
+    },
+    "paper_34e8f8a02658d7c9f09eb546": {
+      "match": "doi",
+      "subfield": "2003",
+      "work": "W2109718988"
+    },
+    "paper_35f663443c0974bca41a689c": {
+      "match": "doi",
+      "subfield": "1211",
+      "work": "W4405112510"
+    },
+    "paper_3748f71f25ad2c3fa1aed095": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2800777822"
+    },
+    "paper_37c42e23c21e4545b3fe1e8f": {
+      "match": "doi",
+      "subfield": "2611",
+      "work": "W3015328930"
+    },
+    "paper_396ebbe848d58643e475b8eb": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W4320168880"
+    },
+    "paper_3a89778f0e9752714a534c3a": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W3163483049"
+    },
+    "paper_3b1f2479ab9cb01b2d2e21a5": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2095590215"
+    },
+    "paper_3e27cbc631e07ed472032cd9": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2044051967"
+    },
+    "paper_3f183d9dfa7a890fbd3f04a7": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2793379051"
+    },
+    "paper_3f733978a8e97edd3f9ce0af": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W3097463114"
+    },
+    "paper_4189ef7be2abb1f49fc1ecec": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W1990047999"
+    },
+    "paper_420a483b87298b386d46e7e6": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2891928260"
+    },
+    "paper_435a9a32bf8b17786338c4ea": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W1969462342"
+    },
+    "paper_436f200d5ee7e398dcdeb63b": {
+      "match": "doi",
+      "subfield": "3202",
+      "work": "W2610873920"
+    },
+    "paper_44a11aaf15b908936ef9bd36": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2098220648"
+    },
+    "paper_44c883a54903e1a6241ad4e5": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W3023806907"
+    },
+    "paper_4573904e548fd8444baa7d77": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W2156978887"
+    },
+    "paper_46218f1b7a78cd29948c58aa": {
+      "match": "doi",
+      "subfield": "2739",
+      "work": "W2026723594"
+    },
+    "paper_465c8021b3fdd8ec27763290": {
+      "match": "exact-title-year",
+      "subfield": "1406",
+      "work": "W3210814577"
+    },
+    "paper_47cf151680c842ef282b7777": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W4210410788"
+    },
+    "paper_486accd2f4f723db98164e35": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2302521008"
+    },
+    "paper_48f1064a41bd2ed2369fcfce": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2115852735"
+    },
+    "paper_490470e02dee2820d706a8f1": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2790534139"
+    },
+    "paper_4a2b7304bd01ec30f93ceea5": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4404945873"
+    },
+    "paper_4b3e84231dc591854c5da79a": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W3120893145"
+    },
+    "paper_4c1884e78162f0eebdb70987": {
+      "match": "doi",
+      "subfield": "2739",
+      "work": "W195351909"
+    },
+    "paper_4e87a460e8eda4909eeda669": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4386797290"
+    },
+    "paper_4edba1da9be4dc5a33b64363": {
+      "match": "doi",
+      "subfield": "2611",
+      "work": "W3015940677"
+    },
+    "paper_50210f0cdbf166b45bc26ba3": {
+      "match": "doi",
+      "subfield": "3303",
+      "work": "W2916991690"
+    },
+    "paper_5147c04fdba89ae4728fe273": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2010275126"
+    },
+    "paper_52165810753f07bc67b2a056": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W2914262018"
+    },
+    "paper_5416b740c5811f5929f08da6": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4378070026"
+    },
+    "paper_54310c31e19a0f6b9937f01b": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2613485402"
+    },
+    "paper_550cffcbb2d30de364150820": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2507669050"
+    },
+    "paper_56738291ae87e2159b7702fa": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4399679792"
+    },
+    "paper_5696de9dc574d1b8a8f1b4e9": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W4313429357"
+    },
+    "paper_56babcbbb69b10dc4c5f5a7c": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2121849064"
+    },
+    "paper_57269be28bd10fde2ed5a228": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2033238486"
+    },
+    "paper_588b4586594f73b54a47ba0f": {
+      "match": "exact-title-year",
+      "subfield": "3307",
+      "work": "W4366594011"
+    },
+    "paper_594d5f9be610a78ad0457491": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2170679060"
+    },
+    "paper_59bf11a04101ddef73d8d4ef": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W1594039429"
+    },
+    "paper_5a7d168f1c2e7569896df5f1": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2128129428"
+    },
+    "paper_5c84ca89726ea489271c26e4": {
+      "match": "exact-title-year",
+      "subfield": "3312",
+      "work": "W4398217277"
+    },
+    "paper_5d71cc6aaf17f3b427b0d86e": {
+      "match": "exact-title-year",
+      "subfield": "1203",
+      "work": "W2942499223"
+    },
+    "paper_5d95dfb0ee6d0724b14a55da": {
+      "match": "doi",
+      "subfield": "2003",
+      "work": "W2163190650"
+    },
+    "paper_5df28f10420bc8647ecc76e6": {
+      "match": "doi",
+      "subfield": "1203",
+      "work": "W3131723013"
+    },
+    "paper_5e30ee111c387c8cace5af2e": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W2896252141"
+    },
+    "paper_60c2491b5d3f94ddecf1f80d": {
+      "match": "exact-title-year",
+      "subfield": "2002",
+      "work": "W4221100642"
+    },
+    "paper_617b488453c69617c75a7f94": {
+      "match": "doi",
+      "subfield": "1203",
+      "work": "W1946081277"
+    },
+    "paper_624e5f503c0b539111e73534": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W1503225338"
+    },
+    "paper_627bc7b98ca8d8701684b19e": {
+      "match": "exact-title-year",
+      "subfield": "1702",
+      "work": "W4415795563"
+    },
+    "paper_6285eb1c15ee7e06c6c1523d": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W3096596794"
+    },
+    "paper_65089846d0fd46a70e669722": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2030053994"
+    },
+    "paper_65740318dcfaab1e982e773b": {
+      "match": "doi",
+      "subfield": "3317",
+      "work": "W2111999828"
+    },
+    "paper_658baaac05396303bb5fcba2": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W3209912055"
+    },
+    "paper_678c1b49e99ff8fdb703da0a": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4300689601"
+    },
+    "paper_68f15518748d53d19b23fa21": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4410530249"
+    },
+    "paper_6aa4c763843f09256c5e0665": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2597263293"
+    },
+    "paper_6bc2d1a595ab9e8bc27a6432": {
+      "match": "doi",
+      "subfield": "3315",
+      "work": "W3160057991"
+    },
+    "paper_6cae50e4d850d43665932d80": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4289783258"
+    },
+    "paper_6d0daa2cba4603cd18ad8958": {
+      "match": "exact-title-year",
+      "subfield": "2738",
+      "work": "W3030282696"
+    },
+    "paper_6d54e20fea291db3e7fa7a16": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2131379912"
+    },
+    "paper_6d758ce511928b08c55a918a": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W4302154359"
+    },
+    "paper_6dc61906983f2b43d088fd1e": {
+      "match": "doi",
+      "subfield": "1407",
+      "work": "W2066275267"
+    },
+    "paper_6f6427dc4e4f2baf36974a83": {
+      "match": "doi",
+      "subfield": "1803",
+      "work": "W2083446554"
+    },
+    "paper_6ff26114504fed1b687667f9": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W4378783670"
+    },
+    "paper_71c42fc2ae7fa6f8210200b2": {
+      "match": "doi",
+      "subfield": "3204",
+      "work": "W2073734664"
+    },
+    "paper_724ea987d2f50b30c49a0ab7": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2341386271"
+    },
+    "paper_7264965f9ef7270855aa8cd2": {
+      "match": "doi",
+      "subfield": "3318",
+      "work": "W4403007432"
+    },
+    "paper_72762ee7349b8e80ae337414": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W2761002469"
+    },
+    "paper_72b59d4af6b60c68bef6725c": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2100214189"
+    },
+    "paper_73d49f7d2f894927c9618aaf": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2808822247"
+    },
+    "paper_7462da415210a5482e90a367": {
+      "match": "doi",
+      "subfield": "1407",
+      "work": "W3121476418"
+    },
+    "paper_751379f7331c4febfa7a3369": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2762051379"
+    },
+    "paper_77783b5093f69b4781e24d9e": {
+      "match": "doi",
+      "subfield": "3318",
+      "work": "W3122865315"
+    },
+    "paper_77b10efc61f12f01c97b4efc": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W4220757305"
+    },
+    "paper_79393ae5a69a6a6160515cb3": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2470622704"
+    },
+    "paper_7a4758f67fbd1829e29a09c5": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2804738379"
+    },
+    "paper_7b642dea0c781685b72f2615": {
+      "match": "doi",
+      "subfield": "3308",
+      "work": "W1964514031"
+    },
+    "paper_7c457e1527fa94e78640b88f": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W2166933361"
+    },
+    "paper_7dd263331633fb2d4695b0dd": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W4408907580"
+    },
+    "paper_7fe151b6bc64e2300ba6269c": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W4303188629"
+    },
+    "paper_80469d36d4cda6dc0fd5bf0b": {
+      "match": "doi",
+      "subfield": "3204",
+      "work": "W2004739134"
+    },
+    "paper_804f473ef4679319b40b2a09": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2968470688"
+    },
+    "paper_805dc70139aa4bd90d1ff753": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W1982679242"
+    },
+    "paper_814f67121ea2047bf0752d11": {
+      "match": "doi",
+      "subfield": "3204",
+      "work": "W2083295240"
+    },
+    "paper_81b55803f58bc21e4f5c6fee": {
+      "match": "doi",
+      "subfield": "2000",
+      "work": "W2126218934"
+    },
+    "paper_81c754afe54e5a0bf67b41ab": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W3013473577"
+    },
+    "paper_829e2a8468060ee9ecfa8e23": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2050672568"
+    },
+    "paper_83b2afa9550de93e35f0ad3c": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4286870253"
+    },
+    "paper_83fcb93f067f4aca11f7cafa": {
+      "match": "doi",
+      "subfield": "1203",
+      "work": "W2803657788"
+    },
+    "paper_849a27565e5cf44251fc4436": {
+      "match": "doi",
+      "subfield": "1211",
+      "work": "W3121819056"
+    },
+    "paper_85d8e6d725b7224afbc999f2": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4385554407"
+    },
+    "paper_8658e204fdeb72811ef4a26a": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2907573800"
+    },
+    "paper_87a659842e3569280a227127": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4366523851"
+    },
+    "paper_89c9bcd0d23551c6785fa526": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2395820530"
+    },
+    "paper_8a4321ea6ba1853fb61c0309": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W7165761927"
+    },
+    "paper_8ae0b7baa6f7d6e12ac186b8": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2044685926"
+    },
+    "paper_8b6f18076a585a7243d2eed9": {
+      "match": "doi",
+      "subfield": "3204",
+      "work": "W1991359731"
+    },
+    "paper_8c18b2242f7a1cbc7efbb9c8": {
+      "match": "exact-title-year",
+      "subfield": "3203",
+      "work": "W2288341381"
+    },
+    "paper_8c6324aa4824e4b68c60e648": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2999813825"
+    },
+    "paper_8ceae9fa2a7f47958aaaa445": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2746894138"
+    },
+    "paper_8ed90f483e7b898f8767dcc2": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4385062968"
+    },
+    "paper_907c524e6b2d03761bd6bbd6": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4383908678"
+    },
+    "paper_91c873e78b41c1692ca7add9": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4313423810"
+    },
+    "paper_927b7c66c4e7e20d88dc8612": {
+      "match": "doi",
+      "subfield": "1211",
+      "work": "W3197522827"
+    },
+    "paper_9305f42b13aed6b8d2b92209": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W4313429082"
+    },
+    "paper_9515cc49f8dddd9879acfd77": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2081124617"
+    },
+    "paper_975b54b2c837fd7c2a85a5a5": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W4394687853"
+    },
+    "paper_976878aa5df7f964ff7eead2": {
+      "match": "exact-title-year",
+      "subfield": "3312",
+      "work": "W4385219792"
+    },
+    "paper_987f1e552f9f32da1ecc48b0": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W1968136081"
+    },
+    "paper_99e7126947fb2e9c8f50f3cb": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4409912763"
+    },
+    "paper_9abb62e4a1f4850bd4ea305c": {
+      "match": "doi",
+      "subfield": "3306",
+      "work": "W2042517927"
+    },
+    "paper_9b200e81e0b8607d2c1b4e94": {
+      "match": "doi",
+      "subfield": "3318",
+      "work": "W2769645550"
+    },
+    "paper_9b59cb207d7e5ce8c4b9cd3c": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W2020655902"
+    },
+    "paper_9b98e088eb960ed74ded5a77": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4293066454"
+    },
+    "paper_9c68b43eb45355f75b10d507": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2119344444"
+    },
+    "paper_9cfcbe857bdf6997515b551f": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4414329685"
+    },
+    "paper_9d333fcaf90e316b1b543296": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W1976159791"
+    },
+    "paper_9e5198b9b9e8bc3616a5c682": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2124709046"
+    },
+    "paper_a05a8525d96b22c84a20d855": {
+      "match": "doi",
+      "subfield": "1405",
+      "work": "W2020781803"
+    },
+    "paper_a12eb3c1abbee34346f273af": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2110337601"
+    },
+    "paper_a152801a3499e059b39de74b": {
+      "match": "exact-title-year",
+      "subfield": "3320",
+      "work": "W4408803826"
+    },
+    "paper_a1b99f95473d08867c07e15b": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W3085085669"
+    },
+    "paper_a36001368900ebec03c080da": {
+      "match": "doi",
+      "subfield": "3202",
+      "work": "W3122330104"
+    },
+    "paper_a3822e7a9d6987600a4f71f6": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4398145105"
+    },
+    "paper_a3980ce78901151f156faeda": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W3093872791"
+    },
+    "paper_a5820700350d07f5d707b667": {
+      "match": "doi",
+      "subfield": "2308",
+      "work": "W1966000840"
+    },
+    "paper_a5d705128061292e3813f777": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4410138150"
+    },
+    "paper_a6d37fa0b03e801aaba766cf": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2007681248"
+    },
+    "paper_a70eb9c6f2eb055f6f7424ad": {
+      "match": "doi",
+      "subfield": "3308",
+      "work": "W1848244981"
+    },
+    "paper_a7fc0c6cc1ec45adb4490968": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4389435798"
+    },
+    "paper_a8378cf9bf41cf5ce9f6d2d1": {
+      "match": "doi",
+      "subfield": "2003",
+      "work": "W2767423872"
+    },
+    "paper_a892b669fb4ef88e782bbe6c": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W1996860683"
+    },
+    "paper_a8b3bc07aabdc6128f97e924": {
+      "match": "doi",
+      "subfield": "3303",
+      "work": "W2113081676"
+    },
+    "paper_a9061661664c5565fd374840": {
+      "match": "doi",
+      "subfield": "3308",
+      "work": "W4243981692"
+    },
+    "paper_aaa551511ca6c9ec47b8f1ad": {
+      "match": "doi",
+      "subfield": "3317",
+      "work": "W2077503895"
+    },
+    "paper_aabe7d71dee2c5a0ffac4dc0": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W1996952212"
+    },
+    "paper_aafe2b112af1a614b51e9d59": {
+      "match": "doi",
+      "subfield": "1211",
+      "work": "W4385665744"
+    },
+    "paper_ab65278cb687ecb211e7ea04": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2417060679"
+    },
+    "paper_ac24450e0f5fae6ad3ce4bd6": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W3160195574"
+    },
+    "paper_ac87633e1fbfb9be08e1615f": {
+      "match": "doi",
+      "subfield": "2308",
+      "work": "W4402056371"
+    },
+    "paper_acb2bf88475303d44ac187cb": {
+      "match": "doi",
+      "subfield": "1202",
+      "work": "W2761845906"
+    },
+    "paper_ad31d92cc258e9e636cbab26": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4409094222"
+    },
+    "paper_ad553837157fb7b68df4dc97": {
+      "match": "doi",
+      "subfield": "1702",
+      "work": "W4389669106"
+    },
+    "paper_ada6bd8be27b29f96023606f": {
+      "match": "doi",
+      "subfield": "1804",
+      "work": "W2776961836"
+    },
+    "paper_aea854e0ae19d965728591a2": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2887819748"
+    },
+    "paper_aed814950e122b069b1ff319": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2096452841"
+    },
+    "paper_af59eda365cb347d7adce471": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W3129534106"
+    },
+    "paper_b2bc8032de02d64bbb938dad": {
+      "match": "doi",
+      "subfield": "3202",
+      "work": "W1569252213"
+    },
+    "paper_b4175963275f4e0e8bf28015": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2139981111"
+    },
+    "paper_b41af74c2ce45d142b26fc93": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2016377072"
+    },
+    "paper_b4a5efe8009b834e4467d4e8": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W2336319629"
+    },
+    "paper_b809cd6820d9094cef9420f3": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W2485672443"
+    },
+    "paper_b83c7b5eec4cfc92db1c36b8": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W1509859390"
+    },
+    "paper_b8608745b0e97670583705df": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2587467493"
+    },
+    "paper_ba3e656186f1d6b2cc3bb1d5": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W3123983381"
+    },
+    "paper_bab6e2165c8450798d0ab015": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2943550265"
+    },
+    "paper_bb396dc17ae2e68136fc5c02": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W3006284672"
+    },
+    "paper_bc29ffa80c6477a6f6bd95ee": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W3102574417"
+    },
+    "paper_bc9ef1ffc0390cb726f6f341": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W1988515440"
+    },
+    "paper_bd6edfb4e24d44cdaef82a1a": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2280168531"
+    },
+    "paper_bda44da5683b7804d858f367": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W3121692247"
+    },
+    "paper_bdb05d4efb9241b0e093b776": {
+      "match": "doi",
+      "subfield": "3202",
+      "work": "W2157147515"
+    },
+    "paper_bdf11340e7168710266f700a": {
+      "match": "exact-title-year",
+      "subfield": "1704",
+      "work": "W4400145994"
+    },
+    "paper_be505849d633863e180df45e": {
+      "match": "doi",
+      "subfield": "1702",
+      "work": "W4404349757"
+    },
+    "paper_be66e47c4999017f46db5374": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2001476380"
+    },
+    "paper_bf0ce59eebf06b5f32d0c9ca": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W4413711245"
+    },
+    "paper_c05acc2cacdd6415e8a467c2": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W4280536429"
+    },
+    "paper_c0c54721f4dbe22cce90470f": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W3150230610"
+    },
+    "paper_c878c4a274bb40cb82e8cfe4": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2900222716"
+    },
+    "paper_c95a52e10e2262c0dd2b96c1": {
+      "match": "doi",
+      "subfield": "3308",
+      "work": "W4395683745"
+    },
+    "paper_cbc54a29932928192c61951a": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4255766191"
+    },
+    "paper_cd0c2733306ceb3d3ef10bb9": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2589188625"
+    },
+    "paper_cda07ee60ec35c87efb3a354": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4313423797"
+    },
+    "paper_cdab28122805d7b5a0dcbd1c": {
+      "match": "doi",
+      "subfield": "1804",
+      "work": "W1941783251"
+    },
+    "paper_cea5c5d07f0f4fe1c4e8824b": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4385850814"
+    },
+    "paper_d05161b4b2734869d0a25d63": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W4200260259"
+    },
+    "paper_d0958ad2e0fc22f9b26ae92a": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W2761002469"
+    },
+    "paper_d180a35507235b6ab2bf3087": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2606794010"
+    },
+    "paper_d2319609c4fba52176e15da5": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W4391629219"
+    },
+    "paper_d2635e1f8640b5fe33d96934": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W563958169"
+    },
+    "paper_d2bfb9f74171c9b6eb22b748": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W4252330865"
+    },
+    "paper_d2d1eceb61617e6dbc66e61f": {
+      "match": "exact-title-year",
+      "subfield": "3205",
+      "work": "W4317103630"
+    },
+    "paper_d3c043dcd2330c023244ac3a": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2135377032"
+    },
+    "paper_d4c44401b1ea3b066c2c8320": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2145708982"
+    },
+    "paper_d5464257183d3a707df4ae06": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2501069716"
+    },
+    "paper_d55c85248d3531bd669702de": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W3023780370"
+    },
+    "paper_d619d2f2395df8217484bc3e": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2404652919"
+    },
+    "paper_d68df54d037685a21bfa3f86": {
+      "match": "doi",
+      "subfield": "1211",
+      "work": "W4407122146"
+    },
+    "paper_d6bf29b4623745d9b33ba5fa": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W1990393550"
+    },
+    "paper_d6d91613c83c916ae812889f": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W3162959122"
+    },
+    "paper_d7848caadad70d346c57a0df": {
+      "match": "doi",
+      "subfield": "3605",
+      "work": "W2892227563"
+    },
+    "paper_d82a311564fb1a3db589dfad": {
+      "match": "doi",
+      "subfield": "3207",
+      "work": "W2072224093"
+    },
+    "paper_d8819eb456bd4c17022fc1f4": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W4411589535"
+    },
+    "paper_d8c699bc0dacfd571ee80205": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W3128621932"
+    },
+    "paper_d93d966df5d85ab5b7739dad": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W3040479118"
+    },
+    "paper_da0c7d54c9baf6690ea42bf8": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2151037409"
+    },
+    "paper_daa7f125978dfb287e2cb923": {
+      "match": "doi",
+      "subfield": "3202",
+      "work": "W2132778147"
+    },
+    "paper_db4af7cbf0234db4454780e2": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W3005884512"
+    },
+    "paper_db94a8b17968d22807811c0b": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W3123294102"
+    },
+    "paper_dcb9ed0469a2959ce116910f": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W3046554509"
+    },
+    "paper_ddbba0e6e201d8f567e2d30f": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W2610301175"
+    },
+    "paper_dde1e0c2c6677d982a02f44f": {
+      "match": "doi",
+      "subfield": "1203",
+      "work": "W3161956617"
+    },
+    "paper_de50ab753f6e18fd05690821": {
+      "match": "doi",
+      "subfield": "1407",
+      "work": "W2000150124"
+    },
+    "paper_df322818b51ed74b347e4795": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2121403596"
+    },
+    "paper_df58653c96dd465802a99bc2": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W4411472395"
+    },
+    "paper_df9b1b0ae40da3e97bddabff": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4392869450"
+    },
+    "paper_e05c38851e609e03d1cee666": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W2148059832"
+    },
+    "paper_e1906e320487c9d768cb5fda": {
+      "match": "doi",
+      "subfield": "2000",
+      "work": "W1984245440"
+    },
+    "paper_e1ccbfdc1d4fa86aab187f80": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2142966564"
+    },
+    "paper_e2aee6f9e286f7ffeed1778c": {
+      "match": "doi",
+      "subfield": "3304",
+      "work": "W2139904510"
+    },
+    "paper_e3d1b0ed946b5a6f238cc2f8": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2183017964"
+    },
+    "paper_e4da80704cae27061fb6b6e5": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2073707851"
+    },
+    "paper_e551e6a09b0483d49cbba263": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W2761002469"
+    },
+    "paper_e587d721571744cb99f11196": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W3040440677"
+    },
+    "paper_e5b4f265781cff831f4a5145": {
+      "match": "exact-title-year",
+      "subfield": "2805",
+      "work": "W2907375524"
+    },
+    "paper_e5bd683a00d6245e77f0e161": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4399848062"
+    },
+    "paper_e6353b73f6e497f7460a0b69": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2117380248"
+    },
+    "paper_e7391e219cf03c0ad7e3b196": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4417416703"
+    },
+    "paper_e7cf8af0703ed8f455da702f": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4205243556"
+    },
+    "paper_e8b6fdeac2936a132e8712ba": {
+      "match": "doi",
+      "subfield": "3204",
+      "work": "W2089519281"
+    },
+    "paper_e8ecd64a681bbb3bcc9a52f3": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2036418579"
+    },
+    "paper_ecddc6c89705e89c3bebd3ee": {
+      "match": "doi",
+      "subfield": "3203",
+      "work": "W4246586105"
+    },
+    "paper_ecf94d64255703c949c3e23a": {
+      "match": "exact-title-year",
+      "subfield": "1702",
+      "work": "W4220793486"
+    },
+    "paper_ee897b5876064ca4f360ef20": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4409064595"
+    },
+    "paper_f0cda17f29898b4a48740f10": {
+      "match": "exact-title-year",
+      "subfield": "1710",
+      "work": "W2990482989"
+    },
+    "paper_f19bb33364c4df92c102a1cb": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W1993369904"
+    },
+    "paper_f20cc4549ab0969faa1e22bf": {
+      "match": "exact-title-year",
+      "subfield": "1702",
+      "work": "W4382322702"
+    },
+    "paper_f234a48f3fcbfacd9273a4f8": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W3080884520"
+    },
+    "paper_f3148175edf714a66b6a6cda": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W2045633722"
+    },
+    "paper_f4215237ad4ba135bfcdcb3e": {
+      "match": "doi",
+      "subfield": "3317",
+      "work": "W2122033967"
+    },
+    "paper_f53b50bfa940bf55c861f92c": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2124651994"
+    },
+    "paper_f592aab7bf6cee6b842ab6e0": {
+      "match": "doi",
+      "subfield": "2738",
+      "work": "W2130458242"
+    },
+    "paper_f5e04699fb3d1c30e202702e": {
+      "match": "doi",
+      "subfield": "3320",
+      "work": "W2164337243"
+    },
+    "paper_f7a0261c5ec734f1c52570c6": {
+      "match": "doi",
+      "subfield": "2003",
+      "work": "W2196996750"
+    },
+    "paper_f843f8a6865267a5193d00d2": {
+      "match": "exact-title-year",
+      "subfield": "1800",
+      "work": "W4313421828"
+    },
+    "paper_f9bbe6ece995a15000e0dcae": {
+      "match": "doi",
+      "subfield": "1800",
+      "work": "W4285008158"
+    },
+    "paper_f9f2a0f1d6d3598678d12635": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W1967534131"
+    },
+    "paper_fa463d1926e8f6e40582bed8": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2011754800"
+    },
+    "paper_fa901dc89ad70a7f0bc7d857": {
+      "match": "exact-title-year",
+      "subfield": "1702",
+      "work": "W4415795563"
+    },
+    "paper_fb51a43f42f1a64d7a6cab2f": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2543393277"
+    },
+    "paper_fbcd5689f84904bd341fa7f1": {
+      "match": "doi",
+      "subfield": "3312",
+      "work": "W2057409286"
+    },
+    "paper_fc1188a7ff2c1fd7bda69776": {
+      "match": "doi",
+      "subfield": "1407",
+      "work": "W1987828308"
+    },
+    "paper_fd7a2290a452c5d85597b466": {
+      "match": "doi",
+      "subfield": "3303",
+      "work": "W2307164138"
+    },
+    "paper_fd9de0073dba85338f8d7c50": {
+      "match": "doi",
+      "subfield": "3205",
+      "work": "W2151129078"
+    },
+    "paper_fe37135fe1030611682e80f5": {
+      "match": "doi",
+      "subfield": "2805",
+      "work": "W2313941087"
+    },
+    "paper_ff0e200a57e4ca33e4a888e6": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W2048427528"
+    },
+    "paper_ff244ae79fb43d5df12a4b8e": {
+      "match": "doi",
+      "subfield": "2002",
+      "work": "W4214693795"
+    },
+    "paper_fffd0f6519c78ad226a35a69": {
+      "match": "doi",
+      "subfield": "1406",
+      "work": "W1967135052"
+    }
+  },
+  "source": "https://help.openalex.org/data/subfields/",
+  "subfields": {
+    "1202": {
+      "field": "12",
+      "label": "History"
+    },
+    "1203": {
+      "field": "12",
+      "label": "Language and Linguistics"
+    },
+    "1211": {
+      "field": "12",
+      "label": "Philosophy"
+    },
+    "1405": {
+      "field": "14",
+      "label": "Management of Technology and Innovation"
+    },
+    "1406": {
+      "field": "14",
+      "label": "Marketing"
+    },
+    "1407": {
+      "field": "14",
+      "label": "Organizational Behavior and Human Resource Management"
+    },
+    "1702": {
+      "field": "17",
+      "label": "Artificial Intelligence"
+    },
+    "1704": {
+      "field": "17",
+      "label": "Computer Graphics and Computer-Aided Design"
+    },
+    "1710": {
+      "field": "17",
+      "label": "Information Systems"
+    },
+    "1800": {
+      "field": "18",
+      "label": "General Decision Sciences"
+    },
+    "1803": {
+      "field": "18",
+      "label": "Management Science and Operations Research"
+    },
+    "1804": {
+      "field": "18",
+      "label": "Statistics, Probability and Uncertainty"
+    },
+    "2000": {
+      "field": "20",
+      "label": "General Economics, Econometrics and Finance"
+    },
+    "2002": {
+      "field": "20",
+      "label": "Economics and Econometrics"
+    },
+    "2003": {
+      "field": "20",
+      "label": "Finance"
+    },
+    "2307": {
+      "field": "23",
+      "label": "Health, Toxicology and Mutagenesis"
+    },
+    "2308": {
+      "field": "23",
+      "label": "Management, Monitoring, Policy and Law"
+    },
+    "2611": {
+      "field": "26",
+      "label": "Modeling and Simulation"
+    },
+    "2713": {
+      "field": "27",
+      "label": "Epidemiology"
+    },
+    "2725": {
+      "field": "27",
+      "label": "Infectious Diseases"
+    },
+    "2738": {
+      "field": "27",
+      "label": "Psychiatry and Mental health"
+    },
+    "2739": {
+      "field": "27",
+      "label": "Public Health, Environmental and Occupational Health"
+    },
+    "2805": {
+      "field": "28",
+      "label": "Cognitive Neuroscience"
+    },
+    "3202": {
+      "field": "32",
+      "label": "Applied Psychology"
+    },
+    "3203": {
+      "field": "32",
+      "label": "Clinical Psychology"
+    },
+    "3204": {
+      "field": "32",
+      "label": "Developmental and Educational Psychology"
+    },
+    "3205": {
+      "field": "32",
+      "label": "Experimental and Cognitive Psychology"
+    },
+    "3207": {
+      "field": "32",
+      "label": "Social Psychology"
+    },
+    "3303": {
+      "field": "33",
+      "label": "Development"
+    },
+    "3304": {
+      "field": "33",
+      "label": "Education"
+    },
+    "3306": {
+      "field": "33",
+      "label": "Health"
+    },
+    "3307": {
+      "field": "33",
+      "label": "Human Factors and Ergonomics"
+    },
+    "3308": {
+      "field": "33",
+      "label": "Law"
+    },
+    "3312": {
+      "field": "33",
+      "label": "Sociology and Political Science"
+    },
+    "3315": {
+      "field": "33",
+      "label": "Communication"
+    },
+    "3317": {
+      "field": "33",
+      "label": "Demography"
+    },
+    "3318": {
+      "field": "33",
+      "label": "Gender Studies"
+    },
+    "3320": {
+      "field": "33",
+      "label": "Political Science and International Relations"
+    },
+    "3605": {
+      "field": "36",
+      "label": "Health Information Management"
+    }
+  }
+}

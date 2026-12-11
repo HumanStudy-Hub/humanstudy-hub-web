@@ -54,7 +54,7 @@ const countries = world.objects.countries.geometries
     return { id: country.id ?? `region-${index}`, path: polygons.flatMap(polygon => polygon.map(ringPath)).join("") };
   });
 
-// Illustration baselines are deliberately offset from campus locations, especially on the US coasts.
+// Offset labels keep neighboring campus coordinates legible.
 const landmarks = {
   ucsd: { label: "UC San Diego", building: "Geisel Library", x: 106, y: 251 },
   stanford: { label: "Stanford", building: "Hoover Tower", x: 108, y: 91 },
@@ -78,27 +78,26 @@ export default function CollaborationMap() {
         <figcaption className="sr-only">
           <span id="collaboration-map-title">World map of HumanStudy-Hub partnerships</span>
           <span id="collaboration-map-description">
-            {campuses.map(campus => `${campus.name}, ${campus.city} — ${campus.building}.`).join(" ")}
+            {campuses.map(campus => `${campus.name}, ${campus.city}.`).join(" ")}
           </span>
         </figcaption>
         <svg width="0" height="0" className={styles.definitions} aria-hidden="true">
           <defs>
             <pattern id="atlas-water" width="9" height="9" patternUnits="userSpaceOnUse">
-              <rect width="9" height="9" fill="#f4f6f0" />
-              <path d="m1 7 1.1-.25m4-4 .8-.2" stroke="#9bb5a9" strokeOpacity=".28" strokeWidth=".7" />
+              <rect width="9" height="9" fill="#0a2027" />
             </pattern>
-            <pattern id="atlas-land" width="5" height="5" patternUnits="userSpaceOnUse">
-              <rect width="5" height="5" fill="#dce5cd" />
-              <path d="m0 5 5-5" stroke="#a6b59a" strokeWidth=".5" strokeOpacity=".39" />
+            <pattern id="atlas-land" width="4" height="4" patternUnits="userSpaceOnUse">
+              <rect width="4" height="4" fill="#102d32" />
+              <rect x="1" y="1" width="1.3" height="1.3" fill="#437267" />
             </pattern>
             <pattern id="atlas-graticule" width={width / 12} height={height * 30 / 140} x="0"
               y={project(0, 60)[1]} patternUnits="userSpaceOnUse">
-              <path d={`M0 ${height * 30 / 140}V0H${width / 12}`} fill="none" stroke="#829a90"
+              <path d={`M0 ${height * 30 / 140}V0H${width / 12}`} fill="none" stroke="#355952"
                 strokeWidth=".7" strokeDasharray="2 4" />
             </pattern>
             <g id="atlas-geography">
               <rect width={width} height={height} fill="url(#atlas-water)" />
-              <g fill="url(#atlas-land)" stroke="#adbea7" strokeWidth=".55" fillRule="evenodd">
+              <g fill="url(#atlas-land)" stroke="#36544f" strokeWidth=".45" fillRule="evenodd">
                 {countries.map(country => <path key={country.id} d={country.path} />)}
               </g>
               <rect width={width} height={height} fill="url(#atlas-graticule)" />
@@ -107,24 +106,23 @@ export default function CollaborationMap() {
                 <text x="398" y="265">Atlantic Ocean</text>
                 <text x="704" y="366">Indian Ocean</text>
               </g>
-              <g className={styles.compass} transform="translate(46 337)" fill="#597469" stroke="#597469" strokeWidth=".8">
+              <g className={styles.compass} transform="translate(46 337)" fill="#96b9bb" stroke="#96b9bb" strokeWidth=".8">
                 <text y="-25" stroke="none" textAnchor="middle" className={styles.north}>N</text>
-                <path d="M0-19 4-2 13 0 3 3 0 18-3 3-13 0-4-2Z" fill="#f4f6f0" />
+                <path d="M0-19 4-2 13 0 3 3 0 18-3 3-13 0-4-2Z" fill="#0b252f" />
                 <path d="M0-19V0L-4-2ZM0 0 3 3 0 18Z" />
               </g>
             </g>
             <g id="atlas-campuses">
-              {campuses.map(({ id, label, building, name, pinX, pinY, x, y }) => {
-                const edgeY = y < pinY ? y + 18 : y - 67;
+              {campuses.map(({ id, label, name, pinX, pinY, x, y }) => {
+                const edgeY = y < pinY ? y + 5 : y - 14;
                 return (
                   <g key={id} data-campus={id}>
-                    <title>{`${name} — ${building}`}</title>
-                    <path d={`M${pinX},${pinY} Q${pinX},${(pinY + edgeY) / 2} ${x},${edgeY}`}
-                      fill="none" stroke="#667d6b" strokeWidth="1.3" strokeDasharray="2 2.4" strokeLinecap="round" />
-                    <circle cx={pinX} cy={pinY} r="3" fill="#315c4c" stroke="#fafaf1" strokeWidth="1.1" />
-                    <image href={`/images/campuses/${id}.webp`} x={x - 50} y={y - 72} width="100" height="72"
-                      preserveAspectRatio="xMidYMax meet" className={styles.building} />
-                    <text x={x} y={y + 14} className={styles.campusLabel}>{label}</text>
+                    <title>{name}</title>
+                    <path d={`M${pinX},${pinY} L${x},${edgeY}`}
+                      fill="none" stroke="#83aa9e" strokeWidth=".85" />
+                    <circle cx={pinX} cy={pinY} r="8" fill="#9ae6c9" fillOpacity=".12" stroke="#92cab3" strokeWidth=".65" />
+                    <circle cx={pinX} cy={pinY} r="2.4" fill="#d5fae4" />
+                    <text x={x} y={y} className={styles.campusLabel}>{label}</text>
                   </g>
                 );
               })}

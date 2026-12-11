@@ -78,7 +78,7 @@
   padding: 0 20px;
   border-radius: 2px;
   background: var(--site-accent);
-  color: white;
+  color: var(--background);
   font-size: 0.95rem;
 }
 
@@ -139,12 +139,12 @@
   height: 2.15rem;
   border: 1.5px solid var(--site-accent);
   border-radius: 48% 53% 45% 51%;
-  background: #fffaf0;
+  background: var(--site-surface);
   box-shadow: 2px 2px 0 #4e44322a;
   font-size: 1.6rem;
   transform: rotate(5deg);
 }
-.portrait:is(:hover, :focus-visible) .websiteTab { background: #e4ecdf; }
+.portrait:is(:hover, :focus-visible) .websiteTab { background: var(--site-selected); }
 
 .portrait img {
   display: block;
