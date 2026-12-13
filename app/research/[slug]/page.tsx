@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import LeaderboardTable from "@/components/LeaderboardTable";
 import styles from "@/components/folio-page.module.css";
 import Image from "next/image";
-import PaperCover from "../PaperCover";
 import ProgramArticle from "../ProgramArticle";
 import PaperVersions from "../PaperVersions";
 import { arxivUrl, latestMonth, latestVersion, papers } from "../papers";
@@ -38,7 +37,6 @@ export default async function ResearchPaperPage({ params }: { params: Promise<{ 
           </div>
           <h1 className="mt-4 !max-w-none">{paper.title}</h1>
           <p className={`mt-3 text-[var(--site-muted)] ${styles.paperDeck}`}>{paper.deck}</p>
-          <div className="mx-auto max-w-2xl"><PaperCover slug={paper.slug} /></div>
           <p className="mt-8 font-[family-name:var(--site-font-serif)] text-[21px] leading-[1.7]">{paper.summary}</p>
           <a href={arxivUrl(paper)} target="_blank" rel="noopener noreferrer" className={`${styles.button} mt-8`}>
             Read the paper · arXiv {paper.arxivId}
