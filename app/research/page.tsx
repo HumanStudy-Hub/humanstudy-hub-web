@@ -56,7 +56,7 @@ const BENCH_FIGURE_ALT =
 
 export default function ResearchPage() {
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${styles.wide}`}>
       <h1 className="mb-9">Research</h1>
       <ul className="grid gap-6">
         {papers.map((paper) => (

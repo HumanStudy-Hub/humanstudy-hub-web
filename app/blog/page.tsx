@@ -20,7 +20,7 @@ export default function BlogPage() {
           </p>
         </div>
       </header>
-      <div className={styles.entries}>
+      <div>
         {blogPosts.map(post => {
           const href = `/blog/${post.slug}`;
           return (

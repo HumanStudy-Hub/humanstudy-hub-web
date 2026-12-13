@@ -57,7 +57,8 @@ const countries = world.objects.countries.geometries
 // Offset labels keep neighboring campus coordinates legible.
 const landmarks = {
   ucsd: { label: "UC San Diego", building: "Geisel Library", x: 106, y: 251 },
-  stanford: { label: "Stanford", building: "Hoover Tower", x: 108, y: 91 },
+  ubc: { label: "UBC", building: "Irving K. Barber Learning Centre", x: 186, y: 66 },
+  stanford: { label: "Stanford", building: "Hoover Tower", x: 62, y: 150 },
   cmu: { label: "Carnegie Mellon", building: "Hamerschlag Hall", x: 289, y: 238 },
   mit: { label: "MIT", building: "Great Dome", x: 321, y: 85 },
   unil: { label: "UNIL", building: "Palais de Rumine, a historic university building", x: 532, y: 84 },

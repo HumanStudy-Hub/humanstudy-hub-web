@@ -3,6 +3,7 @@ import styles from "./partner-logos.module.css";
 
 export const collaborators = [
   { id: "ucsd", name: "University of California San Diego", logo: "ucsd.png", city: "San Diego, United States", lat: 32.8801, lon: -117.234 },
+  { id: "ubc", name: "The University of British Columbia", logo: "ubc.png", city: "Vancouver, Canada", lat: 49.2606, lon: -123.246 },
   { id: "unil", name: "University of Lausanne", logo: "unil.svg", city: "Lausanne, Switzerland", lat: 46.5197, lon: 6.6323 },
   { id: "cmu", name: "Carnegie Mellon University", logo: "cmu.svg", city: "Pittsburgh, United States", lat: 40.4433, lon: -79.9436 },
   { id: "hku", name: "The University of Hong Kong", logo: "hku.svg", city: "Hong Kong", lat: 22.283, lon: 114.1371 },
@@ -11,10 +12,7 @@ export const collaborators = [
   { id: "mit", name: "Massachusetts Institute of Technology", logo: "mit.svg", city: "Cambridge, United States", lat: 42.3601, lon: -71.0942 },
 ] as const;
 
-// UBC is shown in the logo strip (right after UCSD) but is not on the collaborators map yet.
-const ubc = { id: "ubc", name: "The University of British Columbia", logo: "ubc.png" } as const;
-const [ucsd, ...otherCollaborators] = collaborators;
-const institutions = [ucsd, ubc, ...otherCollaborators];
+const institutions = collaborators;
 
 function PartnerLogos({ duplicate = false }: { duplicate?: boolean }) {
   return (

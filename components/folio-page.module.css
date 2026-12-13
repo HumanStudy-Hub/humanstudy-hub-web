@@ -5,6 +5,12 @@
   color: var(--foreground);
 }
 
+/* Same width as Home and the Study Library. */
+.page.wide {
+  width: min(100%, 1440px);
+  padding-inline: clamp(16px, 4vw, 58px);
+}
+
 .page .paperDeck {
   white-space: nowrap;
   overflow: hidden;
