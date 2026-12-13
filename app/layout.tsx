@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import SiteMetrics from "@/components/SiteMetrics";
 import "./globals.css";
+import "../public/exhibit/ribbon.css";
 import "highlight.js/styles/github.min.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://humanstudy-hub.com"),
   title: "HumanStudy-Hub",
   description: "Open infrastructure for turning human studies into reusable datasets, runnable experiments, and AI-agent evaluations.",
   icons: {

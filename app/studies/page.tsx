@@ -1,3 +1,5 @@
+import { getDisciplineAtlas } from "@/lib/discipline-atlas";
+import DisciplineMap from "./DisciplineMap";
 import Link from "next/link";
 import { paperWorkspace, paperWorkspacePath } from "@/lib/paper-workspace";
 import { libraryFilters, libraryAvailability, researchContributorNames, searchLibrary, validateResearchQuery, type LibraryFilter } from "@/lib/research";
@@ -8,7 +10,7 @@ import styles from "./page.module.css";
 
 type SearchParams = { q?: string; author?: string; discipline?: string; offset?: string; pool?: string; status?: string; validated?: string };
 export default async function StudiesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const params = await searchParams;
+  const [params, atlas] = await Promise.all([searchParams, getDisciplineAtlas()]);
   const filter = libraryFilters.find(key => key === params.status)
     ?? (params.pool === "pending" ? "indexed" : "all");
   const validatedOnly = params.validated === "1";
@@ -63,6 +65,7 @@ export default async function StudiesPage({ searchParams }: { searchParams: Prom
       <LibrarySearch key={JSON.stringify([query, author, discipline, filter])} query={query} author={author}
         discipline={discipline} status={filter} disciplines={result?.disciplines ?? []} />
       {error && <p role="alert" className={styles.error}>{error}</p>}
+      {!papers.length && <DisciplineMap atlas={atlas} />}
       {result && (
         <>
           <div className={styles.toolbar}>
@@ -70,7 +73,7 @@ export default async function StudiesPage({ searchParams }: { searchParams: Prom
             <ValidatedFilter checked={validatedOnly} />
             <p className={styles.count}>{result.total} {result.total === 1 ? "paper" : "papers"}</p>
           </div>
-          {papers.length > 0 && <PaperExplorer key={link(filter, result.offset)} papers={papers}
+          {papers.length > 0 && <PaperExplorer key={link(filter, result.offset)} papers={papers} atlas={atlas}
             previousHref={result.offset > 0 ? link(filter, Math.max(0, result.offset - result.limit)) : null}
             nextHref={result.nextOffset !== null ? link(filter, result.nextOffset) : null} />}
           {papers.length === 0 && <div className={styles.empty}>

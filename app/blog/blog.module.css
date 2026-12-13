@@ -195,9 +195,9 @@
 }
 
 .body a {
-  color: #2259a6;
+  color: var(--site-accent);
   text-decoration: underline;
-  text-decoration-color: #2259a660;
+  text-decoration-color: currentColor;
   text-underline-offset: 3px;
 }
 

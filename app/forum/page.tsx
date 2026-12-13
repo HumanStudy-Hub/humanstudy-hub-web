@@ -15,35 +15,24 @@ export const metadata: Metadata = {
 export default function ForumPage() {
   return (
     <div className={folio.page}>
-      <section aria-labelledby="forum-title">
-        <header className={styles.forumHeader}>
-          <div>
-            <h1 id="forum-title">Community forum</h1>
-            <p className={folio.lede}>Share the result you didn’t expect</p>
-          </div>
-          <a className={folio.button} href="https://forum.humanstudy-hub.com/">
-            Join the discussion <ArrowRight />
-          </a>
-        </header>
-        <a className={styles.previewLink} href="https://forum.humanstudy-hub.com/" aria-label="Open the HumanStudy Forum from its preview">
-          <Image
-            src="/images/forum-discussions.webp"
-            alt="The HumanStudy Forum discussions page, showing recent posts and research categories."
-            width={1440}
-            height={648}
-            sizes="(max-width: 1184px) 100vw, 1088px"
-            className={styles.preview}
-          />
-        </a>
-      </section>
+      <header className={styles.forumHeader} aria-labelledby="forum-title">
+        <div className={styles.intro}>
+          <h1 id="forum-title">Community forum</h1>
+          <p>What happened when you ran the study? Bring a result, a question about a method, or an idea for the next experiment.</p>
+          <a className={folio.button} href="https://forum.humanstudy-hub.com/">Join the discussion <ArrowRight /></a>
+        </div>
+        <Image src="/exhibit/starfields/consensus.webp" alt="" width={1050} height={700}
+          sizes="(max-width: 720px) 100vw, 620px" className={styles.voices} />
+      </header>
 
-      <section aria-labelledby="featured-title" className={folio.section}>
+      <section aria-labelledby="featured-title" className={styles.featured}>
         <h2 id="featured-title">Featured posts</h2>
         <div className={styles.articles}>
           {forumPosts.map(post => (
             <article key={post.slug} className={styles.article}>
-              <h3><Link href={`/forum/${post.slug}`}>{post.title} <ArrowRight /></Link></h3>
               <p className={styles.byline}>{post.author} · <time dateTime={post.date}>{post.dateLabel}</time></p>
+              <h3><Link href={`/forum/${post.slug}`}>{post.title} <ArrowRight /></Link></h3>
+
               <p className={styles.description}>{post.description}</p>
             </article>
           ))}

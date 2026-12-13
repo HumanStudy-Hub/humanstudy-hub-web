@@ -1,5 +1,6 @@
 "use client";
 
+import type { DisciplineAtlas } from "@/lib/discipline-atlas";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import ArrowRight from "@/components/ArrowRight";
@@ -20,11 +21,11 @@ export type ExplorerPaper = {
   contributors: string[];
 };
 
-type ExplorerProps = { papers: ExplorerPaper[]; previousHref: string | null; nextHref: string | null };
+type ExplorerProps = { atlas: DisciplineAtlas; papers: ExplorerPaper[]; previousHref: string | null; nextHref: string | null };
 
-export default function PaperExplorer({ papers, previousHref, nextHref }: ExplorerProps) {
+export default function PaperExplorer({ atlas, papers, previousHref, nextHref }: ExplorerProps) {
   const [selectedId, setSelectedId] = useState(papers[0].id);
-  const [showFields, setShowFields] = useState(true);
+  const [focus, setFocus] = useState({ id: "", sequence: 0 });
   const [mobileView, setMobileView] = useState<"papers" | "map">("papers");
   const list = useRef<HTMLDivElement>(null);
   const mapPane = useRef<HTMLDivElement>(null);
@@ -32,7 +33,7 @@ export default function PaperExplorer({ papers, previousHref, nextHref }: Explor
 
   function showPaperOnMap(id: string) {
     setSelectedId(id);
-    setShowFields(false);
+    setFocus(previous => ({ id, sequence: previous.sequence + 1 }));
     setMobileView("map");
     // On narrow screens the selected card is replaced by the map.
     requestAnimationFrame(() => {
@@ -92,8 +93,7 @@ export default function PaperExplorer({ papers, previousHref, nextHref }: Explor
         </nav>}
       </div>
       <div className={styles.mapPane} ref={mapPane}>
-        <DisciplineMap papers={papers} selectedId={selected.id} onSelect={selectFromMap}
-          showFields={showFields} onShowFields={setShowFields} />
+        <DisciplineMap key={focus.sequence} atlas={atlas} focusPaper={focus.id} visibleIds={papers.map(paper => paper.id)} onPreview={selectFromMap} />
         <div className={styles.detail} aria-live="polite">
           <p className={styles.detailMeta}>{[selected.discipline, selected.year].filter(Boolean).join(" · ")}</p>
           <h3><Link href={`/studies/${selected.id}`}>{selected.title}</Link></h3>

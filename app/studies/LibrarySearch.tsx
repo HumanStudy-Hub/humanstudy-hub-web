@@ -22,10 +22,10 @@ export default function LibrarySearch({ query, author, discipline, status, disci
         <button type="submit">Search</button>
       </div>
       <div className={styles.facets}>
-        <label><span id="study-discipline-label">Discipline</span>
+        <label><span id="study-discipline-label">Collection subject</span>
           <select name="discipline" aria-labelledby="study-discipline-label" defaultValue={discipline}
             onChange={e => e.currentTarget.form?.requestSubmit()}>
-            <option value="">All disciplines</option>
+            <option value="">All subjects</option>
             {discipline && !disciplines.some(field => field.id === discipline) &&
               <option value={discipline}>{discipline.replaceAll("-", " ")} (0)</option>}
             {disciplines.map(field => <option key={field.id} value={field.id}>{field.label} ({field.count})</option>)}

@@ -57,7 +57,7 @@ const BENCH_FIGURE_ALT =
 export default function ResearchPage() {
   return (
     <div className={styles.page}>
-      <h1 className="sr-only">Research</h1>
+      <h1 className="mb-9">Research</h1>
       <ul className="grid gap-6">
         {papers.map((paper) => (
           <li key={paper.slug}>
@@ -65,7 +65,7 @@ export default function ResearchPage() {
               <div className="min-w-0">
                 <Visual slug={paper.slug} />
               </div>
-              <div className="px-1 pb-2 lg:px-0 lg:pb-0">
+              <div className="min-w-0 px-1 pb-2 lg:px-0 lg:pb-0">
                 <div className="flex flex-wrap gap-x-3 text-[13px] text-[var(--site-muted)]">
                   <span className="text-[var(--site-accent)]">{paper.tag}</span>
                   <span aria-hidden="true">·</span>
@@ -78,8 +78,8 @@ export default function ResearchPage() {
                     {paper.title}
                   </Link>
                 </h2>
-                <p className="mt-4 font-[family-name:var(--site-font-serif)] text-[17px] leading-[1.65] text-[var(--site-muted)]">
-                  {paper.summary}
+                <p className={`mt-4 font-[family-name:var(--site-font-serif)] text-[17px] leading-[1.65] text-[var(--site-muted)] ${styles.paperDeck}`}>
+                  {paper.deck}
                 </p>
                 <PaperVersions paper={paper} className="mt-6 max-w-md" />
                 <Link

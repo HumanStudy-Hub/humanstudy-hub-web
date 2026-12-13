@@ -76,7 +76,7 @@
   padding: 12px 20px;
   border-radius: 2px;
   background: var(--site-accent);
-  color: white;
+  color: #0a242a;
   cursor: pointer;
 }
 
@@ -95,7 +95,7 @@
 }
 
 .card .error {
-  color: #943d36;
+  color: #ffb0a8;
 }
 
 .message {

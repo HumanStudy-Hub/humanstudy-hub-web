@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Human baselines",
+    "copy": "Trace choices to their source.",
+    "link": "Explore the study library",
+    "href": "/studies",
+    "art": "baseline-cover"
+  },
+  {
+    "title": "Behavioral evaluations",
+    "copy": "Compare people and AI.",
+    "link": "Read HumanStudy-Bench",
+    "href": "/research/humanstudy-bench",
+    "art": "bench-cover"
+  },
+  {
+    "title": "Agent experiments",
+    "copy": "Replay a study with AI.",
+    "link": "Read HumanStudy Program",
+    "href": "/research/humanstudy-program",
+    "art": "program-cover"
+  }
+]

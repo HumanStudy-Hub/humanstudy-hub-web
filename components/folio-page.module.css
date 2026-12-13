@@ -5,6 +5,12 @@
   color: var(--foreground);
 }
 
+.page .paperDeck {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .page h1 {
   font-family: var(--site-font-display);
   font-size: clamp(40px, 4.8vw, 60px);
@@ -86,7 +92,7 @@
   padding: 12px 20px;
   border-radius: 2px;
   background: var(--site-accent);
-  color: white;
+  color: #0a242a;
   font-size: 14px;
 }
 

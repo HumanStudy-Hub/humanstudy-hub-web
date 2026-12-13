@@ -78,3 +78,6 @@
     justify-content: center;
   }
 }
+.viewport{background:linear-gradient(110deg,#1c353d,#1a303d)}
+.mark img{filter:brightness(0) invert(.83) sepia(.22) saturate(.8) hue-rotate(106deg)}
+.mark img.unil{background:transparent;filter:grayscale(1) brightness(.9)}

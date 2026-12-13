@@ -1,0 +1,30 @@
+hs-exhibit.exhibition {
+  --orbit-height: clamp(300px, 26vw, 402px);
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: calc(var(--orbit-height) + 128px);
+  padding-top: var(--orbit-height);
+  isolation: isolate;
+  color: #e4f3f1;
+}
+hs-exhibit .orbit-art { position:absolute; inset:0 0 auto; height:var(--orbit-height); }
+hs-exhibit canvas { display:block; width:100%; height:100%; cursor:crosshair; }
+hs-exhibit .study-slide .specimen {
+  position:absolute; left:50%; top:calc(var(--orbit-height) / 2);
+  width:28%; height:calc(var(--orbit-height) * .43); object-fit:contain;
+  transform:translate(-50%,-50%); pointer-events:none;
+}
+hs-exhibit .caption { margin:4px 2% 0 4%; }
+hs-exhibit .caption h2 { font:400 clamp(27px,3vw,47px)/1.04 var(--site-font-serif,Georgia,serif); letter-spacing:-.045em; margin:7px 0; }
+hs-exhibit .catalog-slide h2 { font-size:clamp(20px,2vw,30px); line-height:1.12; letter-spacing:-.025em; }
+hs-exhibit .caption small, hs-exhibit .study-year { font:11px/1.5 ui-monospace,monospace; }
+hs-exhibit .caption small { color:#a3c6ca; text-transform:uppercase; letter-spacing:.09em; }
+hs-exhibit.exhibition .caption p { color:#b8cecd; font-size:15px; line-height:1.45; margin:0; max-width:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+hs-exhibit .study-year { position:absolute; top:0; left:0; color:#e0f2e9; text-shadow:0 1px 3px #06191e; pointer-events:none; }
+hs-exhibit:focus-visible { outline:1px dotted #93bdaa; outline-offset:4px; }
+@media(max-width:720px) {
+  hs-exhibit.exhibition { --orbit-height:clamp(208px,58vw,290px); min-height:345px; }
+  hs-exhibit .study-slide .specimen { width:31%; }
+  hs-exhibit .caption { margin-inline:0; }
+}

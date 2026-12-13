@@ -1,13 +1,14 @@
 export type PaperVersion = { version: string; date: string; dateLabel: string };
 
 export type Paper = {
-  slug: string;
+  slug: "humanstudy-program" | "humanstudy-bench";
   tag: string;
   status: string;
   title: string;
   arxivId: string;
   /** Newest first. Add a line here when a new version is posted to arXiv. */
   versions: [PaperVersion, ...PaperVersion[]];
+  deck: string;
   summary: string;
 };
 
@@ -16,6 +17,7 @@ export const papers: Paper[] = [
     slug: "humanstudy-program",
     tag: "HumanStudy Program",
     status: "Preprint",
+    deck: "Run published studies.",
     title: "Executable Human Study Programs with Silicon Participants",
     arxivId: "2611.11969",
     versions: [{ version: "v1", date: "2026-11-09", dateLabel: "November 9, 2026" }],
@@ -26,6 +28,7 @@ export const papers: Paper[] = [
     slug: "humanstudy-bench",
     tag: "HumanStudy Bench",
     status: "Preprint",
+    deck: "Score agent decisions.",
     title: "HumanStudy-Bench: Towards AI Agent Design for Participant Simulation",
     arxivId: "2602.00685",
     versions: [

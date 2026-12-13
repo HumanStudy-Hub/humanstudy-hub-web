@@ -167,7 +167,7 @@
   height: 25px;
   background: var(--accent, var(--site-accent));
   border-radius: 4px;
-  color: white;
+  color: #0a242a;
   font-size: var(--text-lg, 1.125rem);
 }
 .userMessage {
@@ -333,7 +333,7 @@
   top: -4px;
   border-radius: 50%;
   background: #bc944f;
-  color: white;
+  color: #0a242a;
   min-width: 12px;
   height: 12px;
   font-size: var(--text-xs, 0.75rem);
@@ -612,7 +612,7 @@
   line-height: 1.7;
   padding: 9px;
   color: #a17732;
-  background: #fffaf0;
+  background: var(--site-surface);
 }
 .loading {
   color: var(--muted, var(--site-muted));
@@ -798,9 +798,9 @@
   --accent: var(--site-accent);
   --accent-bg: var(--site-selected);
   --accent-line: var(--site-line);
-  --on-accent: #fff;
-  --warning: #986c25;
-  --warning-bg: #fbf6e9;
+  --on-accent: #0a242a;
+  --warning: #e8bd7b;
+  --warning-bg: #362d21;
   --warning-line: #e8d8b4;
   --lasso-fill: #28574b18;
   color: var(--text);
@@ -808,15 +808,15 @@
   color-scheme: light;
 }
 .shell[data-theme="dark"] {
-  --surface: #1b2922;
-  --surface-soft: #17231c;
-  --text: #e5ede2;
-  --line: #425747;
-  --muted: #b0c1ae;
-  --accent: #b1d0ad;
-  --accent-bg: #304a39;
-  --accent-line: #6a876a;
-  --on-accent: #1b2922;
+  --surface: #102c35;
+  --surface-soft: #0b212a;
+  --text: #dfefed;
+  --line: #375360;
+  --muted: #adc4ca;
+  --accent: #89d8cf;
+  --accent-bg: #1c444a;
+  --accent-line: #507077;
+  --on-accent: #102c35;
   --warning: #e3be79;
   --warning-bg: #342d21;
   --warning-line: #605039;
@@ -825,15 +825,15 @@
 }
 @media (prefers-color-scheme:dark) {
   .shell[data-theme="system"] {
-    --surface: #1b2922;
-    --surface-soft: #17231c;
-    --text: #e5ede2;
-    --line: #425747;
-    --muted: #b0c1ae;
-    --accent: #b1d0ad;
-    --accent-bg: #304a39;
-    --accent-line: #6a876a;
-    --on-accent: #1b2922;
+    --surface: #102c35;
+    --surface-soft: #0b212a;
+    --text: #dfefed;
+    --line: #375360;
+    --muted: #adc4ca;
+    --accent: #89d8cf;
+    --accent-bg: #1c444a;
+    --accent-line: #507077;
+    --on-accent: #102c35;
     --warning: #e3be79;
     --warning-bg: #342d21;
     --warning-line: #605039;
@@ -2149,6 +2149,6 @@ fieldset.workspace {
 .continueInApp strong {font-family:var(--font-serif);font-size:var(--text-lg,1.125rem);}
 .continueInApp p {margin:0;line-height:1.55;color:var(--text);}
 .continueInApp>div {display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
-.continueInApp a.primary {background:var(--accent, var(--site-accent));color:#fff;padding:8px 14px;border-radius:4px;text-decoration:none;}
+.continueInApp a.primary {background:var(--accent, var(--site-accent));color: #0a242a;padding:8px 14px;border-radius:4px;text-decoration:none;}
 .continueInApp button {color:var(--accent);}
 .continueInApp small {color:var(--muted);}

@@ -186,24 +186,38 @@ try {
     assert.equal(await page.locator('main').count(), 1, 'The page has one main landmark.');
     assert.equal(await page.locator('h1').count(), 1);
     assert.ok(await page.getByRole('heading', { name: 'Open infrastructure for human-study research' }).isVisible());
+    const libraryIntro = page.locator('#library > div > p').first();
+    assert.match(await libraryIntro.innerText(), new RegExp('^Explore ' + indexedLinks.length + ' papers'));
     const layout = await page.evaluate(() => ({
       viewport: innerWidth,
       width: document.documentElement.scrollWidth,
       headingFont: getComputedStyle(document.querySelector('h1')).fontFamily,
-      background: getComputedStyle(document.body).backgroundColor,
-      fontsLoaded: ['Josefin Sans', 'IBM Plex Sans', 'Newsreader'].every(family =>
+      background: getComputedStyle(document.body).backgroundImage,
+      fontsLoaded: ['IBM Plex Sans', 'Newsreader'].every(family =>
         [...document.fonts].some(font => font.family.replaceAll('"', '') === family && font.status === 'loaded')),
     }));
     assert.ok(layout.width <= layout.viewport + 1, 'No horizontal overflow at ' + width);
-    assert.match(layout.headingFont, /Josefin Sans/);
-    assert.equal(layout.background, 'rgb(243, 245, 239)');
+    assert.match(layout.headingFont, /Newsreader/);
+    assert.match(layout.background, /radial-gradient/);
     assert.ok(layout.fontsLoaded, 'Local fonts load.');
-    assert.equal(await page.locator('main header a').count(), 0);
-    const scene = page.getByRole('img', { name: 'Scientists exploring study data' });
-    await scene.focus();
-    assert.equal(await scene.locator('img').count(), 3);
-    assert.equal(await page.locator('main figure button').count(), 0);
+    assert.equal(await page.getByRole('link', { name: /Browse the studies/ }).getAttribute('href'), '/studies');
+    const exhibit = page.getByRole('region', { name: 'Explore the study collection' });
+    await exhibit.locator('canvas').waitFor();
+    await page.waitForSelector('hs-exhibit[data-rotating]');
+    await exhibit.focus();
+    const activeTitle = exhibit.locator('article:visible h2');
+    const firstTitle = await activeTitle.textContent();
+    await exhibit.press('ArrowRight');
+    assert.notEqual(await activeTitle.textContent(), firstTitle);
+    await exhibit.press('ArrowLeft');
+    assert.equal(await activeTitle.textContent(), firstTitle);
     if (width === 1280) {
+      const map = page.getByRole('region', { name: 'Map of papers by discipline' });
+      await map.getByRole('button', { name: /^Psychology/ }).click();
+      await map.getByText('Subdisciplines', { exact: true }).waitFor();
+      await map.locator('button').filter({ has: page.locator('b') }).first().click();
+      await map.locator('a[href^="/studies/paper_"]').first().waitFor();
+      await map.getByRole('button', { name: 'All disciplines' }).click();
       const tour = page.locator('figure').filter({ hasText: 'HumanStudy Desktop demonstration' });
       await tour.scrollIntoViewIfNeeded();
       await page.mouse.move(0, 0);
@@ -282,6 +296,7 @@ try {
   const listedLinks = () => paperLinks.evaluateAll(links => links.map(link => link.getAttribute('href')));
   const paperViews = page.getByRole('navigation', { name: 'Paper views', exact: true });
   assert.equal(await paperViews.count(), 0);
+  await page.getByText(indexedLinks.length + ' papers', { exact: true }).first().waitFor();
   assert.deepEqual(await listedLinks(), indexedLinks.slice(0, 30), 'The library opens on the complete catalog.');
   assert.ok(indexedLinks.length > 1, 'The bundled catalog can exercise pagination with an offset.');
   await visit('/studies?status=all&offset=1');
@@ -445,10 +460,17 @@ try {
   }
   report.checks.push('Existing access gates');
 
-  for (const width of [1280, 390]) {
+  for (const width of [1280, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await visit('/forum');
-    await page.getByRole('heading', { name: 'Community forum', exact: true }).waitFor();
+    const heading = page.getByRole('heading', { name: 'Community forum', exact: true });
+    await heading.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    assert.ok(await heading.evaluate(element => {
+      const text = document.createRange();
+      text.selectNodeContents(element);
+      return text.getClientRects().length === 1 && text.getBoundingClientRect().right <= element.getBoundingClientRect().right + 1;
+    }), 'Forum heading fits on one line at ' + width);
     assert.equal(new URL(page.url()).origin, origin);
     assert.equal(await page.locator('[data-site-navigation], [data-site-footer]').count(), 2);
     const links = page.getByRole('region', { name: 'Featured posts' }).getByRole('link');
@@ -456,10 +478,9 @@ try {
       '/forum/making-human-studies-as-reproducible-as-open-source-code',
       '/forum/beyond-human-likeness-preserving-the-human-trace',
     ]);
-    const preview = page.getByRole('img', { name: /The HumanStudy Forum discussions page/ });
+    const preview = page.locator('header img[src="/exhibit/starfields/consensus.webp"]');
     await preview.evaluate(img => img.decode());
     assert.ok(await preview.isVisible());
-    assert.equal(await preview.evaluate(img => img.closest('a')?.href), 'https://forum.humanstudy-hub.com/');
     assert.equal(await page.getByRole('link', { name: 'Join the discussion', exact: true }).getAttribute('href'), 'https://forum.humanstudy-hub.com/');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Forum stays within the viewport.');
     await page.screenshot({ path: path.join(output, `forum-${width}.png`), fullPage: true });

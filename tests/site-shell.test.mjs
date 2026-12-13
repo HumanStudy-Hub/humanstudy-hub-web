@@ -57,7 +57,8 @@ function load(file, dependencies = {}) {
 
 const Navbar = load('components/Navbar.tsx').default;
 const Footer = load('components/Footer.tsx').default;
-const Home = load('app/page.tsx').default;
+const atlasMock = { getDisciplineAtlas: async () => ({ total: 0, fields: [] }) };
+const Home = load('app/page.tsx', {'@/lib/discipline-atlas': atlasMock}).default;
 const render = component => renderToStaticMarkup(React.createElement(component));
 const destinations = ['/blog', '/studies', '/download', '/research', '/community', '/account'];
 
@@ -101,11 +102,11 @@ test('workspace pages retain their own navigation and footer', () => {
   assert.match(render(Footer), /All rights reserved/);
 });
 
-test('the homepage introduces the project with one main heading', () => {
-  const html = render(Home);
+test('the homepage introduces the project with one main heading', async () => {
+  const html = renderToStaticMarkup(await Home());
   assert.equal((html.match(/<h1\b/g) || []).length, 1);
   assert.doesNotMatch(html, /<main\b/);
-  assert.match(html, /Open infrastructure for/);
+  assert.match(html.replace(/<[^>]+>/g, ''), /Open infrastructure for/);
   assert.match(html.replace(/<[^>]+>/g, ''), /human-study research/);
   assert.match(html, /Turn human studies into programs you and others can run, reuse and build on<\/p>/);
 });
@@ -130,7 +131,7 @@ test('Forum introduces the community before its two original featured posts', as
   }
   assert.doesNotMatch(html, /implicit-agent-behavior/);
   assert.ok(html.includes('href="https://forum.humanstudy-hub.com/"'));
-  assert.ok(html.includes('src="/images/forum-discussions.webp"'));
+  assert.ok(html.includes('/exhibit/starfields/consensus.webp'));
 });
 
 test('Blog lists the team posts newest first and renders each with contents when it has sections', async () => {
@@ -224,9 +225,18 @@ test('contributor profiles show an unavailable state during storage errors', asy
   assert.match(html, /href="\/studies"/);
 });
 
-test('the homepage pairs the research scene with the Desktop preview and partner institutions', () => {
-  const html = render(Home);
-  assert.match(html, /Scientists exploring study data/);
+test('the homepage pairs the experimental timeline with the Desktop preview and partner institutions', async () => {
+  const html = renderToStaticMarkup(await Home());
+  assert.match(html, /aria-label="Explore the study collection"/);
+  const catalog = new Map(require('../data/research_index.json').papers.map(paper => [paper.id,paper]));
+  const exhibits = require('../data/exhibit-timeline.json');
+  assert.equal(new Set(exhibits.map(record=>record.paperId)).size, exhibits.length);
+  for (const record of exhibits) {
+    assert.equal(record.year, catalog.get(record.paperId)?.year);
+    assert.ok(html.includes(`data-paper="${record.paperId}"`));
+  }
+  assert.doesNotMatch(html, /data-topic=|study-topics|Original paper ↗|Study figure ↗|Do models anchor/);
+  for (const href of ['/download','/research','/research/humanstudy-program','/research/humanstudy-bench']) assert.ok(html.includes(`href="${href}"`));
   assert.doesNotMatch(html, /collaboration-map-title/);
   assert.match(html, /From paper to protocol/);
   assert.match(html, /Used by researchers at/);
@@ -239,6 +249,7 @@ const libraryCalls = [];
 let libraryResult;
 let libraryError;
 const Studies = load('app/studies/page.tsx', {
+  '@/lib/discipline-atlas': atlasMock,
   '@/lib/research': {
     validateResearchQuery, libraryFilters, libraryAvailability, researchContributorNames,
     searchLibrary: async (input, pool, validatedOnly) => {
@@ -704,10 +715,9 @@ test('the community page renders the Forum, its map and contact details before J
   assert.match(html, /<figure\b[^>]*role="img"/);
   assert.match(html, /World map of HumanStudy-Hub partnerships/);
   for (const id of ['ucsd', 'stanford', 'cmu', 'mit', 'unil', 'hku', 'irides']) {
-    assert.ok(html.includes(`href="/images/campuses/${id}.webp"`));
-    assert.ok(fs.existsSync(path.join(root, 'public/images/campuses', id + '.webp')));
+    assert.ok(html.includes(`data-campus="${id}"`));
   }
-  assert.equal((html.match(/<circle\b/g) || []).length, 7);
+  assert.equal((html.match(/<circle\b/g) || []).length, 14);
   assert.match(html, /University of California San Diego/);
   assert.match(html, /University of Lausanne/);
   assert.match(html, /<h2 id="collaborators-title">Collaborators<\/h2>/);
@@ -734,3 +744,21 @@ test('the community page renders the Forum, its map and contact details before J
   assert.match(html, /Follow-up — Source not available/);
   assert.equal((html.match(/>Run experiment</g) || []).length, 1);
  });
+
+test('the full atlas counts unique records once and retains unmatched papers', () => {
+  const { buildDisciplineAtlas } = load('lib/discipline-atlas.ts');
+  const { includeDevelopment } = load('lib/research.ts');
+  const all = includeDevelopment(require('../data/research_index.json')).papers;
+  const newPaper = { id: 'new-indexed-record', title: 'New paper', year: null };
+  const atlas = buildDisciplineAtlas([...all, ...all, newPaper]);
+  assert.equal(atlas.total, new Set(all.map(p => p.id)).size + 1);
+  const counted = atlas.fields.flatMap(field => {
+    const papers = field.branches.flatMap(branch => branch.papers);
+    assert.equal(papers.length, field.count);
+    return papers;
+  });
+  assert.equal(new Set(counted.map(p => p.id)).size, atlas.total);
+  const unassigned = atlas.fields.find(f => f.id === 'pending');
+  assert.deepEqual(unassigned.branches[0].papers.map(p => p.id), [newPaper.id]);
+  assert.ok(atlas.fields.filter(f => f.id !== 'pending').some(f => f.branches.length > 1));
+});
