@@ -9,6 +9,12 @@
   color: var(--foreground);
 }
 
+/* Same width as Home and the Study Library. */
+.listPage {
+  width: min(100%, 1440px);
+  padding-inline: clamp(16px, 4vw, 58px);
+}
+
 .kicker {
   margin: 0 0 18px;
   color: var(--site-muted);
@@ -46,10 +52,6 @@
   font-family: var(--site-font-serif);
   font-size: clamp(1.15rem, 1.6vw, 1.35rem);
   line-height: 1.6;
-}
-
-.entries {
-  max-width: 1120px;
 }
 
 .entry {
