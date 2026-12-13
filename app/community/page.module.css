@@ -1,7 +1,8 @@
+/* Same width as Home and the Study Library. */
 .page {
-  width: min(100%, 1248px);
+  width: min(100%, 1440px);
   margin-inline: auto;
-  padding: clamp(40px, 5vw, 76px) clamp(20px, 4vw, 52px) 64px;
+  padding: clamp(40px, 5vw, 76px) clamp(16px, 4vw, 58px) 64px;
 }
 
 .page :where(a, input):focus-visible {

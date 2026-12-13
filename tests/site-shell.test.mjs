@@ -714,12 +714,13 @@ test('the community page renders the Forum, its map and contact details before J
   assert.doesNotMatch(team, /Portraits open websites|Names open email/);
   assert.match(html, /<figure\b[^>]*role="img"/);
   assert.match(html, /World map of HumanStudy-Hub partnerships/);
-  for (const id of ['ucsd', 'stanford', 'cmu', 'mit', 'unil', 'hku', 'irides']) {
+  for (const id of ['ucsd', 'ubc', 'stanford', 'cmu', 'mit', 'unil', 'hku', 'irides']) {
     assert.ok(html.includes(`data-campus="${id}"`));
   }
-  assert.equal((html.match(/<circle\b/g) || []).length, 14);
+  assert.equal((html.match(/<circle\b/g) || []).length, 16);
   assert.match(html, /University of California San Diego/);
   assert.match(html, /University of Lausanne/);
+  assert.match(html, /The University of British Columbia, Vancouver, Canada/);
   assert.match(html, /<h2 id="collaborators-title">Collaborators<\/h2>/);
   assert.doesNotMatch(html, /id="partner-logo-list"/);
   assert.doesNotMatch(html, /Pause and show all universities/);

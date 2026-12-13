@@ -155,7 +155,7 @@ export async function checkRemainingFrontend({ page, origin, root, output, repor
     assert.equal(response.status(), 200);
     const map = noScriptPage.getByRole('img', { name: /World map of HumanStudy-Hub partnerships/ });
     assert.ok(await map.isVisible());
-    assert.equal(await map.locator('[data-campus]').count(), 7);
+    assert.equal(await map.locator('[data-campus]').count(), 8);
     assert.equal(await noScriptPage.locator('#partner-logo-list').count(), 0);
     await noScriptPage.screenshot({ path: path.join(output, 'collaboration-no-javascript.png'), fullPage: true });
     checked('Collaboration map works with JavaScript disabled');
@@ -185,7 +185,7 @@ export async function checkRemainingFrontend({ page, origin, root, output, repor
         if (route === '/community') {
           const map = page.getByRole('img', { name: /World map of HumanStudy-Hub partnerships/ });
           assert.ok(await map.isVisible());
-          assert.equal(await map.locator('[data-campus]').count(), 7);
+          assert.equal(await map.locator('[data-campus]').count(), 8);
           assert.equal(await page.locator('main header a[href="mailto:xul049@ucsd.edu"]').count(), 1);
           assert.equal(await page.getByRole('heading', { name: 'Work with HumanStudy-Hub' }).count(), 0);
           assert.equal(await page.locator('#partner-logo-list').count(), 0);
