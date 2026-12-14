@@ -144,15 +144,3 @@
 :global(html:not([data-site-theme="light"])) .note{--note-paper:#183942;--note-accent:#8fe0d3}
 :global(html:not([data-site-theme="light"])) .note strong,:global(html:not([data-site-theme="light"])) .note span{color:var(--foreground)}
 :global(html:not([data-site-theme="light"])) .titleBar,:global(html:not([data-site-theme="light"])) .panelBar{background-image:radial-gradient(#77a6b326 .55px,transparent .85px),linear-gradient(105deg,#12383c,#1a3449);background-size:4px 4px,100% 100%}
-/* Light site theme: recolour the demo with the site's cool teal-grey palette instead of the old sage greens. */
-:global(html[data-site-theme="light"]) .window{--preview-rule:var(--site-line);--preview-muted:var(--site-muted);border-color:var(--site-line);background:#ffffff;color:var(--foreground);box-shadow:0 12px 30px -22px #1d3a4166,0 2px 4px #1d3a410a}
-:global(html[data-site-theme="light"]) .titleBar,:global(html[data-site-theme="light"]) .panelBar{background:#eef3f4}
-:global(html[data-site-theme="light"]) .windowDots i{border-color:#a9bcbf}
-:global(html[data-site-theme="light"]) .chat{background:#f6f9f9}
-:global(html[data-site-theme="light"]) .source{background:#eef3f4}
-:global(html[data-site-theme="light"]) .question{background:var(--site-selected)}
-:global(html[data-site-theme="light"]) .cite{border-color:var(--site-line)}
-:global(html[data-site-theme="light"]) .finding{border-left-color:var(--site-accent);background:#e4f2ef}
-:global(html[data-site-theme="light"]) .sheet{border-color:#dbe3e4;background:#ffffff;color:#253238;box-shadow:0 2px 3px #1d3a410d}
-:global(html[data-site-theme="light"]) .folio{border-bottom-color:#dbe3e4}
-:global(html[data-site-theme="light"]) .passage mark{background-image:linear-gradient(100deg,#c4e7dfcc,#b0ded3cc)}
