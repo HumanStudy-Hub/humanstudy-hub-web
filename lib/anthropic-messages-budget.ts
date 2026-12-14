@@ -31,7 +31,10 @@ const MAX_DEPTH = 64;
 const TOP_LEVEL = ["model", "messages", "system", "max_tokens", "stream", "tools", "tool_choice", "temperature", "top_p",
   "top_k", "stop_sequences", "metadata", "thinking", "cache_control"] as const;
 // Only client tools: server tools (web search, code execution, ...) bill outside any reservation we can size.
-const TOOL_KEYS = new Set(["name", "description", "input_schema", "cache_control", "type"]);
+// Every field @ai-sdk/anthropic (3.0.x) writes for a client tool: eager_input_streaming is on by default; strict,
+// defer_loading, allowed_callers and input_examples are optional. All bytes are reserved like any other input.
+const TOOL_KEYS = new Set(["name", "description", "input_schema", "cache_control", "type", "eager_input_streaming",
+  "strict", "defer_loading", "allowed_callers", "input_examples"]);
 // Content blocks the assistant exchanges; server-tool blocks and anything else are refused.
 const BLOCK_TYPES = new Set(["text", "image", "document", "tool_use", "tool_result", "thinking", "redacted_thinking"]);
 
