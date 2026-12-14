@@ -126,6 +126,8 @@ test('quota config never silently replaces an unpriced default model; legacy con
   '@/lib/desktop-access':{DESKTOP_DEFAULT_MODEL:'anthropic/claude-sonnet-5.5',DESKTOP_MODELS:['anthropic/claude-sonnet-5.5',model]},
   '@/lib/try-dev-model-budget':{BOUNDED_HOSTED_MODELS:[model]},
   '@/lib/hosted-model-quota':{hostedQuotaEnvironment:()=> enabled},
+  '@/lib/anthropic-messages-budget':{NATIVE_MESSAGE_MODELS:[model]},
+  '@/lib/try-dev-models':{isDevPreview:()=>false},
  });
  assert.equal((await route.GET()).status,503);
  enabled=null;const response=await route.GET();assert.equal(response.status,200);assert.equal((await response.json()).defaultModel,'anthropic/claude-sonnet-5.5');
