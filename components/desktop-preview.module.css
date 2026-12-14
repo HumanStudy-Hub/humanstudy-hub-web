@@ -130,8 +130,17 @@
   .document h4 { margin-top: .75rem; }
 }
 
-.window{--preview-rule:var(--site-line);--preview-muted:var(--site-muted);background:var(--site-surface);color:var(--foreground);border-color:var(--site-line)}
-.titleBar{background:linear-gradient(105deg,#12403e,#18364e)}.chat,.study{background:#102b34}.source,.sheet{background:#14313b;color:var(--foreground);border-color:var(--site-line)}.question,.finding{background:#214346;color:var(--foreground)}.finding{border-color:#74cdb9}.passage mark{background-image:linear-gradient(90deg,#22535b,#316271)}.tableExcerpt{filter:invert(1);mix-blend-mode:screen;opacity:.78}.folio,.cite{border-color:var(--site-line)}
-.window[data-playing] .guide{background:radial-gradient(#63929555 .55px,transparent .9px) 0 0/4px 4px,linear-gradient(115deg,#102e34df,#152c42da)}
-.note{--note-paper:#183942;--note-accent:#8fe0d3}.note strong,.note span{color:var(--foreground)}
-.titleBar,.panelBar{background-image:radial-gradient(#77a6b326 .55px,transparent .85px),linear-gradient(105deg,#12383c,#1a3449);background-size:4px 4px,100% 100%}
+/* Dark site theme: the demo takes the dark palette. In the light theme the light design above shows. */
+:global(html:not([data-site-theme="light"])) .window{--preview-rule:var(--site-line);--preview-muted:var(--site-muted);background:var(--site-surface);color:var(--foreground);border-color:var(--site-line)}
+:global(html:not([data-site-theme="light"])) .titleBar{background:linear-gradient(105deg,#12403e,#18364e)}
+:global(html:not([data-site-theme="light"])) .chat,:global(html:not([data-site-theme="light"])) .study{background:#102b34}
+:global(html:not([data-site-theme="light"])) .source,:global(html:not([data-site-theme="light"])) .sheet{background:#14313b;color:var(--foreground);border-color:var(--site-line)}
+:global(html:not([data-site-theme="light"])) .question,:global(html:not([data-site-theme="light"])) .finding{background:#214346;color:var(--foreground)}
+:global(html:not([data-site-theme="light"])) .finding{border-color:#74cdb9}
+:global(html:not([data-site-theme="light"])) .passage mark{background-image:linear-gradient(90deg,#22535b,#316271)}
+:global(html:not([data-site-theme="light"])) .tableExcerpt{filter:invert(1);mix-blend-mode:screen;opacity:.78}
+:global(html:not([data-site-theme="light"])) .folio,:global(html:not([data-site-theme="light"])) .cite{border-color:var(--site-line)}
+:global(html:not([data-site-theme="light"])) .window[data-playing] .guide{background:radial-gradient(#63929555 .55px,transparent .9px) 0 0/4px 4px,linear-gradient(115deg,#102e34df,#152c42da)}
+:global(html:not([data-site-theme="light"])) .note{--note-paper:#183942;--note-accent:#8fe0d3}
+:global(html:not([data-site-theme="light"])) .note strong,:global(html:not([data-site-theme="light"])) .note span{color:var(--foreground)}
+:global(html:not([data-site-theme="light"])) .titleBar,:global(html:not([data-site-theme="light"])) .panelBar{background-image:radial-gradient(#77a6b326 .55px,transparent .85px),linear-gradient(105deg,#12383c,#1a3449);background-size:4px 4px,100% 100%}

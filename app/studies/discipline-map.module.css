@@ -14,3 +14,9 @@
 .pages{font-size:12px;margin-top:8px}.pages button{padding:3px 10px}.pages button:disabled{opacity:.3}
 .source{border-top:1px solid var(--site-line);padding:9px 16px;color:var(--site-muted);font-size:10px;flex-wrap:wrap}.source a{color:var(--site-accent)}
 @media(max-width:620px){.layout{grid-template-columns:1fr}.chart{max-width:285px;margin:auto}.directory{height:190px}.heading{padding:14px}.breadcrumb{padding-inline:14px}}
+:global(html[data-site-theme="light"]) .map{background:linear-gradient(125deg,#fafbf6,#f1f3ea 80%)}
+:global(html[data-site-theme="light"]) .directoryTitle{background:#fafbf6}
+:global(html[data-site-theme="light"]) .directory{scrollbar-color:var(--site-line) transparent}
+:global(html[data-site-theme="light"]) .directory>button{border-bottom-color:var(--site-line)}
+:global(html[data-site-theme="light"]) .directory b{color:var(--site-muted)}
+:global(html[data-site-theme="light"]) .sectors{stroke:#fafbf6}

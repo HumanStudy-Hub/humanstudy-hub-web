@@ -98,7 +98,7 @@
   padding: 12px 20px;
   border-radius: 2px;
   background: var(--site-accent);
-  color: #0a242a;
+  color: var(--site-on-accent);
   font-size: 14px;
 }
 
