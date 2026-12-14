@@ -3,6 +3,7 @@
 const EVENT_LIMIT = 64 * 1024;
 const JSON_LIMIT = 1024 * 1024;
 const terminalReasons = new Set(['stop', 'tool_calls', 'length', 'content_filter']);
+const anthropicStops = new Set(['end_turn', 'tool_use', 'max_tokens', 'stop_sequence', 'pause_turn', 'refusal', 'model_context_window_exceeded']);
 type RecordValue = Record<string, unknown>;
 const record = (value: unknown): value is RecordValue => value !== null && typeof value === 'object' && !Array.isArray(value);
 export type AccountingOutcome = { state: 'settled' | 'retained'; reason: string; generationId?: string; actualMicrousd?: number };
@@ -15,9 +16,45 @@ class UsageObserver {
   private usageSignature = ''; private id = '';
   sawDone = false;
   get canLookAhead() { return this.sawDone && !this.failed; }
-  constructor(private streaming: boolean, private headerId?: string) {}
+  constructor(private streaming: boolean, private headerId?: string, private format: 'openai' | 'anthropic' = 'openai') {}
   invalidate(reason: string) { this.failed ||= reason; this.line = ''; this.data = ''; this.json = ''; }
+  /** Anthropic Messages (OpenRouter /api/v1/messages): message_start carries the id, message_delta the stop
+   *  reason and final usage with OpenRouter's `cost`, message_stop ends the stream. A non-streamed reply is one
+   *  `message` object with both. */
+  private anthropicFrame(value: unknown) {
+    if (!record(value) || value.error != null || value.type === 'error') return this.invalidate('provider_error_or_invalid_frame');
+    if (value.type === 'ping') return;
+    const message = value.type === 'message_start' ? value.message : value.type === 'message' ? value : null;
+    if (message !== null) {
+      if (!record(message) || typeof message.id !== 'string' || !message.id || message.id.length > 256) return this.invalidate('missing_generation_identity');
+      if (this.id && message.id !== this.id) return this.invalidate('generation_identity_mismatch');
+      this.id = message.id;
+    } else if (!this.id) return this.invalidate('missing_generation_identity');
+    if (this.streaming && value.type === 'message') return this.invalidate('invalid_frame');
+    if (!this.streaming && value.type !== 'message') return this.invalidate('invalid_frame');
+    if (this.cost !== null && value.type !== 'message_stop') return this.invalidate('content_after_final_usage');
+    const stop = value.type === 'message_delta' ? (record(value.delta) ? value.delta.stop_reason : undefined) : value.type === 'message' ? value.stop_reason : undefined;
+    if (stop != null) {
+      if (typeof stop !== 'string' || !anthropicStops.has(stop) || (this.terminal && stop !== this.terminal)) return this.invalidate('invalid_finish_reason');
+      this.terminal = stop;
+    }
+    if (value.type === 'message_delta' || value.type === 'message') {
+      const usage = value.usage;
+      if (!record(usage) || !this.terminal || typeof usage.cost !== 'number' || !Number.isFinite(usage.cost) || usage.cost < 0)
+        return this.invalidate('missing_or_invalid_final_cost');
+      const tokens = [usage.input_tokens, usage.output_tokens];
+      if (!tokens.every(n => typeof n === 'number' && Number.isSafeInteger(n) && n >= 0)) return this.invalidate('incomplete_usage');
+      const amount = Math.ceil(usage.cost * 1_000_000);
+      if (!Number.isSafeInteger(amount)) return this.invalidate('invalid_cost_range');
+      this.cost = amount;
+    }
+    if (value.type === 'message_stop') {
+      if (this.cost === null) return this.invalidate('missing_final_usage');
+      this.sawDone = true;
+    }
+  }
   private frame(value: unknown) {
+    if (this.format === 'anthropic') return this.anthropicFrame(value);
     if (!record(value) || value.error != null || value.type === 'error') return this.invalidate('provider_error_or_invalid_frame');
     if (typeof value.id !== 'string' || !value.id || value.id.length > 256) return this.invalidate('missing_generation_identity');
     if ((this.id && value.id !== this.id) || (this.headerId && value.id !== this.headerId)) return this.invalidate('generation_identity_mismatch');
@@ -54,7 +91,7 @@ class UsageObserver {
     if (!this.data) return;
     const data = this.data.slice(0, -1); this.data = '';
     if (this.sawDone) return this.invalidate('data_after_done');
-    if (data === '[DONE]') { this.sawDone = true; return; }
+    if (data === '[DONE]' && this.format === 'openai') { this.sawDone = true; return; }
     try { this.frame(JSON.parse(data)); } catch { this.invalidate('invalid_accounting_json'); }
   }
   private endLine() {
@@ -110,7 +147,7 @@ class UsageObserver {
 
 /** Pull-driven, single-reader passthrough; no tee or whole-output buffering. */
 export function withProviderUsageSettlement(upstream: Response, options: {
-  streaming: boolean; signal: AbortSignal;
+  streaming: boolean; signal: AbortSignal; format?: 'openai' | 'anthropic';
   settle: (actualMicrousd: number) => Promise<boolean>;
   report: (outcome: AccountingOutcome) => void;
 }): ReadableStream<Uint8Array> | null {
@@ -122,7 +159,8 @@ export function withProviderUsageSettlement(upstream: Response, options: {
   }
   const contentType = (upstream.headers.get('content-type') || '').toLowerCase();
   const supported = upstream.ok && !upstream.redirected && (options.streaming ? contentType.includes('text/event-stream') : contentType.includes('application/json'));
-  const observer = new UsageObserver(options.streaming, upstream.headers.get('x-generation-id') || undefined);
+  // Anthropic replies carry their own msg_ id; OpenRouter's x-generation-id (gen-) is a different identifier.
+  const observer = new UsageObserver(options.streaming, options.format === 'anthropic' ? undefined : upstream.headers.get('x-generation-id') || undefined, options.format);
   if (!supported) observer.invalidate('unsuccessful_or_unsupported_response');
   const reader = body.getReader();
   let cancelled = false, finalized = false;

@@ -5,6 +5,7 @@ const protectedDesktopRoutes = [
   ["/api/desktop/config", "GET"],
   ["/api/desktop/v1/models", "GET"],
   ["/api/desktop/v1/chat/completions", "POST"],
+  ["/api/desktop/v1/messages", "POST"],
 ] as const;
 
 export function isDevPreview() {
