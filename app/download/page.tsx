@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "@/components/folio-page.module.css";
 import { DESKTOP_RELEASES_URL, formatSize, getDesktopRelease, type DesktopAsset, type DesktopRelease } from "@/lib/desktop-release";
+import { tryListed } from "@/lib/try-online-config";
 
 // Release links are read from GitHub at request time and cached for five minutes.
 export const revalidate = 300;
@@ -23,10 +24,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title: "HumanStudy Desktop", description, images: ["/desktop/og.png"] },
 };
-
-// The browser entry is switched off for now; the page offers the desktop app only.
-// /try itself stays up for the paper workspace links.
-const SHOW_BROWSER_ENTRY = false;
 
 const SIGN_UP = "/account";
 const CONTACT = "/community";
@@ -182,7 +179,7 @@ export default async function DownloadPage() {
             {description}
           </p>
           <div className="mt-8">
-            <Downloads release={release} tryOnline={SHOW_BROWSER_ENTRY} />
+            <Downloads release={release} tryOnline={tryListed() || process.env.VERCEL_ENV === "preview"} />
           </div>
         </div>
 
@@ -230,7 +227,7 @@ export default async function DownloadPage() {
       <section className="mt-16 max-w-3xl">
         <h2 className="font-serif text-2xl font-bold sm:text-3xl">Questions</h2>
         <div className="mt-6 divide-y divide-[var(--site-line)] border-y border-[var(--site-line)]">
-          {faq.filter(([question]) => SHOW_BROWSER_ENTRY || !question.startsWith("Can I use it without installing")).map(([question, answer]) => (
+          {faq.filter(([question]) => tryListed() || !question.startsWith("Can I use it without installing")).map(([question, answer]) => (
             <details key={question} className="group py-4">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-[var(--foreground)] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]">
                 {question}
@@ -241,7 +238,7 @@ export default async function DownloadPage() {
           ))}
         </div>
         <div className="mt-12">
-          <Downloads release={release} tryOnline={SHOW_BROWSER_ENTRY} />
+          <Downloads release={release} tryOnline={tryListed() || process.env.VERCEL_ENV === "preview"} />
         </div>
       </section>
     </div>
