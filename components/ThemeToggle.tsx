@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import styles from "./site-chrome.module.css";
 
 export const THEME_KEY = "hs-site-theme";
@@ -12,18 +12,22 @@ function applyTheme(theme: Theme) {
   else delete document.documentElement.dataset.siteTheme;
 }
 
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-site-theme"] });
+  return () => observer.disconnect();
+}
+
+const readTheme = (): Theme => (document.documentElement.dataset.siteTheme === "light" ? "light" : "dark");
+const serverTheme = (): Theme => "dark";
+
 /** Dark is the default. The choice is kept in localStorage; app/layout.tsx applies it before first paint. */
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    setTheme(document.documentElement.dataset.siteTheme === "light" ? "light" : "dark");
-  }, []);
+  const theme = useSyncExternalStore(subscribe, readTheme, serverTheme);
 
   function toggle() {
     const next: Theme = theme === "light" ? "dark" : "light";
     applyTheme(next);
-    setTheme(next);
     try {
       localStorage.setItem(THEME_KEY, next);
     } catch {
