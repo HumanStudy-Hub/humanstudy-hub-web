@@ -28,3 +28,7 @@ hs-exhibit:focus-visible { outline:1px dotted #93bdaa; outline-offset:4px; }
   hs-exhibit .study-slide .specimen { width:31%; }
   hs-exhibit .caption { margin-inline:0; }
 }
+html[data-site-theme="light"] hs-exhibit.exhibition { color: var(--foreground); }
+html[data-site-theme="light"] hs-exhibit .caption small { color: var(--site-muted); }
+html[data-site-theme="light"] hs-exhibit.exhibition .caption p { color: var(--site-muted); }
+html[data-site-theme="light"] hs-exhibit .study-year { color: var(--foreground); text-shadow: 0 1px 3px #f4f6ee; }

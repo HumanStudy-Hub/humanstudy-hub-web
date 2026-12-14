@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { KeyboardEvent, MouseEventHandler } from "react";
 import { isStudioEditorRoute } from "@/lib/studio/editor-route";
 import SiteLogo from "@/components/SiteLogo";
+import ThemeToggle from "@/components/ThemeToggle";
 import styles from "./site-chrome.module.css";
 
 // The Forum has no tab of its own: it is part of Community, which stays highlighted on
@@ -67,29 +68,32 @@ export default function Navbar() {
           <SiteLogo />
           <span>HumanStudy-Hub</span>
         </Link>
-        <ul className={styles.desktopLinks}>
-          <NavigationLinks pathname={pathname} />
-        </ul>
-        <details className={styles.mobileMenu} onKeyDown={dismissMobileMenu}>
-          <summary className={styles.menuToggle}>
-            Menu
-            <svg
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </summary>
-          <ul className={styles.mobileLinks}>
-            <NavigationLinks pathname={pathname} onSelect={closeMobileMenu} />
+        <div className={styles.navEnd}>
+          <ul className={styles.desktopLinks}>
+            <NavigationLinks pathname={pathname} />
           </ul>
-        </details>
+          <ThemeToggle />
+          <details className={styles.mobileMenu} onKeyDown={dismissMobileMenu}>
+            <summary className={styles.menuToggle}>
+              Menu
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </summary>
+            <ul className={styles.mobileLinks}>
+              <NavigationLinks pathname={pathname} onSelect={closeMobileMenu} />
+            </ul>
+          </details>
+        </div>
       </div>
     </nav>
   );
