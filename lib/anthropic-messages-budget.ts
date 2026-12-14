@@ -43,9 +43,13 @@ function shapeOk(value: unknown): boolean {
   let nodes = 0;
   while (stack.length) {
     const [v, depth] = stack.pop()!;
-    if (++nodes > MAX_NODES || depth > MAX_DEPTH) return false;
-    if (Array.isArray(v)) for (const x of v) stack.push([x, depth + 1]);
-    else if (isRecord(v)) for (const x of Object.values(v)) stack.push([x, depth + 1]);
+    if (depth > MAX_DEPTH) return false;
+    const children = Array.isArray(v) ? v : isRecord(v) ? Object.values(v) : null;
+    if (!children) continue;
+    // Counted before they are queued, so a wide array cannot allocate past the limit.
+    nodes += children.length;
+    if (nodes > MAX_NODES) return false;
+    for (const x of children) stack.push([x, depth + 1]);
   }
   return true;
 }
@@ -68,7 +72,7 @@ function block(b: unknown, m: Media, nested = false): void {
   if (b.type === "document" && src.type === "text" && typeof src.data === "string") return; // counted as text bytes
   if (src.type !== "base64" || typeof src.data !== "string" || !DATA.test(src.data)) { m.ok = false; return; }
   if (b.type === "image") {
-    if (!IMAGE_TYPES.has(String(src.media_type))) { m.ok = false; return; }
+    if (typeof src.media_type !== "string" || !IMAGE_TYPES.has(src.media_type)) { m.ok = false; return; }
     m.pictures++;
   } else {
     if (src.media_type !== "application/pdf") { m.ok = false; return; }
@@ -77,7 +81,7 @@ function block(b: unknown, m: Media, nested = false): void {
   m.base64Bytes += src.data.length;
 }
 
-export type BoundedMessages = { wire: string; model: string; reservationMicrousd: number; stream: boolean };
+export type BoundedMessages = { wire: string; model: string; reservationMicrousd: number; stream: boolean; pdf: boolean };
 
 /** The request to forward (only its validated fields, plus attribution) and its reservation, or why it is refused.
  *  Input is sized from the whole serialized request: every byte that is not inline media counts as a token
@@ -120,5 +124,5 @@ export function boundedMessages(body: unknown, userId: string): BoundedMessages 
   if (media.pdf) inputTokens = Math.max(inputTokens, MODEL_INPUT_WINDOW);
   const reservationMicrousd = Math.ceil(inputTokens * price.input + maxTokens * price.output);
   if (!Number.isSafeInteger(reservationMicrousd) || reservationMicrousd > 2_000_000_000) return { refused: "Request too large to reserve" };
-  return { wire, model: body.model, reservationMicrousd, stream: body.stream === true };
+  return { wire, model: body.model, reservationMicrousd, stream: body.stream === true, pdf: media.pdf };
 }

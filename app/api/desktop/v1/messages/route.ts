@@ -40,10 +40,14 @@ export async function POST(request: Request) {
   if (typeof model !== "string" || !DESKTOP_MODELS.includes(model)) return error(400, "invalid_request_error", `Model not available. Use one of: ${DESKTOP_MODELS.join(", ")}`);
   const bounded = boundedMessages(body, userId);
   if ("refused" in bounded) return error(400, "invalid_request_error", bounded.refused);
+  // The dev budget never refunds, so a PDF's whole-window hold would be spent outright.
+  if (bounded.pdf && !quota) return error(400, "invalid_request_error", "PDFs are not sent on this deployment. Render the pages you need (hs-pdf render) and read those pictures.");
   const reserved = quota
     ? await reserveHostedCompletion(userId, bounded.model, bounded.reservationMicrousd, request.signal)
     : await reserveDevCompletion(userId, bounded.model, bounded.reservationMicrousd, request.signal);
-  if (!reserved) return error(429, "rate_limit_error", "Hosted model allowance is unavailable or exhausted; saved work is unchanged");
+  if (!reserved) return error(429, "rate_limit_error", bounded.pdf
+    ? "Hosted model allowance is too low for a request carrying a whole PDF (about 1.30 USD is held while it runs, then refunded). Start a new conversation and render only the pages you need; saved work is unchanged."
+    : "Hosted model allowance is unavailable or exhausted; saved work is unchanged");
   const reservationId = quota && typeof reserved === "string" ? reserved : undefined;
   if (reservationId) console.log(JSON.stringify({ event: "hosted_model_reserved", reservationId, user: userId, environment: quota, model: bounded.model, route: "messages" }));
   let upstream: Response;

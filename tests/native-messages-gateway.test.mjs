@@ -121,7 +121,9 @@ test('requests outside the native contract are refused', () => {
     { ...base, '': 1, provider: {} }, { ...base, tools: [{ type: 'web_search_20250305', name: 'web_search' }] },
     { ...base, messages: [{ role: 'user', content: [{ type: 'server_tool_use', id: 's', name: 'web_search', input: {} }] }] },
     { ...base, messages: [{ role: 'user', content: [{ type: 'text', text: 'x', nested: JSON.parse('['.repeat(100) + ']'.repeat(100)) }] }] },
-    { ...base, system: [{ type: 'image', source: {} }] }])
+    { ...base, system: [{ type: 'image', source: {} }] },
+    { ...base, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: { toString: null }, data: 'AAAA' } }] }] },
+    { ...base, messages: [{ role: 'user', content: [{ type: 'text', text: 'x', wide: new Array(300_000).fill(0) }] }] }])
     assert.ok('refused' in budget.boundedMessages(body, user), JSON.stringify(body).slice(0, 80));
 });
 
