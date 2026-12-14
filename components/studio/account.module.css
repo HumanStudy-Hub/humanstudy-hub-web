@@ -116,7 +116,7 @@
   border: 1px solid var(--site-accent);
   border-radius: 2px;
   background: var(--site-accent);
-  color: #0a242a;
+  color: var(--site-on-accent);
   cursor: pointer;
   font-size: 15px;
 }
@@ -167,7 +167,7 @@
 
 .card .error {
   margin-top: 24px;
-  color: #ffb0a8;
+  color: var(--site-error);
 }
 
 .card .message {
@@ -209,3 +209,5 @@
 .registerMark i:nth-child(2){transform:translate(32px,5px) skewY(4deg);opacity:.7}.registerMark i:nth-child(3){transform:translate(65px,12px) skewY(11deg);opacity:.45}
 .card{border:1px solid var(--site-line);padding:clamp(20px,3vw,38px);background:linear-gradient(135deg,#14303999,#0d212dbb)}
 @media(max-width:900px){.story h1{max-width:none}.registerMark{display:none}.page{gap:12px}}
+:global(html[data-site-theme="light"]) .card{background:linear-gradient(135deg,#ffffffee,#f1f6f5ee)}
+:global(html[data-site-theme="light"]) .registerMark i{background:repeating-linear-gradient(90deg,transparent 0 8px,#0c6b6340 8px 9px)}

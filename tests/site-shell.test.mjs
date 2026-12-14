@@ -76,6 +76,16 @@ test('public navigation preserves every existing destination on desktop and mobi
   }
 });
 
+test('the navbar offers a light/dark switch and the site starts dark', () => {
+  pathname = '/';
+  assert.match(render(Navbar), /<button[^>]*aria-label="Switch to light mode"/);
+  const layout = fs.readFileSync(path.join(root, 'app/layout.tsx'), 'utf8');
+  assert.match(layout, /localStorage\.getItem\("hs-site-theme"\)==="light"/);
+  const css = fs.readFileSync(path.join(root, 'app/globals.css'), 'utf8');
+  assert.match(css, /:root \{\n  color-scheme: dark;/);
+  assert.match(css, /html\[data-site-theme="light"\] \{\n  color-scheme: light;/);
+});
+
 test('the Community tab stays current on Forum pages', () => {
   for (pathname of ['/forum', '/forum/beyond-human-likeness-preserving-the-human-trace', '/community']) {
     assert.match(render(Navbar), /href="\/community"[^>]*aria-current="page"/, pathname);

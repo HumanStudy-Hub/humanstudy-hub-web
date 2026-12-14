@@ -43,6 +43,12 @@
   --site-surface: #102c35;
   --site-surface-deep: #193845;
   --site-selected: #1c444a;
+  --site-on-accent: #0a242a;
+  --site-error: #ffb0a8;
+  --site-error-bg: #402731;
+  --site-hero-em: #99e5d6;
+  --site-cta: #a7e7da;
+  --site-cta-text: #092422;
   --site-font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
   --site-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --site-font-display: "Newsreader", Georgia, serif;
@@ -207,7 +213,7 @@ body {
 .bg-white,.bg-gray-50,.bg-slate-50 {background-color:var(--site-surface)}
 .text-gray-900,.text-slate-900,.text-gray-800,.text-slate-800 {color:var(--foreground)}
 .text-gray-500,.text-gray-600,.text-gray-700,.text-slate-600 {color:var(--site-muted)}
-[class~="bg-[var(--site-accent)]"].text-white {color:#082526}
+[class~="bg-[var(--site-accent)]"].text-white {color:var(--site-on-accent)}
 .anchor-replay{padding:clamp(20px,3vw,38px);border:1px solid var(--site-line);background:linear-gradient(120deg,#102e35,#163247)}
 .anchor-replay h3{font:400 32px/1.2 var(--site-font-serif);margin-top:13px}.anchor-replay dl{display:flex;flex-wrap:wrap;gap:24px;border-block:1px solid var(--site-line);padding:16px 0}.anchor-replay dt{color:var(--site-muted);font-size:13px}.anchor-replay dd{font:400 32px var(--site-font-serif);color:var(--site-accent)}.replay-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.replay-controls button{padding:6px 9px;border:1px solid var(--site-line);font-size:13px}.replay-controls [aria-pressed=true]{background:var(--site-selected);border-color:var(--site-accent)}
 .text-gray-950{color:var(--foreground)}.text-gray-400{color:#a4bac1}
@@ -230,3 +236,47 @@ body {
 img[src*="/images/forum-discussions"],img[src*="/images/account-study-archive"],img[src*="/images/team/"]{filter:grayscale(.95) sepia(.22) hue-rotate(118deg) saturate(.75)}
 img[src*="/desktop/"]{filter:saturate(.58)}
 img[src*="/research/"]{filter:saturate(.65)}
+
+/* Light theme. Dark stays the default; the navbar toggle sets data-site-theme="light" on <html>
+   and remembers the choice (see components/ThemeToggle.tsx and the script in app/layout.tsx). */
+html[data-site-theme="light"] {
+  color-scheme: light;
+  --background: #f4f7f5;
+  --foreground: #12262d;
+  --site-accent: #0c6b63;
+  --site-muted: #4b636a;
+  --site-line: #c6d5d4;
+  --site-surface: #ffffff;
+  --site-surface-deep: #e8f0ee;
+  --site-selected: #d5ebe6;
+  --site-on-accent: #ffffff;
+  --site-error: #9b1c1c;
+  --site-error-bg: #fdecea;
+  --site-hero-em: #0c6b63;
+  --site-cta: #0c6b63;
+  --site-cta-text: #ffffff;
+}
+html[data-site-theme="light"] body {
+  background: radial-gradient(ellipse at 8% 18%, #dcefe9 0, transparent 43%),
+    linear-gradient(120deg, #f6f9f7, #eef3f4 85%) fixed;
+}
+html[data-site-theme="light"] .callout-tip { background: #ecfdf3; }
+html[data-site-theme="light"] .callout-info { background: #eaf6fd; }
+html[data-site-theme="light"] .callout-warning { background: #fdf8e6; }
+html[data-site-theme="light"] .anchor-replay { background: linear-gradient(120deg, #ffffff, #eef5f4); }
+html[data-site-theme="light"] .text-gray-400 { color: #6b8188; }
+html[data-site-theme="light"] :is(.bg-gray-200, .bg-gray-300) { background-color: #d3dfde; }
+html[data-site-theme="light"] :is(.bg-amber-50, .bg-amber-100, .bg-yellow-50) { background-color: #fdf4e3; }
+html[data-site-theme="light"] :is(.text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700, .text-yellow-700) { color: #7a4f0c; }
+html[data-site-theme="light"] :is(.bg-red-50, .bg-red-100) { background-color: #fdecea; }
+html[data-site-theme="light"] :is(.text-red-900, .text-red-800, .text-red-700) { color: #9b1c1c; }
+html[data-site-theme="light"] :is(.bg-emerald-50, .bg-emerald-100) { background-color: #e6f6ef; }
+html[data-site-theme="light"] :is(.text-emerald-950, .text-emerald-800, .text-emerald-700, .text-emerald-600, .text-green-700) { color: #13664a; }
+html[data-site-theme="light"] .bg-blue-50 { background-color: #e8f2fb; }
+html[data-site-theme="light"] .text-blue-700 { color: #1d5d93; }
+/* Photos keep their colour in light mode; the green tint was there to sit on the dark palette. */
+html[data-site-theme="light"] :is(img[src*="/images/forum-discussions"], img[src*="/images/account-study-archive"], img[src*="/images/team/"]) { filter: grayscale(.4); }
+html[data-site-theme="light"] img[src*="/desktop/"],
+html[data-site-theme="light"] img[src*="/research/"] { filter: none; }
+/* The starfield artwork and the orbit canvas are light marks on transparency: invert them so they read on paper. */
+html[data-site-theme="light"] :is(img[src*="/exhibit/starfields/"], hs-exhibit canvas) { filter: invert(1) hue-rotate(180deg); }

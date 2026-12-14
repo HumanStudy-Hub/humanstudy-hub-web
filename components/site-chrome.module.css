@@ -45,6 +45,35 @@
   list-style: none;
 }
 
+.navEnd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.themeToggle {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--site-line);
+  border-radius: 999px;
+  color: var(--site-muted);
+  cursor: pointer;
+}
+
+.themeToggle:hover {
+  border-color: var(--site-accent);
+  color: var(--site-accent);
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--site-accent);
+  outline-offset: 3px;
+}
+
 .desktopLinks {
   display: flex;
   align-items: center;

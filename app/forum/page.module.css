@@ -28,3 +28,5 @@
   color: var(--site-accent);
   text-decoration: underline;
 }
+:global(html[data-site-theme="light"]) .article{border-top-color:var(--site-line)}
+:global(html[data-site-theme="light"]) .byline{color:var(--site-muted)}

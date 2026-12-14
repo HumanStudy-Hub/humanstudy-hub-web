@@ -6,6 +6,8 @@ import "highlight.js/styles/github.min.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
+const THEME_SCRIPT = `try{if(localStorage.getItem("hs-site-theme")==="light")document.documentElement.dataset.siteTheme="light"}catch(e){}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://humanstudy-hub.com"),
   title: "HumanStudy-Hub",
@@ -23,7 +25,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved light/dark choice before first paint (see components/ThemeToggle.tsx). */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className="font-sans antialiased min-h-screen flex flex-col">
         <a href="#main-content" className="skip-link">
           Skip to content
