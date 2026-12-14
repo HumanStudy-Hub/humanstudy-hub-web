@@ -114,6 +114,14 @@ test('every byte outside inline media counts: document context, titles, tool arg
   assert.ok(schema.reservationMicrousd >= 300_000 * 1.2);
 });
 
+test('client tools as @ai-sdk/anthropic writes them are accepted (eager_input_streaming and friends)', () => {
+  const tool = { name: 'read', description: 'Read a file', input_schema: { type: 'object' }, cache_control: { type: 'ephemeral' },
+    eager_input_streaming: true, strict: true, defer_loading: false, input_examples: [{ filePath: 'a' }] };
+  const b = budget.boundedMessages({ model, max_tokens: 10, tools: [tool], messages: [{ role: 'user', content: 'hi' }] }, user);
+  assert.ok(!('refused' in b), JSON.stringify(b));
+  assert.deepEqual(JSON.parse(b.wire).tools, [tool]);
+});
+
 test('requests outside the native contract are refused', () => {
   const base = { model, max_tokens: 10, messages: [{ role: 'user', content: 'hi' }] };
   for (const body of [{ ...base, model: 'deepseek/deepseek-v4.1-flash' }, { ...base, max_tokens: 40_000 }, { ...base, max_tokens: 0 }, { ...base, messages: [] },
