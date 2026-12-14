@@ -236,7 +236,9 @@ test('the homepage pairs the experimental timeline with the Desktop preview and 
     assert.ok(html.includes(`data-paper="${record.paperId}"`));
   }
   assert.doesNotMatch(html, /data-topic=|study-topics|Original paper ↗|Study figure ↗|Do models anchor/);
-  for (const href of ['/download','/research','/research/humanstudy-program','/research/humanstudy-bench']) assert.ok(html.includes(`href="${href}"`));
+  assert.ok(html.includes('href="/download"'));
+  // Research lives in the navbar; the homepage has no Research section of its own.
+  assert.doesNotMatch(html, /id="research"|Explore our research|href="\/research\/humanstudy-(program|bench)"/);
   assert.doesNotMatch(html, /collaboration-map-title/);
   assert.match(html, /From paper to protocol/);
   assert.match(html, /Used by researchers at/);
