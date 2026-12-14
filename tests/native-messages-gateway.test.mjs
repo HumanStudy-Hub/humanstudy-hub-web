@@ -39,7 +39,7 @@ function wrap(text, { streaming = true, status = 200 } = {}) {
 }
 
 test('a native stream passes through unchanged and settles from usage.cost', async () => {
-  for (const stop of ['end_turn', 'tool_use', 'max_tokens']) {
+  for (const stop of ['end_turn', 'tool_use', 'max_tokens', 'model_context_window_exceeded']) {
     const text = stream(finalUsage, stop), h = wrap(text);
     assert.equal(await new Response(h.body).text(), text);
     assert.deepEqual(h.calls, [9]);
@@ -88,24 +88,40 @@ test('the reservation prices every input token at the worst rate and output at i
 });
 
 test('pictures and PDFs are reserved at their worst-case billing; unsizable sources are refused', () => {
-  const pdf = Buffer.from('%PDF-1.4\n' + '1 0 obj << /Type /Page >> endobj\n'.repeat(20) + '2 0 obj << /Type /Pages >> endobj\n').toString('base64');
-  assert.equal(budget.pdfPages(pdf), 20);
-  const doc = (source) => ({ model, max_tokens: 10, messages: [{ role: 'user', content: [{ type: 'document', source }, { type: 'text', text: 'x' }] }] });
+  const doc = (source, extra = {}) => ({ model, max_tokens: 10, messages: [{ role: 'user', content: [{ type: 'document', source, ...extra }, { type: 'text', text: 'x' }] }] });
+  const pdf = Buffer.from('%PDF-1.4\n1 0 obj << /Type /Page >> endobj\n').toString('base64');
   const withPdf = budget.boundedMessages(doc({ type: 'base64', media_type: 'application/pdf', data: pdf }), user);
-  assert.ok(withPdf.reservationMicrousd >= 20 * 6000 * 1.2, 'a sparse PDF is sized by its pages');
-  const big = Buffer.alloc(300_000, 7).toString('base64');
-  const bigPdf = budget.boundedMessages(doc({ type: 'base64', media_type: 'application/pdf', data: big }), user);
-  assert.ok(bigPdf.reservationMicrousd >= big.length * 1.2, 'a PDF is never sized below its base64 bytes');
+  assert.ok(withPdf.reservationMicrousd >= 1_000_000 * 1.2, 'any PDF reserves the whole input window');
+  const nestedPdf = budget.boundedMessages({ model, max_tokens: 10, messages: [{ role: 'user', content: [{ type: 'tool_result', tool_use_id: 't', content: [{ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: pdf } }] }] }] }, user);
+  assert.ok(nestedPdf.reservationMicrousd >= 1_000_000 * 1.2, 'also inside a tool result');
   const image = budget.boundedMessages({ model, max_tokens: 10, messages: [{ role: 'user', content: [{ type: 'image', source: { type: 'base64', media_type: 'image/png', data: 'iVBORw0KGgo=' } }] }] }, user);
   assert.ok(image.reservationMicrousd >= 5000 * 1.2);
   for (const source of [{ type: 'url', url: 'https://example.test/a.pdf' }, { type: 'file', file_id: 'file_1' }, { type: 'base64', media_type: 'application/zip', data: 'AAAA' }, { type: 'base64', media_type: 'application/pdf', data: 'not base64!' }])
     assert.ok('refused' in budget.boundedMessages(doc(source), user), JSON.stringify(source));
 });
 
+test('every byte outside inline media counts: document context, titles, tool arguments and schemas', () => {
+  const small = budget.boundedMessages({ model, max_tokens: 10, messages: [{ role: 'user', content: [{ type: 'document', source: { type: 'text', media_type: 'text/plain', data: 'x' }, context: '' }] }] }, user);
+  const big = budget.boundedMessages({ model, max_tokens: 10, messages: [{ role: 'user', content: [{ type: 'document', source: { type: 'text', media_type: 'text/plain', data: 'x' }, context: 'c'.repeat(240_000), title: 't'.repeat(1000) }] }] }, user);
+  assert.ok(big.reservationMicrousd - small.reservationMicrousd >= 241_000 * 1.2, 'document context and title are reserved');
+  // An image-shaped object inside tool arguments is plain text, never a 5,000-token picture.
+  const data = 'A'.repeat(400_000);
+  const shaped = budget.boundedMessages({ model, max_tokens: 10, messages: [
+    { role: 'assistant', content: [{ type: 'tool_use', id: 't', name: 'save', input: { type: 'image', source: { type: 'base64', media_type: 'image/png', data } } }] },
+    { role: 'user', content: [{ type: 'tool_result', tool_use_id: 't', content: 'ok' }] }] }, user);
+  assert.ok(shaped.reservationMicrousd >= 400_000 * 1.2);
+  const schema = budget.boundedMessages({ model, max_tokens: 10, tools: [{ name: 'x', input_schema: { type: 'object', description: 'd'.repeat(300_000) } }], messages: [{ role: 'user', content: 'hi' }] }, user);
+  assert.ok(schema.reservationMicrousd >= 300_000 * 1.2);
+});
+
 test('requests outside the native contract are refused', () => {
   const base = { model, max_tokens: 10, messages: [{ role: 'user', content: 'hi' }] };
   for (const body of [{ ...base, model: 'deepseek/deepseek-v4.1-flash' }, { ...base, max_tokens: 40_000 }, { ...base, max_tokens: 0 }, { ...base, messages: [] },
-    { ...base, provider: { order: ['x'] } }, { ...base, stream: 'yes' }, { ...base, thinking: { type: 'enabled', budget_tokens: 20 } }])
+    { ...base, provider: { order: ['x'] } }, { ...base, stream: 'yes' }, { ...base, thinking: { type: 'enabled', budget_tokens: 20 } },
+    { ...base, '': 1, provider: {} }, { ...base, tools: [{ type: 'web_search_20250305', name: 'web_search' }] },
+    { ...base, messages: [{ role: 'user', content: [{ type: 'server_tool_use', id: 's', name: 'web_search', input: {} }] }] },
+    { ...base, messages: [{ role: 'user', content: [{ type: 'text', text: 'x', nested: JSON.parse('['.repeat(100) + ']'.repeat(100)) }] }] },
+    { ...base, system: [{ type: 'image', source: {} }] }])
     assert.ok('refused' in budget.boundedMessages(body, user), JSON.stringify(body).slice(0, 80));
 });
 

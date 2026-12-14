@@ -3,7 +3,7 @@
 const EVENT_LIMIT = 64 * 1024;
 const JSON_LIMIT = 1024 * 1024;
 const terminalReasons = new Set(['stop', 'tool_calls', 'length', 'content_filter']);
-const anthropicStops = new Set(['end_turn', 'tool_use', 'max_tokens', 'stop_sequence', 'pause_turn', 'refusal']);
+const anthropicStops = new Set(['end_turn', 'tool_use', 'max_tokens', 'stop_sequence', 'pause_turn', 'refusal', 'model_context_window_exceeded']);
 type RecordValue = Record<string, unknown>;
 const record = (value: unknown): value is RecordValue => value !== null && typeof value === 'object' && !Array.isArray(value);
 export type AccountingOutcome = { state: 'settled' | 'retained'; reason: string; generationId?: string; actualMicrousd?: number };

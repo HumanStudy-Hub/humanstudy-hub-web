@@ -16,6 +16,6 @@ export async function GET() {
   const defaultModel = DESKTOP_DEFAULT_MODEL;
   // Models the native Anthropic route (/api/desktop/v1/messages) serves. It never forwards without a reservation,
   // so it is offered only where an allowance is configured; older apps ignore the field.
-  const nativeMessages = hostedQuotaEnvironment() || isDevPreview() ? models.filter(model => NATIVE_MESSAGE_MODELS.includes(model)) : [];
+  const nativeMessages = hostedQuotaEnvironment() || (isDevPreview() && process.env.TRY_DEV_MANAGED_MODELS === "1") ? models.filter(model => NATIVE_MESSAGE_MODELS.includes(model)) : [];
   return NextResponse.json({ supabaseUrl, supabaseKey, defaultModel, models, nativeMessages, ...(process.env.STUDIO_AUTH_ORIGIN ? { authOrigin: process.env.STUDIO_AUTH_ORIGIN } : {}) }, { headers: { "Cache-Control": "public, max-age=300" } });
 }
