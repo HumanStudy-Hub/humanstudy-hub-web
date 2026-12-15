@@ -2,7 +2,8 @@ import { getDisciplineAtlas } from "@/lib/discipline-atlas";
 import DisciplineMap from "./DisciplineMap";
 import Link from "next/link";
 import { paperWorkspace, paperWorkspacePath } from "@/lib/paper-workspace";
-import { libraryFilters, libraryAvailability, researchContributorNames, searchLibrary, validateResearchQuery, type LibraryFilter } from "@/lib/research";
+import { getResearchIndex, includeDevelopment, libraryFilters, libraryAvailability, researchContributorNames, searchLibrary, validateResearchQuery, type LibraryFilter } from "@/lib/research";
+import { IN_REVIEW_LABEL, listInReview, matchesPaper } from "@/lib/community-in-review";
 import LibrarySearch from "./LibrarySearch";
 import PaperExplorer, { type ExplorerPaper } from "./PaperExplorer";
 import ValidatedFilter from "./ValidatedFilter";
@@ -10,7 +11,7 @@ import styles from "./page.module.css";
 
 type SearchParams = { q?: string; author?: string; discipline?: string; offset?: string; pool?: string; status?: string; validated?: string };
 export default async function StudiesPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  const [params, atlas] = await Promise.all([searchParams, getDisciplineAtlas()]);
+  const [params, atlas, inReview] = await Promise.all([searchParams, getDisciplineAtlas(), listInReview()]);
   const filter = libraryFilters.find(key => key === params.status)
     ?? (params.pool === "pending" ? "indexed" : "all");
   const validatedOnly = params.validated === "1";
@@ -53,8 +54,18 @@ export default async function StudiesPage({ searchParams }: { searchParams: Prom
       programHref: status.program && workspace ? paperWorkspacePath(workspace) : null,
       canRun: status.program || status.publicProtocol, validated: status.validated,
       userSubmitted: status.userSubmitted, contributors: researchContributorNames(paper),
+      inReview: inReview.filter(item => matchesPaper(paper, item)).length,
     };
   });
+
+  // Submissions for papers the Library does not list yet: shown under the first page of the unfiltered list, view-only.
+  let unlisted: typeof inReview = [];
+  if (inReview.length && result && result.offset === 0 && filter === "all" && !author && !discipline && !validatedOnly) {
+    const listed = await getResearchIndex().then(includeDevelopment, () => null);
+    const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+    unlisted = inReview.filter(item => listed && !listed.papers.some(paper => matchesPaper(paper, item))
+      && words.every(word => item.title.toLowerCase().includes(word)));
+  }
 
   return (
     <div className={styles.page}>
@@ -76,7 +87,18 @@ export default async function StudiesPage({ searchParams }: { searchParams: Prom
           {papers.length > 0 && <PaperExplorer key={link(filter, result.offset)} papers={papers} atlas={atlas}
             previousHref={result.offset > 0 ? link(filter, Math.max(0, result.offset - result.limit)) : null}
             nextHref={result.nextOffset !== null ? link(filter, result.nextOffset) : null} />}
-          {papers.length === 0 && <div className={styles.empty}>
+          {unlisted.length > 0 && <section className={styles.inReview} aria-labelledby="in-review-heading">
+            <h2 id="in-review-heading">In review</h2>
+            <p>Submitted by the community and waiting for maintainer review. They open in the Library once accepted.</p>
+            <ul>
+              {unlisted.map(item => <li key={item.prNumber}>
+                <span className={styles.inReviewTitle}>{item.title}</span>
+                <span className={styles.inReviewMeta}>{[IN_REVIEW_LABEL[item.status], item.submitter && `by ${item.submitter}`, item.createdAt.slice(0, 10)].filter(Boolean).join(" · ")}</span>
+                <a href={item.prUrl} target="_blank" rel="noopener noreferrer">Pull request #{item.prNumber} ↗</a>
+              </li>)}
+            </ul>
+          </section>}
+          {papers.length === 0 && unlisted.length === 0 && <div className={styles.empty}>
             <p>No papers match this view.</p>
             <Link href={`/studies?status=${filter}`}>Reset filters</Link>
             {result.offset > 0 && <Link href={link(filter, 0)}>Back to first page</Link>}

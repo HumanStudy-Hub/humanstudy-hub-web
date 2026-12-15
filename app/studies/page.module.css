@@ -99,3 +99,12 @@
   .facets input, .facets select { width: 100%; }
   .toolbar { gap: 10px 14px; margin-top: 18px; }
 }
+
+.inReview { margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--site-line); }
+.inReview h2 { font-family: var(--font-serif, serif); font-size: 1.05rem; font-weight: 600; }
+.inReview > p { margin-top: 4px; color: var(--site-muted); font-size: .875rem; }
+.inReview ul { margin-top: 12px; display: grid; gap: 12px; }
+.inReview li { display: grid; gap: 2px; font-size: .9rem; }
+.inReviewTitle { font-weight: 500; }
+.inReviewMeta { color: var(--site-muted); font-size: .8125rem; }
+.inReview a { color: var(--site-accent); font-size: .8125rem; text-decoration: underline; width: fit-content; }

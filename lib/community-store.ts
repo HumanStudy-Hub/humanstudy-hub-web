@@ -1,3 +1,4 @@
+import { tryServiceKey } from "./try-online-config";
 // Supabase access for community publishing. Writes use the service role (RLS has no write
 // policies on these tables), so this module is server-only and never takes a user token.
 
@@ -19,12 +20,13 @@ export type ContributionRow = {
 export type GithubIdentity = { owner_id: string; login: string; token_encrypted: string; scopes: string; connected_at: string };
 
 export function storeConfigured(): boolean {
-  return Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return Boolean(process.env.SUPABASE_URL && tryServiceKey());
 }
 
 export async function communityRest<T>(path: string, init: RequestInit = {}, prefer?: string): Promise<T> {
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error("SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are not configured.");
+  // Production has TRY_SUPABASE_SERVICE_KEY only; tryServiceKey() is the one rule every server route uses.
+  const url = process.env.SUPABASE_URL, key = tryServiceKey();
+  if (!url || !key) throw new Error("SUPABASE_URL and a Supabase service key are not configured.");
   const response = await fetch(`${url}/rest/v1/${path}`, {
     ...init,
     cache: "no-store",
