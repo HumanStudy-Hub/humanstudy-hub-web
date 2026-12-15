@@ -1,3 +1,4 @@
+import { tryServiceKey } from "@/lib/try-online-config";
 import { timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 
@@ -18,7 +19,7 @@ export async function POST(request: Request) {
     sourceCommit = JSON.parse(body).sourceCommit;
     if (!/^[a-f0-9]{40}$/.test(sourceCommit)) throw new Error("invalid commit");
   } catch { return NextResponse.json({ error: "An exact source commit is required." }, { status: 400 }); }
-  const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  const url = process.env.SUPABASE_URL, key = tryServiceKey();
   if (!url || !key) return NextResponse.json({ error: "Research storage is not configured." }, { status: 503 });
   try {
     const source = await fetch(`https://raw.githubusercontent.com/HumanStudy-Hub/HumanStudy-Bench/${sourceCommit}/co_website/data/research_index.json`, { cache: "no-store", signal: AbortSignal.timeout(15000) });
