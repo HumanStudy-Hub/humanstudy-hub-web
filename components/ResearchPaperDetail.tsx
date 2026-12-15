@@ -1,4 +1,5 @@
 import reading from "./published-reading.module.css";
+import { IN_REVIEW_LABEL, listInReview, matchesPaper } from "@/lib/community-in-review";
 import Link from "next/link";
 import CreditPagination from "./CreditPagination";
 import { CREDIT_PAGE_SIZE, listCredits } from "@/lib/community-credit";
@@ -83,9 +84,10 @@ export default async function ResearchPaperDetail({ paper, contributionPage = 1 
   const authors = paper.authors ?? [], resources = paper.resources ?? [];
   const protocol = readProtocol(paper);
   const availability = libraryAvailability(paper);
-  const [program, credits] = await Promise.all([
+  const [program, credits, inReview] = await Promise.all([
     getPublishedProgram(paper),
     paper.currentRevision ? listCredits({ by: "paper", id: paper.id, revision: paper.currentRevision }, contributionPage).catch(() => []) : [],
+    listInReview().then(items => items.filter(item => matchesPaper(paper, item))),
   ]);
   const contributors = researchContributorNames(paper, credits.map(credit => credit.display_name));
   const studies = paper.studies ?? [];
@@ -131,6 +133,16 @@ export default async function ResearchPaperDetail({ paper, contributionPage = 1 
           base={`/studies/${paper.id}?creditPage=`} anchor="#community-contributions" />
       </section>}
       {paper.studyCapabilities ? <Capabilities caps={paper.studyCapabilities as StudyCapabilities} /> : null}
+      {inReview.length > 0 && <section id="in-review" className="mt-10 scroll-mt-24">
+        <h2 className="text-lg font-semibold font-serif">In review</h2>
+        <p className="mt-1 text-sm text-[var(--site-muted)]">Community versions waiting for maintainer review. They are not used until accepted.</p>
+        <ul className="mt-3 space-y-2 text-sm">
+          {inReview.map(item => <li key={item.prNumber}>
+            <a href={item.prUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--site-accent)] underline">Pull request #{item.prNumber} ↗</a>
+            <span className="ml-2 text-[var(--site-muted)]">{[IN_REVIEW_LABEL[item.status], item.submitter && `by ${item.submitter}`, item.createdAt.slice(0, 10)].filter(Boolean).join(" · ")}</span>
+          </li>)}
+        </ul>
+      </section>}
       {(resources.length > 0 || originalPaper) && <section className="mt-10">
         <h2 className="text-lg font-semibold font-serif">Sources</h2>
         <ul className="mt-3 space-y-3 text-sm">

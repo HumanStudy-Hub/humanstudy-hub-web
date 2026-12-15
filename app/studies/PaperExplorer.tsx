@@ -19,6 +19,8 @@ export type ExplorerPaper = {
   userSubmitted: boolean;
   validated: boolean;
   contributors: string[];
+  /** Community submissions for this paper whose pull request is still open. */
+  inReview?: number;
 };
 
 type ExplorerProps = { atlas: DisciplineAtlas; papers: ExplorerPaper[]; previousHref: string | null; nextHref: string | null };
@@ -78,6 +80,7 @@ export default function PaperExplorer({ atlas, papers, previousHref, nextHref }:
                 <p className={styles.authors}>{[paper.authors.join(", "), paper.year].filter(Boolean).join(" · ")}</p>
                 {paper.validated && <p className={styles.metadata}>Validated protocol</p>}
                 {paper.userSubmitted && <p className={styles.metadata}>User submitted</p>}
+                {!!paper.inReview && <p className={styles.metadata}><Link href={`${href}#in-review`}>{paper.inReview} {paper.inReview === 1 ? "version" : "versions"} in review</Link></p>}
                 <div className={styles.actions}>
                   <Link href={paper.programHref ?? href} aria-label={`${label}: ${paper.title}`}>{label} <ArrowRight /></Link>
                   {paper.canRun && <Link href={href + "#run-experiment"} aria-label={`Run experiment: ${paper.title}`}>Run experiment</Link>}
