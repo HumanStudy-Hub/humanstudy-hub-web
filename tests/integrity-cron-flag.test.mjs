@@ -80,3 +80,21 @@ test('status writes stay inside the hard limit even when a row starts at the end
   } });
   assert.ok(t <= 25_000, `finished at ${t} ms`);
 });
+
+test('a body that breaks off is deferred; a rejected success write is never an integrity failure', async () => {
+  const b = Buffer.from('ok'), updates = [];
+  const broken = new ReadableStream({ start(c) { c.error(new Error('socket closed')); } });
+  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') { updates.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    if (url.includes('/storage/')) return new Response(broken);
+    return Response.json([rowFor(b)]);
+  } });
+  assert.equal(r.deferred, 1); assert.equal(updates.at(-1).verification_error, 'verification_unavailable');
+  const seen = [];
+  await assert.rejects(verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') { const u = JSON.parse(init.body); seen.push(u); return new Response(null, { status: u.verified_at ? 403 : 204 }); }
+    if (url.includes('/storage/')) return new Response(b);
+    return Response.json([rowFor(b)]);
+  } }), /service_403/);
+  assert.ok(!seen.some(u => u.verification_error === 'integrity_check_failed'));
+});

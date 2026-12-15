@@ -96,24 +96,41 @@ export async function verifyPendingContent(config: { url: string; key: string; f
   // Failed/missing objects rotate behind never-attempted ones rather than starving the queue.
   const list = await request(`/rest/v1/research_content?verified_at=is.null&select=*&order=verification_attempted_at.asc.nullsfirst,created_at.asc&limit=${Math.max(1, Math.min(50, config.limit ?? 5))}`);
   const rows = await list.json() as StoredContent[], outcome = { checked: 0, verified: 0, pending: 0, failed: 0, deferred: 0 };
+  // A body that breaks off mid-transfer says nothing about the stored bytes either.
+  const body = async <T>(work: () => Promise<T>): Promise<T> => {
+    try { return await work(); }
+    catch (e) {
+      if (e instanceof Error && (e.message === 'stored_object_too_large' || e.message === 'object_missing')) throw e;
+      if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) throw e;
+      throw new Error('service_unreachable');
+    }
+  };
   const read: Reader = {
-    row: async (owner, hash) => (await (await request(`/rest/v1/research_content?owner_id=eq.${owner}&sha256=eq.${hash}&select=*&limit=1`, {}, true)).json())[0] ?? null,
-    object: async (owner, hash) => readStoredObject(await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`, {}, true)),
+    row: async (owner, hash) => {
+      const response = await request(`/rest/v1/research_content?owner_id=eq.${owner}&sha256=eq.${hash}&select=*&limit=1`, {}, true);
+      return (await body(() => response.json() as Promise<StoredContent[]>))[0] ?? null;
+    },
+    object: async (owner, hash) => {
+      const response = await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`, {}, true);
+      return body(() => readStoredObject(response));
+    },
   };
   for (const row of rows) {
     if (deadline - now() <= 2_000) break; // leave room for this row's two status writes
     outcome.checked++;
     // Stamped before reading, so a run killed mid-object rotates this row behind the others next time.
     await mark(row, { verification_attempted_at: new Date(now()).toISOString() });
-    try {
-      await verifyContent(row, read);
+    let error: unknown = null;
+    try { await verifyContent(row, read); } catch (e) { error = e ?? new Error('unknown'); }
+    // Status writes stay outside the byte check: a failed write is a run error, never an integrity verdict.
+    if (error === null) {
       await mark(row, { verified_at: new Date(now()).toISOString(), verification_attempted_at: new Date(now()).toISOString(), verification_error: null });
       outcome.verified++;
-    } catch (e) {
-      const pending = e instanceof Error && e.message === 'part_not_uploaded', transient = !pending && transientFailure(e);
-      if (pending) outcome.pending++; else if (transient) outcome.deferred++; else outcome.failed++;
-      await mark(row, { verification_attempted_at: new Date(now()).toISOString(), verification_error: pending ? 'parts_pending' : transient ? 'verification_unavailable' : 'integrity_check_failed' });
+      continue;
     }
+    const pending = error instanceof Error && error.message === 'part_not_uploaded', transient = !pending && transientFailure(error);
+    if (pending) outcome.pending++; else if (transient) outcome.deferred++; else outcome.failed++;
+    await mark(row, { verification_attempted_at: new Date(now()).toISOString(), verification_error: pending ? 'parts_pending' : transient ? 'verification_unavailable' : 'integrity_check_failed' });
   }
   return outcome;
 }
