@@ -9,8 +9,6 @@ export type InReviewItem = {
   paperKey: string;
   /** The Library id this submission would publish under: paper_ + sha256(paperKey)[0:24], as lib/community-publish.ts. */
   paperId: string;
-  /** The Library paper this version was forked from, when the PR names one. */
-  basePaperId?: string;
   title: string;
   submitter: string | null;
   createdAt: string;
@@ -55,12 +53,10 @@ export function joinInReview(rows: Row[], pulls: Pull[], repo: string): InReview
     if (!pull || !row.branch || pull.head?.ref !== row.branch || row.branch !== `community/${row.id}`) continue;
     const body = pull.body ?? "";
     if (bodyLine(body, "Paper key") !== row.paper_key || !(bodyLine(body, "Folder") ?? "").endsWith(`/proposals/${row.id}`)) continue;
-    const basePaperId = bodyLine(body, "Paper id");
     const login = pull.user?.login;
     items.push({
       paperKey: row.paper_key,
       paperId: paperIdForKey(row.paper_key),
-      ...(basePaperId && /^paper_[a-f0-9]{24}$/.test(basePaperId) ? { basePaperId } : {}),
       title: titleFromPull(pull.title) || row.paper_key,
       submitter: login && /^[A-Za-z0-9-]{1,39}$/.test(login) ? login : null,
       createdAt: row.created_at,
@@ -74,10 +70,10 @@ export function joinInReview(rows: Row[], pulls: Pull[], repo: string): InReview
 
 type MatchablePaper = { id: string; aliases?: string[]; doi?: unknown; paperKey?: unknown; bibliography?: unknown };
 
-/** True when `item` is a pending version of this Library paper: by the paper it was forked from, its key's id,
- *  the paper's own key, an alias or a DOI (top level or bibliography). */
+/** True when `item` is a pending version of this Library paper: by its key's id, the paper's own key, an alias
+ *  or a DOI (top level or bibliography). Only the server-made paper key is trusted, never a contributor-supplied id. */
 export function matchesPaper(paper: MatchablePaper, item: InReviewItem): boolean {
-  if (paper.id === item.paperId || (item.basePaperId && paper.id === item.basePaperId)) return true;
+  if (paper.id === item.paperId) return true;
   const key = item.paperKey.toLowerCase();
   const bib = paper.bibliography && typeof paper.bibliography === "object" ? (paper.bibliography as { doi?: unknown }).doi : undefined;
   const identities = [
@@ -89,22 +85,21 @@ export function matchesPaper(paper: MatchablePaper, item: InReviewItem): boolean
   return identities.some(alias => typeof alias === "string" && (alias.toLowerCase() === key || alias.toLowerCase() === `community:${key}`));
 }
 
-/** Open PRs, newest first, until every wanted number is found (at most 10 pages). */
-async function openPulls(repo: string, wanted: Set<number>): Promise<Pull[]> {
+/** The newest rows' pull requests, fetched by number in parallel under one short deadline. */
+const MAX_PULLS = 60;
+async function pullsFor(repo: string, numbers: number[]): Promise<Pull[]> {
   const token = process.env.GITHUB_TOKEN;
-  const pulls: Pull[] = [];
-  const missing = new Set(wanted);
-  for (let page = 1; page <= 10 && missing.size; page++) {
-    const response = await fetch(`https://api.github.com/repos/${repo}/pulls?state=open&sort=created&direction=desc&per_page=100&page=${page}`, {
+  const signal = AbortSignal.timeout(4000);
+  const pulls = await Promise.all(numbers.slice(0, MAX_PULLS).map(async number => {
+    const response = await fetch(`https://api.github.com/repos/${repo}/pulls/${number}`, {
       headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-      redirect: "error", signal: AbortSignal.timeout(5000), cache: "no-store",
+      redirect: "error", signal, cache: "no-store",
     });
-    if (!response.ok) throw new Error(`GitHub pulls ${response.status}`);
-    const batch = (await response.json()) as Pull[];
-    for (const pull of batch) { pulls.push(pull); if (typeof pull.number === "number") missing.delete(pull.number); }
-    if (batch.length < 100) break;
-  }
-  return pulls;
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error(`GitHub pull ${response.status}`);
+    return (await response.json()) as Pull;
+  }));
+  return pulls.filter((pull): pull is Pull => pull !== null);
 }
 
 let cached: { at: number; items: InReviewItem[] } | null = null;
@@ -116,11 +111,12 @@ async function refresh(now: number): Promise<InReviewItem[]> {
   if (!/^[\w.-]+\/[\w.-]+$/.test(repo)) return [];
   try {
     const rows = await communityRest<Row[]>(
-      `contributions?select=id,paper_key,status,pr_number,branch,created_at&status=in.(${REVIEW_STATUSES.join(",")})&order=created_at.desc&limit=500`,
+      `contributions?select=id,paper_key,status,pr_number,branch,created_at&status=in.(${REVIEW_STATUSES.join(",")})&order=created_at.desc&limit=200`,
       { signal: AbortSignal.timeout(4000) },
     );
-    const wanted = new Set(rows.map(row => row.pr_number).filter((n): n is number => typeof n === "number"));
-    const items = wanted.size ? joinInReview(rows, await openPulls(repo, wanted), repo) : [];
+    // Rows are newest first; only the newest MAX_PULLS are checked (stale rows clear once the status webhook runs).
+    const numbers = [...new Set(rows.map(row => row.pr_number).filter((n): n is number => typeof n === "number" && Number.isSafeInteger(n) && n > 0))];
+    const items = numbers.length ? joinInReview(rows, await pullsFor(repo, numbers), repo) : [];
     cached = { at: now, items };
     return items;
   } catch {

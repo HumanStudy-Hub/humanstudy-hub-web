@@ -255,7 +255,6 @@ export async function publishContribution(input: { userId: string; zip: Buffer; 
       "",
       `- Folder: \`${root}\``,
       `- Paper key: \`${paperKey}\``,
-      ...(paperId ? [`- Paper id: \`${paperId}\``] : []),
       asUser ? `- Author: @${login}` : `- Submitted through the Hub bot (@${BOT_LOGIN}) with a signed Hub id.`,
       "",
       ...(paired ? ["**User submitted.** This paired draft is open for maintainer review. A public proposal does not enable running or award a Validated protocol badge."] : []),

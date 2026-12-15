@@ -18,7 +18,7 @@ const REPO = 'HumanStudy-Hub/HumanStudy-Bench';
 const id = 'f6b7484a-4579-4fa8-b4b1-69fb7662aec6';
 const row = { id, paper_key: 'doi:10.1145/3544548.3581368', status: 'pr_open', pr_number: 112, branch: `community/${id}`, created_at: '2026-12-15T02:15:00Z', owner_id: 'secret-owner', folder: 'f', error: 'x' };
 const pull = { number: 112, state: 'open', title: 'Community: Exam Eustress: Designing Brief Online Interventions (2023) — Xuan Liu', user: { login: 'XuanL17' }, head: { ref: `community/${id}` }, html_url: 'https://evil.example/pull/112',
-  body: `Reconstruction of x\n\n- Folder: \`community/paper_abc/proposals/${id}\`\n- Paper key: \`${row.paper_key}\`\n- Paper id: \`paper_0123456789abcdef01234567\`\n- Author: @XuanL17` };
+  body: `Reconstruction of x\n\n- Folder: \`community/paper_abc/proposals/${id}\`\n- Paper key: \`${row.paper_key}\`\n- Author: @XuanL17` };
 
 function mod(store = {}) {
   return load('lib/community-in-review.ts', { './community-store': { storeConfigured: () => true, communityRest: async () => [row], ...store } });
@@ -28,8 +28,7 @@ test('joins open PRs to rows and exposes only PR-public fields', () => {
   const { joinInReview } = mod();
   const [item, ...rest] = joinInReview([row], [pull], REPO);
   assert.equal(rest.length, 0);
-  assert.deepEqual(Object.keys(item).sort(), ['basePaperId', 'createdAt', 'paperId', 'paperKey', 'prNumber', 'prUrl', 'status', 'submitter', 'title']);
-  assert.equal(item.basePaperId, 'paper_0123456789abcdef01234567');
+  assert.deepEqual(Object.keys(item).sort(), ['createdAt', 'paperId', 'paperKey', 'prNumber', 'prUrl', 'status', 'submitter', 'title']);
   assert.equal(item.title, 'Exam Eustress: Designing Brief Online Interventions');
   assert.equal(item.submitter, 'XuanL17');
   assert.equal(item.prUrl, `https://github.com/${REPO}/pull/112`, 'URL is built from the repo, not taken from the API');
@@ -62,7 +61,6 @@ test('matches Library papers by id, alias or DOI (case-insensitive)', () => {
   assert.ok(matchesPaper({ id: 'paper_x', aliases: ['DOI:10.1145/3544548.3581368'] }, item));
   assert.ok(matchesPaper({ id: 'paper_x', aliases: [], doi: '10.1145/3544548.3581368' }, item));
   assert.ok(matchesPaper({ id: 'paper_x', aliases: ['community:doi:10.1145/3544548.3581368'] }, item));
-  assert.ok(matchesPaper({ id: 'paper_0123456789abcdef01234567' }, item), 'the paper it was forked from');
   assert.ok(matchesPaper({ id: 'paper_x', bibliography: { doi: '10.1145/3544548.3581368' } }, item));
   assert.ok(matchesPaper({ id: 'paper_x', paperKey: 'doi:10.1145/3544548.3581368' }, item));
   assert.ok(!matchesPaper({ id: 'paper_x', aliases: ['doi:10.1/other'] }, item));
@@ -72,7 +70,7 @@ test('listInReview caches a minute, backs off after a failure and drops a list o
   const realFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = realFetch; });
   let calls = 0;
-  globalThis.fetch = async () => { calls++; return Response.json([pull]); };
+  globalThis.fetch = async () => { calls++; return Response.json(pull); };
   const m = mod();
   assert.equal((await m.listInReview(1000)).length, 1);
   assert.equal((await m.listInReview(30_000)).length, 1);
@@ -90,7 +88,7 @@ test('concurrent callers share one refresh', async t => {
   const realFetch = globalThis.fetch;
   t.after(() => { globalThis.fetch = realFetch; });
   let calls = 0;
-  globalThis.fetch = async () => { calls++; return Response.json([pull]); };
+  globalThis.fetch = async () => { calls++; return Response.json(pull); };
   const m = mod();
   const [a, b] = await Promise.all([m.listInReview(1000), m.listInReview(1000)]);
   assert.equal(a.length + b.length, 2);
