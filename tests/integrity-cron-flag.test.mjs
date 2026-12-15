@@ -98,3 +98,15 @@ test('a body that breaks off is deferred; a rejected success write is never an i
   } }), /service_403/);
   assert.ok(!seen.some(u => u.verification_error === 'integrity_check_failed'));
 });
+
+test('a denied Storage read is deferred, a missing object is a failure', async () => {
+  for (const [status, expected] of [[403, 'verification_unavailable'], [404, 'integrity_check_failed']]) {
+    const updates = [];
+    await verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+      if (init.method === 'PATCH') { updates.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+      if (url.includes('/storage/')) return new Response('', { status });
+      return Response.json([rowFor(Buffer.from('s'))]);
+    } });
+    assert.equal(updates.at(-1).verification_error, expected);
+  }
+});

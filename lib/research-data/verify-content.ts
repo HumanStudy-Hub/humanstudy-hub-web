@@ -69,9 +69,12 @@ export function transientFailure(e: unknown): boolean {
   if (!(e instanceof Error)) return false;
   if (e.message === 'verification_budget' || e.message === 'service_unreachable' || e.name === 'TimeoutError' || e.name === 'AbortError') return true;
   const status = /^service_(\d{3})$/.exec(e.message);
-  return !!status && (Number(status[1]) >= 500 || status[1] === '429' || status[1] === '408');
+  // 401/403 are the service key or a Storage policy, not the bytes; 404 (object gone) stays a failure.
+  return !!status && (Number(status[1]) >= 500 || ['401', '403', '408', '429'].includes(status[1]));
 }
 
+/** Known limit: a manifest whose parts cannot all be read within one run's budget stays unverified (deferred) and
+ *  rotates behind other rows; production has one manifest, of 2 parts (2026-12-15). */
 export async function verifyPendingContent(config: { url: string; key: string; fetch?: typeof fetch; limit?: number; budgetMs?: number; now?: () => number }) {
   const fetcher = config.fetch ?? fetch, origin = new URL(config.url), now = config.now ?? Date.now;
   if (origin.protocol !== 'https:' && !(origin.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(origin.hostname))) throw new Error('invalid_service_origin');
