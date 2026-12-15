@@ -10,3 +10,47 @@ test('the integrity cron verifies stored content even while web collection is of
   const outbox = readFileSync(new URL('../app/api/cron/research-outbox/route.ts', import.meta.url), 'utf8');
   assert.match(outbox, /RESEARCH_COLLECTION_V1_ENABLED/, 'the outbox stays behind the flag');
 });
+
+import { createHash } from 'node:crypto';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const ts = require('typescript');
+function load(rel) {
+  const src = readFileSync(new URL('../' + rel, import.meta.url), 'utf8');
+  const js = ts.transpileModule(src, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+  const m = { exports: {} }; new Function('require', 'module', 'exports', js)(require, m, m.exports); return m.exports;
+}
+const { verifyPendingContent } = load('lib/research-data/verify-content.ts');
+const owner = '11111111-1111-4111-8111-111111111111';
+const rowFor = (b) => ({ owner_id: owner, sha256: createHash('sha256').update(b).digest('hex'), kind: 'whole', bytes: b.length, stored_bytes: b.length, encoding: 'identity' });
+
+test('a Storage outage is deferred, never recorded as an integrity failure', async () => {
+  const b = Buffer.from('x'), updates = [];
+  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') { updates.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    if (url.includes('/storage/')) return new Response('down', { status: 503 });
+    return Response.json([rowFor(b)]);
+  } });
+  assert.deepEqual(r, { checked: 1, verified: 0, pending: 0, failed: 0, deferred: 1 });
+  assert.equal(updates.at(-1).verification_error, 'verification_unavailable');
+});
+
+test('a corrupt object is still a failure', async () => {
+  const b = Buffer.from('abc'), updates = [];
+  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') { updates.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    if (url.includes('/storage/')) return new Response(Buffer.from('abd'));
+    return Response.json([rowFor(b)]);
+  } });
+  assert.equal(r.failed, 1); assert.equal(updates.at(-1).verification_error, 'integrity_check_failed');
+});
+
+test('the run stops starting rows once its time budget is spent', async () => {
+  let t = 0; const rows = [rowFor(Buffer.from('a')), rowFor(Buffer.from('b')), rowFor(Buffer.from('c'))];
+  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', limit: 20, budgetMs: 1000, now: () => t, fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') return new Response(null, { status: 204 });
+    if (url.includes('/storage/')) { t += 600; const h = url.split('/').pop(); return new Response(Buffer.from(['a', 'b', 'c'].find(x => createHash('sha256').update(x).digest('hex') === h))); }
+    return Response.json(rows);
+  } });
+  assert.equal(r.verified, 2); assert.equal(r.checked, 2);
+});

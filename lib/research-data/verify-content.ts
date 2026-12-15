@@ -64,32 +64,49 @@ export async function readStoredObject(response: Response): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
-export async function verifyPendingContent(config: { url: string; key: string; fetch?: typeof fetch; limit?: number }) {
-  const fetcher = config.fetch ?? fetch, origin = new URL(config.url);
+/** Failures that say nothing about the stored bytes: the run's time budget, timeouts, network errors, 5xx. */
+export function transientFailure(e: unknown): boolean {
+  if (!(e instanceof Error)) return false;
+  if (e.message === 'verification_budget' || e.name === 'TimeoutError' || e.name === 'AbortError' || e instanceof TypeError) return true;
+  const status = /^service_(\d{3})$/.exec(e.message);
+  return !!status && (Number(status[1]) >= 500 || status[1] === '429' || status[1] === '408');
+}
+
+export async function verifyPendingContent(config: { url: string; key: string; fetch?: typeof fetch; limit?: number; budgetMs?: number; now?: () => number }) {
+  const fetcher = config.fetch ?? fetch, origin = new URL(config.url), now = config.now ?? Date.now;
   if (origin.protocol !== 'https:' && !(origin.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(origin.hostname))) throw new Error('invalid_service_origin');
-  const request = async (path: string, init: RequestInit = {}) => {
-    const response = await fetcher(origin.origin + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(15_000),
+  // The run stops reading before the function limit (route maxDuration 60 s), leaving time for the status writes.
+  const deadline = now() + Math.max(1_000, config.budgetMs ?? 40_000);
+  const request = async (path: string, init: RequestInit = {}, bounded = false) => {
+    const left = deadline - now();
+    if (bounded && left <= 0) throw new Error('verification_budget');
+    const response = await fetcher(origin.origin + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(bounded ? Math.min(15_000, left) : 15_000),
       headers: { apikey: config.key, Authorization: `Bearer ${config.key}`, ...init.headers } });
     if (!response.ok) throw new Error(`service_${response.status}`);
     return response;
   };
+  const mark = (row: StoredContent, body: Record<string, unknown>) =>
+    request(`/rest/v1/research_content?owner_id=eq.${row.owner_id}&sha256=eq.${row.sha256}&verified_at=is.null`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   // Failed/missing objects rotate behind never-attempted ones rather than starving the queue.
-  const list = await request(`/rest/v1/research_content?verified_at=is.null&select=*&order=verification_attempted_at.asc.nullsfirst,created_at.asc&limit=${Math.max(1, Math.min(20, config.limit ?? 5))}`);
-  const rows = await list.json() as StoredContent[], outcome = { checked: 0, verified: 0, pending: 0, failed: 0 };
+  const list = await request(`/rest/v1/research_content?verified_at=is.null&select=*&order=verification_attempted_at.asc.nullsfirst,created_at.asc&limit=${Math.max(1, Math.min(50, config.limit ?? 5))}`);
+  const rows = await list.json() as StoredContent[], outcome = { checked: 0, verified: 0, pending: 0, failed: 0, deferred: 0 };
   const read: Reader = {
-    row: async (owner, hash) => (await (await request(`/rest/v1/research_content?owner_id=eq.${owner}&sha256=eq.${hash}&select=*&limit=1`)).json())[0] ?? null,
-    object: async (owner, hash) => readStoredObject(await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`)),
+    row: async (owner, hash) => (await (await request(`/rest/v1/research_content?owner_id=eq.${owner}&sha256=eq.${hash}&select=*&limit=1`, {}, true)).json())[0] ?? null,
+    object: async (owner, hash) => readStoredObject(await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`, {}, true)),
   };
   for (const row of rows) {
+    if (deadline - now() <= 0) break;
     outcome.checked++;
+    // Stamped before reading, so a run killed mid-object rotates this row behind the others next time.
+    await mark(row, { verification_attempted_at: new Date(now()).toISOString() });
     try {
       await verifyContent(row, read);
-      await request(`/rest/v1/research_content?owner_id=eq.${row.owner_id}&sha256=eq.${row.sha256}&verified_at=is.null`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verified_at: new Date().toISOString(), verification_attempted_at: new Date().toISOString(), verification_error: null }) });
+      await mark(row, { verified_at: new Date(now()).toISOString(), verification_attempted_at: new Date(now()).toISOString(), verification_error: null });
       outcome.verified++;
     } catch (e) {
-      const pending = e instanceof Error && e.message === 'part_not_uploaded';
-      if (pending) outcome.pending++; else outcome.failed++;
-      await request(`/rest/v1/research_content?owner_id=eq.${row.owner_id}&sha256=eq.${row.sha256}&verified_at=is.null`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verification_attempted_at: new Date().toISOString(), verification_error: pending ? 'parts_pending' : 'integrity_check_failed' }) });
+      const pending = e instanceof Error && e.message === 'part_not_uploaded', transient = !pending && transientFailure(e);
+      if (pending) outcome.pending++; else if (transient) outcome.deferred++; else outcome.failed++;
+      await mark(row, { verification_attempted_at: new Date(now()).toISOString(), verification_error: pending ? 'parts_pending' : transient ? 'verification_unavailable' : 'integrity_check_failed' });
     }
   }
   return outcome;
