@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { del, list } from "@vercel/blob";
+import { blobAuth } from "@/lib/blob-paper";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -28,11 +29,11 @@ export async function GET(request: Request) {
   let cursor: string | undefined;
   try {
     do {
-      const page = await list({ cursor, limit: 1000 });
+      const page = await list({ cursor, limit: 1000, ...blobAuth() });
       const stale = page.blobs.filter((blob) => blob.uploadedAt.getTime() < cutoff);
       kept += page.blobs.length - stale.length;
       if (stale.length > 0) {
-        await del(stale.map((blob) => blob.pathname));
+        await del(stale.map((blob) => blob.pathname), blobAuth());
         deleted.push(...stale.map((blob) => blob.pathname));
       }
       cursor = page.hasMore ? page.cursor : undefined;
