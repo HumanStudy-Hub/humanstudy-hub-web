@@ -64,33 +64,76 @@ export async function readStoredObject(response: Response): Promise<Buffer> {
   return Buffer.concat(chunks);
 }
 
-export async function verifyPendingContent(config: { url: string; key: string; fetch?: typeof fetch; limit?: number }) {
-  const fetcher = config.fetch ?? fetch, origin = new URL(config.url);
+/** Failures that say nothing about the stored bytes: the run's time budget, timeouts, network errors, 5xx. */
+export function transientFailure(e: unknown): boolean {
+  if (!(e instanceof Error)) return false;
+  if (e.message === 'verification_budget' || e.message === 'service_unreachable' || e.name === 'TimeoutError' || e.name === 'AbortError') return true;
+  const status = /^service_(\d{3})$/.exec(e.message);
+  // 401/403 are the service key or a Storage policy, not the bytes; 404 (object gone) stays a failure.
+  return !!status && (Number(status[1]) >= 500 || ['401', '403', '408', '429'].includes(status[1]));
+}
+
+/** Known limit: a manifest whose parts cannot all be read within one run's budget stays unverified (deferred) and
+ *  rotates behind other rows; production has one manifest, of 2 parts (2026-12-15). */
+export async function verifyPendingContent(config: { url: string; key: string; fetch?: typeof fetch; limit?: number; budgetMs?: number; now?: () => number }) {
+  const fetcher = config.fetch ?? fetch, origin = new URL(config.url), now = config.now ?? Date.now;
   if (origin.protocol !== 'https:' && !(origin.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(origin.hostname))) throw new Error('invalid_service_origin');
-  const request = async (path: string, init: RequestInit = {}) => {
-    const response = await fetcher(origin.origin + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(15_000),
-      headers: { apikey: config.key, Authorization: `Bearer ${config.key}`, ...init.headers } });
+  // Reads stop at the budget; status writes get a short slice of a hard limit below the route's maxDuration (60 s).
+  const start = now(), deadline = start + Math.max(1_000, config.budgetMs ?? 35_000), hard = deadline + 15_000;
+  const request = async (path: string, init: RequestInit = {}, bounded = false) => {
+    const left = (bounded ? deadline : hard) - now();
+    if (left <= 0) throw new Error('verification_budget');
+    let response: Response;
+    try {
+      response = await fetcher(origin.origin + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(Math.min(bounded ? 15_000 : 5_000, left)),
+        headers: { apikey: config.key, Authorization: `Bearer ${config.key}`, ...init.headers } });
+    } catch (e) {
+      if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) throw e;
+      throw new Error('service_unreachable'); // fetch rejects only for network failures
+    }
     if (!response.ok) throw new Error(`service_${response.status}`);
     return response;
   };
+  const mark = (row: StoredContent, body: Record<string, unknown>) =>
+    request(`/rest/v1/research_content?owner_id=eq.${row.owner_id}&sha256=eq.${row.sha256}&verified_at=is.null`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   // Failed/missing objects rotate behind never-attempted ones rather than starving the queue.
-  const list = await request(`/rest/v1/research_content?verified_at=is.null&select=*&order=verification_attempted_at.asc.nullsfirst,created_at.asc&limit=${Math.max(1, Math.min(20, config.limit ?? 5))}`);
-  const rows = await list.json() as StoredContent[], outcome = { checked: 0, verified: 0, pending: 0, failed: 0 };
+  const list = await request(`/rest/v1/research_content?verified_at=is.null&select=*&order=verification_attempted_at.asc.nullsfirst,created_at.asc&limit=${Math.max(1, Math.min(50, config.limit ?? 5))}`);
+  const rows = await list.json() as StoredContent[], outcome = { checked: 0, verified: 0, pending: 0, failed: 0, deferred: 0 };
+  // A body that breaks off mid-transfer says nothing about the stored bytes either.
+  const body = async <T>(work: () => Promise<T>): Promise<T> => {
+    try { return await work(); }
+    catch (e) {
+      if (e instanceof Error && (e.message === 'stored_object_too_large' || e.message === 'object_missing')) throw e;
+      if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) throw e;
+      throw new Error('service_unreachable');
+    }
+  };
   const read: Reader = {
-    row: async (owner, hash) => (await (await request(`/rest/v1/research_content?owner_id=eq.${owner}&sha256=eq.${hash}&select=*&limit=1`)).json())[0] ?? null,
-    object: async (owner, hash) => readStoredObject(await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`)),
+    row: async (owner, hash) => {
+      const response = await request(`/rest/v1/research_content?owner_id=eq.${owner}&sha256=eq.${hash}&select=*&limit=1`, {}, true);
+      return (await body(() => response.json() as Promise<StoredContent[]>))[0] ?? null;
+    },
+    object: async (owner, hash) => {
+      const response = await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`, {}, true);
+      return body(() => readStoredObject(response));
+    },
   };
   for (const row of rows) {
+    if (deadline - now() <= 2_000) break; // leave room for this row's two status writes
     outcome.checked++;
-    try {
-      await verifyContent(row, read);
-      await request(`/rest/v1/research_content?owner_id=eq.${row.owner_id}&sha256=eq.${row.sha256}&verified_at=is.null`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verified_at: new Date().toISOString(), verification_attempted_at: new Date().toISOString(), verification_error: null }) });
+    // Stamped before reading, so a run killed mid-object rotates this row behind the others next time.
+    await mark(row, { verification_attempted_at: new Date(now()).toISOString() });
+    let error: unknown = null;
+    try { await verifyContent(row, read); } catch (e) { error = e ?? new Error('unknown'); }
+    // Status writes stay outside the byte check: a failed write is a run error, never an integrity verdict.
+    if (error === null) {
+      await mark(row, { verified_at: new Date(now()).toISOString(), verification_attempted_at: new Date(now()).toISOString(), verification_error: null });
       outcome.verified++;
-    } catch (e) {
-      const pending = e instanceof Error && e.message === 'part_not_uploaded';
-      if (pending) outcome.pending++; else outcome.failed++;
-      await request(`/rest/v1/research_content?owner_id=eq.${row.owner_id}&sha256=eq.${row.sha256}&verified_at=is.null`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ verification_attempted_at: new Date().toISOString(), verification_error: pending ? 'parts_pending' : 'integrity_check_failed' }) });
+      continue;
     }
+    const pending = error instanceof Error && error.message === 'part_not_uploaded', transient = !pending && transientFailure(error);
+    if (pending) outcome.pending++; else if (transient) outcome.deferred++; else outcome.failed++;
+    await mark(row, { verification_attempted_at: new Date(now()).toISOString(), verification_error: pending ? 'parts_pending' : transient ? 'verification_unavailable' : 'integrity_check_failed' });
   }
   return outcome;
 }

@@ -31,7 +31,7 @@ test('scheduled verifier marks only checked bytes and does not return content',a
   if(init.method==='PATCH'){updates.push(JSON.parse(init.body));return new Response(null,{status:204});}
   if(url.includes('/storage/'))return new Response(data);
   return Response.json([row]);
- }});assert.deepEqual(result,{checked:1,verified:1,pending:0,failed:0});assert.ok(updates[0].verified_at);assert.ok(!JSON.stringify(result).includes(data.toString()));
+ }});assert.deepEqual(result,{checked:1,verified:1,pending:0,failed:0,deferred:0});assert.ok(updates[0].verification_attempted_at&&!updates[0].verified_at,'stamped before reading');assert.ok(updates[1].verified_at);assert.ok(!JSON.stringify(result).includes(data.toString()));
 });
 test('real consent guard refuses unagreed and old-version records; owner filter is server-derived',async()=>{
  let rows=[],path;const ctx={user:{id:owner},accessToken:'personal-fixture'};
