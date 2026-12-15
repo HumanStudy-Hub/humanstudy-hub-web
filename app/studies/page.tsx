@@ -58,9 +58,9 @@ export default async function StudiesPage({ searchParams }: { searchParams: Prom
     };
   });
 
-  // Submissions for papers the Library does not list yet: shown at the end of the unfiltered list, view-only.
+  // Submissions for papers the Library does not list yet: shown under the first page of the unfiltered list, view-only.
   let unlisted: typeof inReview = [];
-  if (inReview.length && result && result.nextOffset === null && filter === "all" && !author && !discipline && !validatedOnly) {
+  if (inReview.length && result && result.offset === 0 && filter === "all" && !author && !discipline && !validatedOnly) {
     const listed = await getResearchIndex().then(includeDevelopment, () => null);
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     unlisted = inReview.filter(item => listed && !listed.papers.some(paper => matchesPaper(paper, item))
@@ -98,7 +98,7 @@ export default async function StudiesPage({ searchParams }: { searchParams: Prom
               </li>)}
             </ul>
           </section>}
-          {papers.length === 0 && <div className={styles.empty}>
+          {papers.length === 0 && unlisted.length === 0 && <div className={styles.empty}>
             <p>No papers match this view.</p>
             <Link href={`/studies?status=${filter}`}>Reset filters</Link>
             {result.offset > 0 && <Link href={link(filter, 0)}>Back to first page</Link>}

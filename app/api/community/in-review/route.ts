@@ -9,5 +9,5 @@ export async function GET(request: Request) {
   const filter = new URL(request.url).searchParams.get("paperKey")?.trim().slice(0, 400) || "";
   let items = await listInReview();
   if (filter) items = items.filter(item => item.paperKey.toLowerCase() === filter.toLowerCase() || matchesPaper({ id: filter }, item));
-  return NextResponse.json({ items }, { headers: { "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=120" } });
+  return NextResponse.json({ items }, { headers: { "Cache-Control": "public, max-age=30, s-maxage=60" } });
 }
