@@ -12,6 +12,6 @@ export async function GET(request: Request) {
   // collection flag is off: desktop and cloud clients upload research content to Storage directly, ungated by it.
   const url = process.env.SUPABASE_URL, key = tryServiceKey();
   if (!url || !key) return NextResponse.json({ error: 'integrity_verifier_setup_required' }, { status: 503 });
-  try { return NextResponse.json(await verifyPendingContent({ url, key, limit: 20, budgetMs: 40_000 }), { headers: { 'Cache-Control': 'no-store' } }); }
+  try { return NextResponse.json(await verifyPendingContent({ url, key, limit: 20, budgetMs: 35_000 }), { headers: { 'Cache-Control': 'no-store' } }); }
   catch { return NextResponse.json({ error: 'integrity_verification_unavailable' }, { status: 502 }); }
 }

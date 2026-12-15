@@ -47,10 +47,36 @@ test('a corrupt object is still a failure', async () => {
 
 test('the run stops starting rows once its time budget is spent', async () => {
   let t = 0; const rows = [rowFor(Buffer.from('a')), rowFor(Buffer.from('b')), rowFor(Buffer.from('c'))];
-  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', limit: 20, budgetMs: 1000, now: () => t, fetch: async (url, init = {}) => {
+  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', limit: 20, budgetMs: 5000, now: () => t, fetch: async (url, init = {}) => {
     if (init.method === 'PATCH') return new Response(null, { status: 204 });
-    if (url.includes('/storage/')) { t += 600; const h = url.split('/').pop(); return new Response(Buffer.from(['a', 'b', 'c'].find(x => createHash('sha256').update(x).digest('hex') === h))); }
+    if (url.includes('/storage/')) { t += 2000; const h = url.split('/').pop(); return new Response(Buffer.from(['a', 'b', 'c'].find(x => createHash('sha256').update(x).digest('hex') === h))); }
     return Response.json(rows);
   } });
   assert.equal(r.verified, 2); assert.equal(r.checked, 2);
+});
+
+test('a corrupt manifest body is a failure, a network error is deferred', async () => {
+  const body = Buffer.from('null'), row = { ...rowFor(body), kind: 'manifest', parts: [] }, updates = [];
+  await verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') { updates.push(JSON.parse(init.body)); return new Response(null, { status: 204 }); }
+    if (url.includes('/storage/')) return new Response(body);
+    return Response.json([row]);
+  } });
+  assert.equal(updates.at(-1).verification_error, 'integrity_check_failed');
+  const r = await verifyPendingContent({ url: 'https://db.test', key: 'k', fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') return new Response(null, { status: 204 });
+    if (url.includes('/storage/')) throw new TypeError('fetch failed');
+    return Response.json([rowFor(Buffer.from('y'))]);
+  } });
+  assert.equal(r.deferred, 1);
+});
+
+test('status writes stay inside the hard limit even when a row starts at the end of the budget', async () => {
+  let t = 0; const writes = [];
+  await verifyPendingContent({ url: 'https://db.test', key: 'k', budgetMs: 10_000, now: () => t, fetch: async (url, init = {}) => {
+    if (init.method === 'PATCH') { writes.push(t); t += 4_000; return new Response(null, { status: 204 }); }
+    if (url.includes('/storage/')) { t += 7_500; return new Response('z'); }
+    return Response.json([rowFor(Buffer.from('q')), rowFor(Buffer.from('r'))]);
+  } });
+  assert.ok(t <= 25_000, `finished at ${t} ms`);
 });

@@ -67,7 +67,7 @@ export async function readStoredObject(response: Response): Promise<Buffer> {
 /** Failures that say nothing about the stored bytes: the run's time budget, timeouts, network errors, 5xx. */
 export function transientFailure(e: unknown): boolean {
   if (!(e instanceof Error)) return false;
-  if (e.message === 'verification_budget' || e.name === 'TimeoutError' || e.name === 'AbortError' || e instanceof TypeError) return true;
+  if (e.message === 'verification_budget' || e.message === 'service_unreachable' || e.name === 'TimeoutError' || e.name === 'AbortError') return true;
   const status = /^service_(\d{3})$/.exec(e.message);
   return !!status && (Number(status[1]) >= 500 || status[1] === '429' || status[1] === '408');
 }
@@ -75,13 +75,19 @@ export function transientFailure(e: unknown): boolean {
 export async function verifyPendingContent(config: { url: string; key: string; fetch?: typeof fetch; limit?: number; budgetMs?: number; now?: () => number }) {
   const fetcher = config.fetch ?? fetch, origin = new URL(config.url), now = config.now ?? Date.now;
   if (origin.protocol !== 'https:' && !(origin.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(origin.hostname))) throw new Error('invalid_service_origin');
-  // The run stops reading before the function limit (route maxDuration 60 s), leaving time for the status writes.
-  const deadline = now() + Math.max(1_000, config.budgetMs ?? 40_000);
+  // Reads stop at the budget; status writes get a short slice of a hard limit below the route's maxDuration (60 s).
+  const start = now(), deadline = start + Math.max(1_000, config.budgetMs ?? 35_000), hard = deadline + 15_000;
   const request = async (path: string, init: RequestInit = {}, bounded = false) => {
-    const left = deadline - now();
-    if (bounded && left <= 0) throw new Error('verification_budget');
-    const response = await fetcher(origin.origin + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(bounded ? Math.min(15_000, left) : 15_000),
-      headers: { apikey: config.key, Authorization: `Bearer ${config.key}`, ...init.headers } });
+    const left = (bounded ? deadline : hard) - now();
+    if (left <= 0) throw new Error('verification_budget');
+    let response: Response;
+    try {
+      response = await fetcher(origin.origin + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(Math.min(bounded ? 15_000 : 5_000, left)),
+        headers: { apikey: config.key, Authorization: `Bearer ${config.key}`, ...init.headers } });
+    } catch (e) {
+      if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) throw e;
+      throw new Error('service_unreachable'); // fetch rejects only for network failures
+    }
     if (!response.ok) throw new Error(`service_${response.status}`);
     return response;
   };
@@ -95,7 +101,7 @@ export async function verifyPendingContent(config: { url: string; key: string; f
     object: async (owner, hash) => readStoredObject(await request(`/storage/v1/object/authenticated/research-content/${owner}/${hash}`, {}, true)),
   };
   for (const row of rows) {
-    if (deadline - now() <= 0) break;
+    if (deadline - now() <= 2_000) break; // leave room for this row's two status writes
     outcome.checked++;
     // Stamped before reading, so a run killed mid-object rotates this row behind the others next time.
     await mark(row, { verification_attempted_at: new Date(now()).toISOString() });
