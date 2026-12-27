@@ -66,7 +66,7 @@ const fixtureServer = createServer((request, response) => {
 });
 const report = { passed: false, views: [], checks: [], runtimeErrors: [], runtimeErrorDetails: [], blockedWrites: [], mockedAuthActions: [], checkedAt: new Date().toISOString() };
 const navigation = [
-  ['Blog', '/blog'], ['Study Library', '/studies'], ['Product', '/download'],
+  ['Blog', '/blog'], ['Study Library', '/studies'], ['App', '/download'],
   ['Research', '/research'], ['Community', '/community'], ['Account', '/account'],
 ];
 let server;
