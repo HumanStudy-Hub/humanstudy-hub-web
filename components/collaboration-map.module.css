@@ -44,18 +44,18 @@
   .regions svg + svg { border-top: 1px solid var(--site-line); }
 }
 :global(html[data-site-theme="light"]) .atlas {
-  --map-water: #eaefe4;
-  --map-land: #d3dfca;
-  --map-dot: #8fab88;
-  --map-grid: #b9c8b3;
-  --map-border: #a9bba2;
+  --map-water: #ffffff;
+  --map-land: #eef1ed;
+  --map-dot: #b3beb4;
+  --map-grid: #dde2dc;
+  --map-border: #c3ccc3;
   --map-compass: #5d7a63;
-  --map-compass-face: #fafbf6;
+  --map-compass-face: #ffffff;
   --map-leader: #6b8a70;
   --map-halo: #3d6b4b;
   --map-ring: #3d6b4b;
   --map-pin: #2c5538;
-  --map-label: #27392c;
-  --map-label-edge: #f4f6ee;
+  --map-label: #1f2a23;
+  --map-label-edge: #ffffff;
   --map-sea: #647a69;
 }
