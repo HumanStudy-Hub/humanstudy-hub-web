@@ -210,4 +210,4 @@
 .card{border:1px solid var(--site-line);padding:clamp(20px,3vw,38px);background:linear-gradient(135deg,#14303999,#0d212dbb)}
 @media(max-width:900px){.story h1{max-width:none}.registerMark{display:none}.page{gap:12px}}
 :global(html[data-site-theme="light"]) .card{background:#ffffff}
-:global(html[data-site-theme="light"]) .registerMark i{background:repeating-linear-gradient(90deg,transparent 0 8px,#3d6b4b40 8px 9px)}
+:global(html[data-site-theme="light"]) .registerMark i{background:repeating-linear-gradient(90deg,transparent 0 8px,#2f6b5c40 8px 9px)}

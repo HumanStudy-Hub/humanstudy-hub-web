@@ -243,17 +243,17 @@ html[data-site-theme="light"] {
   color-scheme: light;
   --background: #ffffff;
   --foreground: #1f2a23;
-  --site-accent: #3d6b4b;
+  --site-accent: #2f6b5c;
   --site-muted: #59645c;
   --site-line: #dde2dc;
   --site-surface: #f6f8f5;
   --site-surface-deep: #ecefeb;
-  --site-selected: #e6eee6;
+  --site-selected: #e2eeea;
   --site-on-accent: #ffffff;
   --site-error: #9b2c22;
   --site-error-bg: #f8e9e4;
-  --site-hero-em: #3d6b4b;
-  --site-cta: #3d6b4b;
+  --site-hero-em: #2f6b5c;
+  --site-cta: #2f6b5c;
   --site-cta-text: #ffffff;
 }
 html[data-site-theme="light"] body {
