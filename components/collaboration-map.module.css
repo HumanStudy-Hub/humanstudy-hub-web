@@ -45,16 +45,16 @@
 }
 :global(html[data-site-theme="light"]) .atlas {
   --map-water: #ffffff;
-  --map-land: #eef1ed;
-  --map-dot: #b3beb4;
+  --map-land: #e3e8e4;
+  --map-dot: #9dada4;
   --map-grid: #dde2dc;
-  --map-border: #c3ccc3;
-  --map-compass: #5d7a63;
+  --map-border: #aebab3;
+  --map-compass: #557a70;
   --map-compass-face: #ffffff;
-  --map-leader: #6b8a70;
-  --map-halo: #3d6b4b;
-  --map-ring: #3d6b4b;
-  --map-pin: #2c5538;
+  --map-leader: #628a7f;
+  --map-halo: #2f6b5c;
+  --map-ring: #2f6b5c;
+  --map-pin: #1f5447;
   --map-label: #1f2a23;
   --map-label-edge: #ffffff;
   --map-sea: #647a69;
