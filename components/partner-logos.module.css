@@ -84,7 +84,7 @@
 .mark img.unil{background:transparent;filter:grayscale(1) brightness(.9)}
 /* The HKU crest is a full-colour drawing: keep its tones, a flat silhouette loses the book and lion. The dark file has a white wordmark. */
 .mark img.hku{content:url("/images/partners/hku-dark.svg");filter:grayscale(1) brightness(.88) sepia(.22) hue-rotate(106deg)}
-:global(html[data-site-theme="light"]) .viewport{background:linear-gradient(110deg,#fafbf6,#eef1e7)}
+:global(html[data-site-theme="light"]) .viewport{background:#ffffff}
 :global(html[data-site-theme="light"]) .mark img{filter:grayscale(1) brightness(.35)}
 :global(html[data-site-theme="light"]) .mark img.unil{filter:grayscale(1) brightness(.35)}
 :global(html[data-site-theme="light"]) .mark img.hku{content:normal;filter:grayscale(1)}
