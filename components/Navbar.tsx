@@ -13,7 +13,7 @@ import styles from "./site-chrome.module.css";
 const links: readonly { name: string; href: string; also?: readonly string[] }[] = [
   { name: "Blog", href: "/blog" },
   { name: "Study Library", href: "/studies" },
-  { name: "Product", href: "/download" },
+  { name: "App", href: "/download" },
   { name: "Research", href: "/research" },
   { name: "Community", href: "/community", also: ["/forum"] },
   { name: "Account", href: "/account" },

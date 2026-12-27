@@ -12,7 +12,7 @@ const description =
   "Run human studies with AI participants";
 
 export const metadata: Metadata = {
-  title: "Product | HumanStudy-Hub",
+  title: "App | HumanStudy-Hub",
   description,
   alternates: { canonical: "/download" },
   openGraph: {
