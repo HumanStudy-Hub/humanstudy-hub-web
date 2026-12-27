@@ -25,14 +25,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Gaegu";
-  src: url("/fonts/gaegu-bold.woff2") format("woff2");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
   --background: #081a24;
@@ -52,7 +44,6 @@
   --site-font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", Times, serif;
   --site-font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
   --site-font-display: "Newsreader", Georgia, serif;
-  --site-font-hand: "Gaegu", "Segoe Print", cursive;
 }
 
 @theme {
@@ -241,31 +232,30 @@ img[src*="/research/"]{filter:saturate(.65)}
    and remembers the choice (see components/ThemeToggle.tsx and the script in app/layout.tsx). */
 html[data-site-theme="light"] {
   color-scheme: light;
-  --background: #f4f6ee;
-  --foreground: #27392c;
-  --site-accent: #3d6b4b;
-  --site-muted: #54675c;
-  --site-line: #c3cfbf;
-  --site-surface: #fafbf6;
-  --site-surface-deep: #e9eee3;
-  --site-selected: #dee8d8;
+  --background: #ffffff;
+  --foreground: #1f2a23;
+  --site-accent: #2f6b5c;
+  --site-muted: #59645c;
+  --site-line: #dde2dc;
+  --site-surface: #f6f8f5;
+  --site-surface-deep: #ecefeb;
+  --site-selected: #e2eeea;
   --site-on-accent: #ffffff;
   --site-error: #9b2c22;
   --site-error-bg: #f8e9e4;
-  --site-hero-em: #3d6b4b;
-  --site-cta: #3d6b4b;
+  --site-hero-em: #2f6b5c;
+  --site-cta: #2f6b5c;
   --site-cta-text: #ffffff;
 }
 html[data-site-theme="light"] body {
-  background: radial-gradient(ellipse at 8% 18%, #e3ebd8 0, transparent 43%),
-    linear-gradient(120deg, #f6f8f0, #eef1e7 85%) fixed;
+  background: var(--background);
 }
 html[data-site-theme="light"] .callout-tip { background: #eaf3e3; }
 html[data-site-theme="light"] .callout-info { background: #e8f0ee; }
 html[data-site-theme="light"] .callout-warning { background: #f6f0dc; }
-html[data-site-theme="light"] .anchor-replay { background: linear-gradient(120deg, #fafbf6, #eef1e7); }
+html[data-site-theme="light"] .anchor-replay { background: #f6f8f5; }
 html[data-site-theme="light"] .text-gray-400 { color: #75856f; }
-html[data-site-theme="light"] :is(.bg-gray-200, .bg-gray-300) { background-color: #d4ded0; }
+html[data-site-theme="light"] :is(.bg-gray-200, .bg-gray-300) { background-color: #dde2dc; }
 html[data-site-theme="light"] :is(.bg-amber-50, .bg-amber-100, .bg-yellow-50) { background-color: #fdf4e3; }
 html[data-site-theme="light"] :is(.text-amber-950, .text-amber-900, .text-amber-800, .text-amber-700, .text-yellow-700) { color: #7a4f0c; }
 html[data-site-theme="light"] :is(.bg-red-50, .bg-red-100) { background-color: #fdecea; }

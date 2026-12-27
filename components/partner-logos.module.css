@@ -48,6 +48,7 @@
 .mark img.stanford { height: 1.8rem; }
 .mark img.hku { height: 2.75rem; }
 .mark img.ubc { height: 2.75rem; }
+.mark img.uoft { height: 2.9rem; }
 .mark img.irides { height: 3.1rem; }
 
 .mark img.unil {
@@ -81,6 +82,9 @@
 .viewport{background:linear-gradient(110deg,#1c353d,#1a303d)}
 .mark img{filter:brightness(0) invert(.83) sepia(.22) saturate(.8) hue-rotate(106deg)}
 .mark img.unil{background:transparent;filter:grayscale(1) brightness(.9)}
-:global(html[data-site-theme="light"]) .viewport{background:linear-gradient(110deg,#fafbf6,#eef1e7)}
+/* The HKU crest is a full-colour drawing: keep its tones, a flat silhouette loses the book and lion. The dark file has a white wordmark. */
+.mark img.hku{content:url("/images/partners/hku-dark.svg");filter:grayscale(1) brightness(.88) sepia(.22) hue-rotate(106deg)}
+:global(html[data-site-theme="light"]) .viewport{background:#ffffff}
 :global(html[data-site-theme="light"]) .mark img{filter:grayscale(1) brightness(.35)}
 :global(html[data-site-theme="light"]) .mark img.unil{filter:grayscale(1) brightness(.35)}
+:global(html[data-site-theme="light"]) .mark img.hku{content:normal;filter:grayscale(1)}

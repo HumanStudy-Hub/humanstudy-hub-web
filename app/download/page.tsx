@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: "HumanStudy Desktop", description, images: ["/desktop/og.png"] },
 };
 
+// Heading in the left column, content in the right, so these sections fill the same width as the screenshot.
+const SPLIT = "grid gap-x-12 gap-y-6 border-t border-[var(--site-line)] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]";
+
 const SIGN_UP = "/account";
 const CONTACT = "/community";
 
@@ -197,51 +200,50 @@ export default async function DownloadPage() {
         </figure>
       </section>
 
-      <section className="mt-16 border-t border-[var(--site-line)] pt-14">
-        <div className="max-w-3xl">
+      <section className={`mt-16 ${SPLIT}`}>
+        <div>
           <h2 className="font-serif text-2xl font-bold sm:text-3xl">Getting access</h2>
           <p className="mt-4 text-base leading-7 text-[var(--foreground)]">
             Access is by invitation. You enter the invitation code once, when you create your account.
           </p>
-          <ol className="mt-6 space-y-5">
-            {[
-              <>
-                Ask the team for an invitation code. Contact details are on the{" "}
-                <Link href={CONTACT} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Community page</Link>.
-              </>,
-              <>
-                <Link href={SIGN_UP} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Create a HumanStudy-Hub account</Link>{" "}
-                with the code and confirm your email address.
-              </>,
-              <>Install the app, sign in with your account and accept the research-data agreement. You will not be asked for the code again.</>,
-            ].map((step, i) => (
-              <li key={i} className="grid grid-cols-[2rem_1fr] gap-2 text-base leading-7 text-[var(--foreground)]">
-                <span className="font-serif text-xl font-bold text-[var(--site-accent)]">{i + 1}</span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ol>
+        </div>
+        <ol className="space-y-5">
+          {[
+            <>
+              Ask the team for an invitation code. Contact details are on the{" "}
+              <Link href={CONTACT} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Community page</Link>.
+            </>,
+            <>
+              <Link href={SIGN_UP} className="font-semibold text-[var(--site-accent)] underline decoration-[var(--site-accent)]/30 underline-offset-2 hover:text-[var(--site-accent)]">Create a HumanStudy-Hub account</Link>{" "}
+              with the code and confirm your email address.
+            </>,
+            <>Install the app, sign in with your account and accept the research-data agreement. You will not be asked for the code again.</>,
+          ].map((step, i) => (
+            <li key={i} className="grid grid-cols-[2rem_1fr] gap-2 text-base leading-7 text-[var(--foreground)]">
+              <span className="font-serif text-xl font-bold text-[var(--site-accent)]">{i + 1}</span>
+              <span>{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={`mt-16 ${SPLIT}`}>
+        <h2 className="font-serif text-2xl font-bold sm:text-3xl">Questions</h2>
+        <div className="-mt-4 divide-y divide-[var(--site-line)]">
+          {faq.filter(([question]) => tryListed() || !question.startsWith("Can I use it without installing")).map(([question, answer]) => (
+            <details key={question} className="group py-4">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-[var(--foreground)] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]">
+                {question}
+                <span aria-hidden="true" className="mt-0.5 text-[var(--site-accent)] transition-transform group-open:rotate-45">+</span>
+              </summary>
+              <div className="mt-3 max-w-[68ch] text-base leading-7 text-[var(--foreground)]">{answer}</div>
+            </details>
+          ))}
         </div>
       </section>
 
-      <section className="mt-16">
-        <div className="max-w-3xl">
-          <h2 className="font-serif text-2xl font-bold sm:text-3xl">Questions</h2>
-          <div className="mt-6 divide-y divide-[var(--site-line)] border-y border-[var(--site-line)]">
-            {faq.filter(([question]) => tryListed() || !question.startsWith("Can I use it without installing")).map(([question, answer]) => (
-              <details key={question} className="group py-4">
-                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-semibold text-[var(--foreground)] marker:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--site-accent)]">
-                  {question}
-                  <span aria-hidden="true" className="mt-0.5 text-[var(--site-accent)] transition-transform group-open:rotate-45">+</span>
-                </summary>
-                <div className="mt-3 text-base leading-7 text-[var(--foreground)]">{answer}</div>
-              </details>
-            ))}
-          </div>
-        </div>
-        <div className="mt-12">
-          <Downloads release={release} tryOnline={tryListed() || process.env.VERCEL_ENV === "preview"} />
-        </div>
+      <section className="mt-16 border-t border-[var(--site-line)] pt-10">
+        <Downloads release={release} tryOnline={tryListed() || process.env.VERCEL_ENV === "preview"} />
       </section>
     </div>
   );
