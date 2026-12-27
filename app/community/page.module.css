@@ -159,12 +159,12 @@
 }
 
 .team h3 {
-  font: 700 clamp(2rem, 3.15vw, 2.8rem)/1.1 var(--site-font-hand);
-  letter-spacing: -0.045em;
+  font: 500 clamp(1.4rem, 2vw, 1.75rem)/1.2 var(--site-font-display);
+  letter-spacing: -0.025em;
 }
 
 .name { display: inline-flex; align-items: center; gap: .38rem; min-height: 44px; }
-.name .inkIcon { font-size: .56em; }
+.name .inkIcon { font-size: .72em; }
 .name:hover, .name:focus-visible {
   color: var(--site-accent);
   text-decoration: underline;
