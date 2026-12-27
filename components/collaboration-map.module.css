@@ -1,4 +1,18 @@
 .atlas {
+  --map-water: #0a2027;
+  --map-land: #102d32;
+  --map-dot: #437267;
+  --map-grid: #355952;
+  --map-border: #36544f;
+  --map-compass: #96b9bb;
+  --map-compass-face: #0b252f;
+  --map-leader: #83aa9e;
+  --map-halo: #9ae6c9;
+  --map-ring: #92cab3;
+  --map-pin: #d5fae4;
+  --map-label: #d1e8e3;
+  --map-label-edge: #102831;
+  --map-sea: #81a4ae;
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -9,8 +23,8 @@
 .world, .regions svg { display: block; height: auto; width: 100%; overflow: hidden; }
 .regions { display: none; }
 .campusLabel {
-  fill: #d1e8e3;
-  stroke: #102831;
+  fill: var(--map-label);
+  stroke: var(--map-label-edge);
   stroke-width: 3.5px;
   stroke-linejoin: round;
   paint-order: stroke fill;
@@ -18,7 +32,7 @@
   text-anchor: middle;
 }
 .sea {
-  fill: #81a4ae;
+  fill: var(--map-sea);
   font: 400 10px var(--site-font-sans);
   letter-spacing: 1.25px;
   text-anchor: middle;
@@ -28,4 +42,20 @@
   .world, .sea, .compass { display: none; }
   .regions { display: grid; gap: 4px; }
   .regions svg + svg { border-top: 1px solid var(--site-line); }
+}
+:global(html[data-site-theme="light"]) .atlas {
+  --map-water: #eaefe4;
+  --map-land: #d3dfca;
+  --map-dot: #8fab88;
+  --map-grid: #b9c8b3;
+  --map-border: #a9bba2;
+  --map-compass: #5d7a63;
+  --map-compass-face: #fafbf6;
+  --map-leader: #6b8a70;
+  --map-halo: #3d6b4b;
+  --map-ring: #3d6b4b;
+  --map-pin: #2c5538;
+  --map-label: #27392c;
+  --map-label-edge: #f4f6ee;
+  --map-sea: #647a69;
 }
