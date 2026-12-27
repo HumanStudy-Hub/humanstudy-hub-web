@@ -144,3 +144,15 @@
 :global(html:not([data-site-theme="light"])) .note{--note-paper:#183942;--note-accent:#8fe0d3}
 :global(html:not([data-site-theme="light"])) .note strong,:global(html:not([data-site-theme="light"])) .note span{color:var(--foreground)}
 :global(html:not([data-site-theme="light"])) .titleBar,:global(html:not([data-site-theme="light"])) .panelBar{background-image:radial-gradient(#77a6b326 .55px,transparent .85px),linear-gradient(105deg,#12383c,#1a3449);background-size:4px 4px,100% 100%}
+/* Light site theme: white panels and pale green highlights, to sit on the white page. */
+:global(html[data-site-theme="light"]) .window{--preview-rule:var(--site-line);--preview-muted:var(--site-muted);background:#ffffff;color:var(--foreground);border-color:#cfd7d2;box-shadow:0 14px 34px -22px #1f3a3259,0 2px 4px #1f3a320a}
+:global(html[data-site-theme="light"]) .titleBar{background:#f3f5f3}
+:global(html[data-site-theme="light"]) .windowDots i{border-color:#b4beb8}
+:global(html[data-site-theme="light"]) .chat{background:#ffffff}
+:global(html[data-site-theme="light"]) .source{background:#f6f8f6}
+:global(html[data-site-theme="light"]) .question{background:#e2eeea}
+:global(html[data-site-theme="light"]) .cite{border-color:#bcd2ca}
+:global(html[data-site-theme="light"]) .finding{border-left-color:var(--site-accent);background:#edf5f2}
+:global(html[data-site-theme="light"]) .sheet{border-color:var(--site-line);background:#ffffff;color:#252d29}
+:global(html[data-site-theme="light"]) .folio{border-bottom-color:var(--site-line)}
+:global(html[data-site-theme="light"]) .passage mark{background-image:linear-gradient(100deg,#cfe6ddcc,#c0ddd2cc)}

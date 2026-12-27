@@ -58,6 +58,7 @@ const countries = world.objects.countries.geometries
 const landmarks = {
   ucsd: { label: "UC San Diego", building: "Geisel Library", x: 106, y: 251 },
   ubc: { label: "UBC", building: "Irving K. Barber Learning Centre", x: 186, y: 66 },
+  uoft: { label: "U of T", building: "University College", x: 258, y: 72 },
   stanford: { label: "Stanford", building: "Hoover Tower", x: 62, y: 150 },
   cmu: { label: "Carnegie Mellon", building: "Hamerschlag Hall", x: 289, y: 238 },
   mit: { label: "MIT", building: "Great Dome", x: 321, y: 85 },
@@ -85,20 +86,20 @@ export default function CollaborationMap() {
         <svg width="0" height="0" className={styles.definitions} aria-hidden="true">
           <defs>
             <pattern id="atlas-water" width="9" height="9" patternUnits="userSpaceOnUse">
-              <rect width="9" height="9" fill="#0a2027" />
+              <rect style={{ fill: "var(--map-water)" }} width="9" height="9" />
             </pattern>
             <pattern id="atlas-land" width="4" height="4" patternUnits="userSpaceOnUse">
-              <rect width="4" height="4" fill="#102d32" />
-              <rect x="1" y="1" width="1.3" height="1.3" fill="#437267" />
+              <rect style={{ fill: "var(--map-land)" }} width="4" height="4" />
+              <rect style={{ fill: "var(--map-dot)" }} x="1" y="1" width="1.3" height="1.3" />
             </pattern>
             <pattern id="atlas-graticule" width={width / 12} height={height * 30 / 140} x="0"
               y={project(0, 60)[1]} patternUnits="userSpaceOnUse">
-              <path d={`M0 ${height * 30 / 140}V0H${width / 12}`} fill="none" stroke="#355952"
+              <path style={{ stroke: "var(--map-grid)" }} d={`M0 ${height * 30 / 140}V0H${width / 12}`} fill="none"
                 strokeWidth=".7" strokeDasharray="2 4" />
             </pattern>
             <g id="atlas-geography">
               <rect width={width} height={height} fill="url(#atlas-water)" />
-              <g fill="url(#atlas-land)" stroke="#36544f" strokeWidth=".45" fillRule="evenodd">
+              <g style={{ stroke: "var(--map-border)" }} fill="url(#atlas-land)" strokeWidth=".45" fillRule="evenodd">
                 {countries.map(country => <path key={country.id} d={country.path} />)}
               </g>
               <rect width={width} height={height} fill="url(#atlas-graticule)" />
@@ -107,9 +108,9 @@ export default function CollaborationMap() {
                 <text x="398" y="265">Atlantic Ocean</text>
                 <text x="704" y="366">Indian Ocean</text>
               </g>
-              <g className={styles.compass} transform="translate(46 337)" fill="#96b9bb" stroke="#96b9bb" strokeWidth=".8">
+              <g style={{ fill: "var(--map-compass)", stroke: "var(--map-compass)" }} className={styles.compass} transform="translate(46 337)" strokeWidth=".8">
                 <text y="-25" stroke="none" textAnchor="middle" className={styles.north}>N</text>
-                <path d="M0-19 4-2 13 0 3 3 0 18-3 3-13 0-4-2Z" fill="#0b252f" />
+                <path style={{ fill: "var(--map-compass-face)" }} d="M0-19 4-2 13 0 3 3 0 18-3 3-13 0-4-2Z" />
                 <path d="M0-19V0L-4-2ZM0 0 3 3 0 18Z" />
               </g>
             </g>
@@ -119,10 +120,10 @@ export default function CollaborationMap() {
                 return (
                   <g key={id} data-campus={id}>
                     <title>{name}</title>
-                    <path d={`M${pinX},${pinY} L${x},${edgeY}`}
-                      fill="none" stroke="#83aa9e" strokeWidth=".85" />
-                    <circle cx={pinX} cy={pinY} r="8" fill="#9ae6c9" fillOpacity=".12" stroke="#92cab3" strokeWidth=".65" />
-                    <circle cx={pinX} cy={pinY} r="2.4" fill="#d5fae4" />
+                    <path style={{ stroke: "var(--map-leader)" }} d={`M${pinX},${pinY} L${x},${edgeY}`}
+                      fill="none" strokeWidth=".85" />
+                    <circle style={{ fill: "var(--map-halo)", stroke: "var(--map-ring)" }} cx={pinX} cy={pinY} r="8" fillOpacity=".12" strokeWidth=".65" />
+                    <circle style={{ fill: "var(--map-pin)" }} cx={pinX} cy={pinY} r="2.4" />
                     <text x={x} y={y} className={styles.campusLabel}>{label}</text>
                   </g>
                 );
